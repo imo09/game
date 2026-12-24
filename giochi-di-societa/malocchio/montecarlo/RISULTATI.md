@@ -1,6 +1,6 @@
 # Malocchio - risultati Monte Carlo
 
-File generato da `analisi.js`. Partite simulate: 13.500.000. Obiettivo: Jettatore vincente circa 40,00% delle volte.
+File generato da `analisi.js`. Partite simulate: 14.500.000. Obiettivo: Jettatore vincente circa 40,00% delle volte.
 
 Le regole sono quelle della scheda; i comportamenti dei giocatori sono ipotesi (vedi `PROFILI` in `motore.js`). I confronti tra varianti sono più affidabili dei valori assoluti.
 
@@ -8,117 +8,123 @@ Le regole sono quelle della scheda; i comportamenti dei giocatori sono ipotesi (
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 66,17 | 71,33 | 83,33 | 85,12 | 89,86 |
-| medio | 42,45 | 44,80 | 55,70 | 56,44 | 63,22 |
-| esperto | 25,17 | 36,42 | 48,04 | 53,52 | 58,83 |
+| principiante | 58,04 | 63,96 | 69,00 | 71,14 | 77,57 |
+| medio | 38,34 | 39,49 | 34,73 | 33,93 | 37,86 |
+| esperto | 24,78 | 34,11 | 25,61 | 26,83 | 27,22 |
 
 ## Regole attuali: come finiscono le partite, giocatori medi (%)
 
-| Giocatori | Processo giusto | Notti superate | Autogol | Alba | Occhiolino | Processo sbagliato | Notti medie | Cadute simultanee |
-|---|---|---|---|---|---|---|---|---|
-| 4 | 50,15 | 6,37 | 1,03 | 4,58 | 37,14 | 0,74 | 2,89 | 0,58 |
-| 5 | 50,73 | 2,51 | 1,96 | 8,41 | 35,05 | 1,34 | 2,72 | 1,20 |
-| 6 | 34,61 | 5,28 | 4,41 | 14,75 | 39,97 | 0,98 | 3,22 | 2,94 |
-| 7 | 34,74 | 3,46 | 5,36 | 18,72 | 36,36 | 1,36 | 3,14 | 3,94 |
-| 8 | 26,94 | 3,02 | 6,81 | 25,21 | 36,86 | 1,15 | 3,31 | 5,82 |
+| Giocatori | Processo giusto | Notti superate | Autogol | Alba | Occhiolino | Processo sbagliato | Notti medie | Cadute simultanee | Mestieri usati |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 57,87 | 3,25 | 0,54 | 1,30 | 36,02 | 1,02 | 2,52 | 0,19 | 1,23 |
+| 5 | 58,20 | 1,34 | 0,98 | 1,81 | 35,76 | 1,92 | 2,39 | 0,31 | 1,45 |
+| 6 | 54,98 | 8,02 | 2,27 | 3,20 | 30,07 | 1,46 | 3,01 | 0,77 | 2,60 |
+| 7 | 57,21 | 6,24 | 2,62 | 3,49 | 28,22 | 2,22 | 2,97 | 0,97 | 3,07 |
+| 8 | 49,38 | 8,67 | 4,09 | 5,01 | 30,92 | 1,93 | 3,24 | 1,54 | 3,92 |
 
 ## Varianti: vittorie dello Jettatore (%)
 
-### Fattucchiera
+### Senza Mestieri (regole v0.3)
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 50,39 | 59,64 | 72,94 | 76,65 | 83,19 |
-| medio | 25,30 | 30,01 | 37,10 | 40,03 | 48,48 |
-| esperto | 11,59 | 19,02 | 23,55 | 28,60 | 35,75 |
+| principiante | 66,34 | 71,26 | 83,23 | 85,10 | 89,66 |
+| medio | 42,09 | 44,57 | 55,39 | 56,68 | 62,62 |
+| esperto | 25,43 | 36,57 | 48,42 | 53,36 | 59,26 |
+
+### Tutti gli 8 Mestieri anche con 4-5 giocatori
+
+| Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
+|---|---|---|---|---|---|
+| principiante | 52,54 | 57,24 | 68,93 | 70,93 | 77,54 |
+| medio | 29,21 | 30,54 | 34,38 | 34,23 | 37,92 |
+| esperto | 18,61 | 23,27 | 25,60 | 26,76 | 27,36 |
 
 ### Ultimo sguardo: con 1 cornetto salva qualsiasi incrocio
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 63,79 | 68,40 | 79,40 | 81,26 | 84,45 |
-| medio | 40,39 | 42,14 | 50,91 | 51,14 | 57,57 |
-| esperto | 25,12 | 35,88 | 46,18 | 51,99 | 58,14 |
+| principiante | 58,01 | 63,40 | 66,57 | 68,40 | 74,33 |
+| medio | 38,26 | 39,30 | 35,17 | 34,10 | 37,18 |
+| esperto | 25,43 | 34,54 | 25,82 | 27,55 | 27,75 |
 
 ### 5 rintocchi
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 54,78 | 58,38 | 68,49 | 72,44 | 77,01 |
-| medio | 23,58 | 22,46 | 23,92 | 22,89 | 25,72 |
-| esperto | 7,30 | 8,99 | 10,39 | 11,60 | 12,88 |
+| principiante | 48,32 | 53,04 | 50,46 | 50,47 | 54,07 |
+| medio | 22,98 | 21,98 | 13,31 | 11,30 | 10,65 |
+| esperto | 10,44 | 12,55 | 6,26 | 5,39 | 5,24 |
 
 ### 4 cornetti
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 33,13 | 43,11 | 55,45 | 61,14 | 67,71 |
-| medio | 11,48 | 13,13 | 18,71 | 20,54 | 23,93 |
-| esperto | 3,08 | 5,83 | 9,31 | 10,75 | 13,64 |
+| principiante | 25,54 | 34,81 | 32,46 | 34,54 | 35,10 |
+| medio | 9,22 | 10,39 | 7,52 | 6,99 | 6,46 |
+| esperto | 3,15 | 5,78 | 3,24 | 3,00 | 2,45 |
 
 ### 4 Notti
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 59,39 | 69,51 | 75,91 | 80,78 | 85,21 |
-| medio | 37,06 | 41,23 | 46,81 | 49,61 | 55,89 |
-| esperto | 16,68 | 24,52 | 31,59 | 36,26 | 41,89 |
+| principiante | 54,73 | 61,84 | 56,45 | 60,28 | 61,72 |
+| medio | 34,21 | 36,25 | 27,01 | 25,92 | 26,83 |
+| esperto | 19,76 | 24,73 | 14,67 | 13,84 | 12,96 |
 
 ### 6 Notti
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 69,14 | 72,24 | 84,88 | 86,14 | 90,54 |
-| medio | 43,70 | 44,98 | 57,30 | 58,52 | 65,03 |
-| esperto | 31,35 | 44,68 | 58,11 | 63,06 | 70,49 |
+| principiante | 59,19 | 64,64 | 73,12 | 73,45 | 80,72 |
+| medio | 39,63 | 39,99 | 39,47 | 37,19 | 42,13 |
+| esperto | 30,15 | 39,97 | 35,48 | 38,43 | 41,88 |
 
 ### Rimescolare invece di scambiare
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 68,86 | 76,53 | 86,34 | 87,83 | 91,72 |
-| medio | 51,54 | 56,09 | 67,36 | 65,89 | 73,30 |
-| esperto | 34,53 | 49,90 | 59,29 | 64,82 | 69,90 |
+| principiante | 60,14 | 68,67 | 75,22 | 76,04 | 81,25 |
+| medio | 45,39 | 49,94 | 47,84 | 44,84 | 48,39 |
+| esperto | 32,01 | 43,93 | 35,61 | 35,35 | 36,27 |
 
 ### Processo con metà dei voti
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 62,76 | 71,26 | 76,79 | 85,10 | 86,76 |
-| medio | 38,01 | 44,57 | 48,22 | 56,68 | 57,24 |
-| esperto | 22,95 | 36,57 | 45,48 | 53,36 | 58,09 |
+| principiante | 58,20 | 65,11 | 63,14 | 71,35 | 72,62 |
+| medio | 36,19 | 40,01 | 30,24 | 34,45 | 34,33 |
+| esperto | 23,32 | 34,13 | 25,22 | 26,76 | 26,87 |
 
 ### Senza occhiolino
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 50,43 | 63,49 | 78,31 | 82,76 | 89,44 |
-| medio | 26,82 | 32,80 | 45,06 | 49,86 | 59,23 |
-| esperto | 8,92 | 15,66 | 23,98 | 30,81 | 38,10 |
+| principiante | 36,24 | 47,40 | 55,14 | 59,21 | 66,99 |
+| medio | 17,45 | 19,29 | 19,65 | 19,63 | 21,78 |
+| esperto | 5,13 | 7,03 | 5,05 | 5,22 | 4,30 |
 
-### Taratura per tavolo: da 6 giocatori 4 cornetti, 3 rintocchi, 4 Notti
+## Un solo Mestiere in gioco: vittorie dello Jettatore (%), giocatori medi
 
-| Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
-|---|---|---|---|---|---|
-| principiante | 66,34 | 71,26 | 56,81 | 66,50 | 70,60 |
-| medio | 42,09 | 44,57 | 34,80 | 41,72 | 45,16 |
-| esperto | 25,43 | 36,57 | 22,47 | 27,81 | 32,32 |
-
-### Fattucchiera solo da 6 giocatori
-
-| Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
-|---|---|---|---|---|---|
-| principiante | 66,34 | 71,26 | 72,94 | 76,65 | 83,19 |
-| medio | 42,09 | 44,57 | 37,10 | 40,03 | 48,48 |
-| esperto | 25,43 | 36,57 | 23,55 | 28,60 | 35,75 |
-
-### Prima partita: 4 cornetti, 4 rintocchi, 5 Notti (4 Notti da 6 giocatori)
-
-| Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
-|---|---|---|---|---|---|
-| principiante | 33,13 | 43,11 | 32,55 | 38,67 | 39,17 |
-| medio | 11,48 | 13,13 | 10,92 | 11,77 | 12,19 |
-| esperto | 3,08 | 5,83 | 2,97 | 3,66 | 4,17 |
+| Mestiere | In mano a | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
+|---|---|---|---|---|---|---|
+| nessuno | - | 42,09 | 44,57 | 55,39 | 56,68 | 62,62 |
+| comare | Paesano | 39,75 | 41,37 | 53,10 | 53,49 | 61,14 |
+| comare | Jettatore | 42,83 | 44,26 | 54,76 | 55,58 | 63,25 |
+| fabbro | Paesano | 28,51 | 32,07 | 45,14 | 46,42 | 56,48 |
+| fabbro | Jettatore | 42,48 | 44,62 | 56,38 | 59,13 | 67,19 |
+| lampionaio | Paesano | 42,68 | 43,72 | 54,77 | 57,66 | 63,74 |
+| lampionaio | Jettatore | 47,04 | 45,77 | 55,91 | 56,14 | 61,18 |
+| sagrestano | Paesano | 41,71 | 41,94 | 53,32 | 52,99 | 61,12 |
+| sagrestano | Jettatore | 42,30 | 42,96 | 53,86 | 53,33 | 60,79 |
+| sensale | Paesano | 41,48 | 42,57 | 52,12 | 52,98 | 58,67 |
+| sensale | Jettatore | 42,83 | 44,26 | 54,76 | 55,58 | 63,25 |
+| fattucchiera | Paesano | 30,96 | 34,13 | 42,94 | 45,85 | 54,26 |
+| fattucchiera | Jettatore | 41,53 | 41,14 | 54,66 | 54,88 | 62,23 |
+| maresciallo | Paesano | 36,80 | 41,21 | 51,22 | 53,67 | 60,66 |
+| maresciallo | Jettatore | 47,80 | 49,86 | 57,46 | 57,41 | 64,72 |
+| sindaco | Paesano | 36,65 | 40,02 | 48,90 | 50,46 | 57,91 |
+| sindaco | Jettatore | 42,56 | 45,31 | 56,40 | 57,04 | 64,88 |
 
 ## Strategie: vittorie dello Jettatore (%)
 
@@ -126,97 +132,97 @@ Le regole sono quelle della scheda; i comportamenti dei giocatori sono ipotesi (
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 80,90 | 86,36 | 94,21 | 95,43 | 98,06 |
-| medio | 82,52 | 90,82 | 96,70 | 97,82 | 99,30 |
-| esperto | 90,52 | 97,04 | 99,24 | 99,36 | 99,85 |
+| principiante | 74,71 | 83,65 | 88,25 | 88,70 | 92,83 |
+| medio | 78,83 | 88,91 | 93,05 | 94,13 | 96,78 |
+| esperto | 90,49 | 96,90 | 98,17 | 97,71 | 99,41 |
 
 ### Paesani: probabilità di servire chi li cerca invece di inseguire = 0,25
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 70,19 | 75,32 | 86,46 | 88,39 | 92,23 |
-| medio | 62,81 | 68,19 | 78,74 | 80,88 | 85,93 |
-| esperto | 56,55 | 71,77 | 79,75 | 84,10 | 87,42 |
+| principiante | 61,71 | 68,47 | 74,36 | 76,72 | 82,03 |
+| medio | 55,46 | 60,89 | 62,90 | 62,36 | 68,29 |
+| esperto | 52,12 | 68,14 | 60,35 | 63,17 | 65,44 |
 
 ### Paesani: probabilità di servire chi li cerca invece di inseguire = 0,50
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 61,08 | 66,33 | 78,57 | 81,21 | 87,21 |
-| medio | 42,09 | 44,57 | 55,39 | 56,68 | 62,62 |
-| esperto | 25,43 | 36,57 | 48,42 | 53,36 | 59,26 |
+| principiante | 54,20 | 59,37 | 61,63 | 63,19 | 69,91 |
+| medio | 37,79 | 39,53 | 34,38 | 34,23 | 37,92 |
+| esperto | 24,97 | 33,95 | 25,60 | 26,76 | 27,36 |
 
 ### Paesani: probabilità di servire chi li cerca invece di inseguire = 0,75
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 54,78 | 60,11 | 71,09 | 74,99 | 81,51 |
-| medio | 32,19 | 32,06 | 41,87 | 43,44 | 50,95 |
-| esperto | 13,59 | 22,75 | 31,88 | 40,28 | 47,86 |
+| principiante | 47,78 | 53,24 | 51,34 | 54,15 | 59,57 |
+| medio | 29,52 | 30,21 | 24,00 | 23,62 | 26,01 |
+| esperto | 16,01 | 22,54 | 16,68 | 17,32 | 17,65 |
 
 ### Paesani: probabilità di servire chi li cerca invece di inseguire = 1,00
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 50,79 | 54,15 | 67,00 | 71,23 | 78,29 |
-| medio | 27,30 | 26,94 | 35,71 | 36,82 | 45,10 |
-| esperto | 9,70 | 17,77 | 28,17 | 36,95 | 47,72 |
+| principiante | 44,12 | 48,34 | 46,25 | 47,98 | 52,48 |
+| medio | 26,63 | 27,75 | 20,54 | 20,27 | 22,41 |
+| esperto | 12,24 | 18,09 | 13,11 | 15,08 | 16,93 |
 
 ### Jettatore: probabilità di evitare chi lo cerca = 0,00
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 61,65 | 71,19 | 84,06 | 87,51 | 92,68 |
-| medio | 41,16 | 54,37 | 62,80 | 70,95 | 77,17 |
-| esperto | 21,20 | 33,13 | 43,91 | 53,34 | 60,39 |
+| principiante | 53,85 | 64,28 | 68,65 | 72,65 | 78,86 |
+| medio | 38,30 | 49,86 | 40,41 | 43,81 | 45,03 |
+| esperto | 22,16 | 31,36 | 21,72 | 21,52 | 21,79 |
 
 ### Jettatore: probabilità di evitare chi lo cerca = 0,25
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 64,02 | 72,09 | 84,57 | 87,06 | 91,67 |
-| medio | 44,22 | 55,76 | 64,99 | 70,58 | 77,33 |
-| esperto | 25,43 | 36,57 | 48,42 | 53,36 | 59,26 |
+| principiante | 55,91 | 64,72 | 70,19 | 72,70 | 78,35 |
+| medio | 42,10 | 51,15 | 43,65 | 46,72 | 48,01 |
+| esperto | 24,97 | 33,95 | 25,60 | 26,76 | 27,36 |
 
 ### Jettatore: probabilità di evitare chi lo cerca = 0,50
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 65,21 | 71,85 | 83,88 | 86,17 | 90,86 |
-| medio | 45,33 | 51,86 | 63,46 | 66,28 | 74,77 |
-| esperto | 25,02 | 31,66 | 41,03 | 46,31 | 50,80 |
+| principiante | 57,76 | 64,07 | 69,19 | 72,37 | 78,18 |
+| medio | 40,62 | 46,78 | 42,45 | 43,06 | 46,81 |
+| esperto | 23,74 | 29,94 | 23,56 | 23,81 | 25,46 |
 
 ### Jettatore: probabilità di evitare chi lo cerca = 0,75
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 66,61 | 71,55 | 82,73 | 84,28 | 89,22 |
-| medio | 43,86 | 46,06 | 55,98 | 58,67 | 65,02 |
-| esperto | 22,20 | 25,60 | 31,86 | 33,33 | 37,57 |
+| principiante | 58,82 | 63,42 | 68,11 | 69,61 | 76,44 |
+| medio | 38,31 | 40,88 | 36,74 | 35,93 | 39,76 |
+| esperto | 21,97 | 25,31 | 19,47 | 18,52 | 18,73 |
 
 ### Jettatore: probabilità di evitare chi lo cerca = 1,00
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 67,10 | 68,80 | 80,53 | 81,84 | 86,93 |
-| medio | 38,77 | 38,26 | 47,79 | 47,44 | 53,41 |
-| esperto | 19,55 | 20,36 | 23,94 | 24,73 | 26,32 |
+| principiante | 58,65 | 63,14 | 66,59 | 67,00 | 73,63 |
+| medio | 35,68 | 33,75 | 29,01 | 27,10 | 29,89 |
+| esperto | 20,77 | 22,03 | 14,88 | 13,79 | 12,45 |
 
 ### Occhiolino usato appena possibile
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 7,00 | 11,83 | 12,64 | 14,73 | 15,89 |
-| medio | 2,21 | 4,34 | 4,56 | 5,16 | 5,76 |
-| esperto | 0,45 | 0,71 | 0,78 | 0,75 | 0,89 |
+| principiante | 7,63 | 11,31 | 8,32 | 9,57 | 9,25 |
+| medio | 2,75 | 4,35 | 2,81 | 2,84 | 2,74 |
+| esperto | 0,56 | 0,84 | 0,43 | 0,37 | 0,25 |
 
 ### Paese che non vota mai
 
 | Esperienza | 4 giocatori | 5 giocatori | 6 giocatori | 7 giocatori | 8 giocatori |
 |---|---|---|---|---|---|
-| principiante | 71,24 | 85,69 | 88,90 | 91,78 | 92,96 |
-| medio | 69,95 | 77,19 | 78,83 | 80,77 | 82,77 |
-| esperto | 37,24 | 47,27 | 54,41 | 59,67 | 63,89 |
+| principiante | 69,65 | 82,18 | 75,62 | 80,51 | 84,33 |
+| medio | 66,20 | 72,26 | 56,51 | 56,95 | 58,18 |
+| esperto | 32,63 | 41,62 | 26,71 | 27,13 | 26,01 |
 
 ## Griglia completa
 

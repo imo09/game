@@ -1,6 +1,6 @@
 # Istruzioni per la scheda di gioco
 
-Versione 0.3. Ricavate dalla creazione della scheda di Malocchio; si aggiornano a ogni iterazione.
+Versione 0.4. Ricavate dalla creazione della scheda di Malocchio; si aggiornano a ogni iterazione.
 
 ## Principi
 
@@ -23,6 +23,12 @@ Versione 0.3. Ricavate dalla creazione della scheda di Malocchio; si aggiornano 
 | E, L | Esempi | una partita media e almeno due estreme, dall'inizio alla fine, più i casi limite; ogni partita è richiudibile, con titolo, esito e insegnamento sempre in vista |
 | T, LOG | Da testare | dubbi aperti con rimando ai risultati della simulazione, registro delle modifiche |
 | M | Simulazione Monte Carlo | sempre in fondo: equilibrio, finali, combinazioni, strategie, modifiche proposte, simulatore |
+
+## Coinvolgimento
+
+1. **Nessun ruolo vuoto**: ogni giocatore ha almeno una decisione propria, anche chi sta nella fazione numerosa.
+2. **Poteri a testa, una riga ciascuno**: un effetto, una fase, un solo uso. Li riceve anche la fazione nascosta, così mostrarli non prova l'innocenza.
+3. **Ogni potere si misura da solo**: chi non cambia l'esito, o danneggia la propria fazione, si ridisegna.
 
 ## Grafica
 

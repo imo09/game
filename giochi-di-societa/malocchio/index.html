@@ -51,6 +51,14 @@ a{color:inherit}
     <symbol id="s-occhio-chiuso" viewBox="0 0 48 48"><path d="M5 21c6 8.5 12.5 12 19 12s13-3.5 19-12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M12 30l-3 5M24 33.5v6M36 30l3 5" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
     <symbol id="s-casa" viewBox="0 0 48 48"><path fill="currentColor" d="M24 7L6 23h5v17h10V29h6v11h10V23h5z"/></symbol>
     <symbol id="s-salvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--verde)"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s-comare" viewBox="0 0 48 48"><path fill="currentColor" fill-rule="evenodd" d="M10 6h28a6 6 0 0 1 6 6v17a6 6 0 0 1-6 6H24l-11 9v-9h-3a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zm4 7v4h20v-4zm0 9v4h13v-4z"/></symbol>
+    <symbol id="s-fabbro" viewBox="0 0 48 48"><path d="M13 40C5 26 8 8 24 8s19 18 11 32" fill="none" stroke="currentColor" stroke-width="8"/><path d="M7 40h11M30 40h11" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><g fill="var(--foro,var(--surface))"><circle cx="11.5" cy="26" r="1.7"/><circle cx="14" cy="15" r="1.7"/><circle cx="24" cy="8.5" r="1.7"/><circle cx="34" cy="15" r="1.7"/><circle cx="36.5" cy="26" r="1.7"/></g></symbol>
+    <symbol id="s-lampionaio" viewBox="0 0 48 48"><path d="M18 9a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="3"/><path fill="currentColor" fill-rule="evenodd" d="M15 10h18l4 6v20l-4 5H15l-4-5V16zm1 9v14h16V19z"/><path fill="var(--oro)" d="M24 19c4 5 5 7 5 9a5 5 0 0 1-10 0c0-2 1-4 5-9z"/></symbol>
+    <symbol id="s-sagrestano" viewBox="0 0 48 48"><path fill="currentColor" d="M24 10c-6 0-9 4.5-9 10.5V27l-4 6h26l-4-6v-6.5C33 14.5 30 10 24 10z"/><circle cx="24" cy="37.5" r="3" fill="currentColor"/><path d="M8 12c-3 5-3 11 0 16M40 12c3 5 3 11 0 16" fill="none" stroke="var(--oro)" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="s-sensale" viewBox="0 0 48 48"><circle cx="17" cy="26" r="11" fill="none" stroke="currentColor" stroke-width="4.5"/><circle cx="31" cy="26" r="11" fill="none" stroke="var(--oro)" stroke-width="4.5"/><path d="M24 17.5a11 11 0 0 1 4 8.5" fill="none" stroke="currentColor" stroke-width="4.5"/></symbol>
+    <symbol id="s-fattucchiera" viewBox="0 0 48 48"><path fill="currentColor" d="M19 5h10v4h-2v9l11 18a5 5 0 0 1-4 8H14a5 5 0 0 1-4-8l11-18V9h-2z"/><path fill="var(--verde)" d="M17.5 30h13l4 7a2 2 0 0 1-2 3h-17a2 2 0 0 1-2-3z"/></symbol>
+    <symbol id="s-maresciallo" viewBox="0 0 48 48"><path fill="currentColor" d="M3 32c3-3 7-4 9-9 2-7 6-12 12-12s10 5 12 12c2 5 6 6 9 9-7 4-13 5-21 5S10 36 3 32z"/><circle cx="24" cy="24" r="4.5" fill="var(--oro)"/></symbol>
+    <symbol id="s-sindaco" viewBox="0 0 48 48"><path d="M10 6l24 36" stroke="var(--verde)" stroke-width="5"/><path d="M15.5 6l24 36" stroke="var(--foro,#F3F1EA)" stroke-width="4"/><path d="M20.5 6l24 36" stroke="var(--corallo)" stroke-width="5"/><path fill="currentColor" d="M4 27h17v14H4z"/><path fill="var(--oro)" d="M8 24h9v3H8z"/></symbol>
     <marker id="m-sguardo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="var(--muted)"/></marker>
   </defs>
 </svg>
@@ -80,7 +88,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
     <circle cx="120" cy="88" r="16" fill="#1A1F47"/>
     <circle cx="133" cy="75" r="6" fill="#F3F1EA"/>
   </svg>
-  <p class="occhiello">Scheda di gioco <span>bozza v0.3</span></p>
+  <p class="occhiello">Scheda di gioco <span>bozza v0.4</span></p>
   <h1>Malocchio</h1>
   <p class="motto">Uno sguardo ti salva. Un altro, stanotte, porta male.</p>
   <ul class="rapidi">
@@ -88,6 +96,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
     <li><b>10+</b> anni</li>
     <li><b>15-20</b> minuti</li>
     <li>ruoli nascosti</li>
+    <li>un Mestiere a testa</li>
     <li>senza narratore</li>
   </ul>
 </header>
@@ -143,7 +152,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
     <article class="riq">
       <span class="id">A4</span>
       <h3>Il gioco in tre mosse</h3>
-      <p><b>1.</b> Peschi in segreto chi devi guardare negli occhi.<br><b>2.</b> Quattro rintocchi in silenzio per riuscirci.<br><b>3.</b> All'alba si contano i danni e in piazza si cerca il colpevole.</p>
+      <p><b>1.</b> Peschi in segreto chi devi guardare negli occhi.<br><b>2.</b> Quattro rintocchi in silenzio per riuscirci.<br><b>3.</b> All'alba si contano i danni e in piazza si cerca il colpevole.<br><b>+</b> Una volta per partita giochi il tuo <b>Mestiere</b>: scegli bene quando.</p>
     </article>
   </div>
 </section>
@@ -170,6 +179,9 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
 .ventaglio .carta+.carta{margin-left:-22px}
 .ventaglio .carta:nth-child(1){transform:rotate(-6deg)}
 .ventaglio .carta:nth-child(3){transform:rotate(6deg)}
+.carta--mest.carta--grande{font-size:9.5px;letter-spacing:0}
+.carta--mest{border-color:var(--oro);background:var(--surface);--foro:var(--surface)}
+.carta--dorso{background:var(--oro);border-color:var(--oro);color:#1A1F47}
 .gettone{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#1A1F47;color:#F3F1EA;--foro:#1A1F47;box-shadow:inset 0 0 0 3px rgba(255,255,255,.2)}
 .gettone--chiaro{background:#F3F1EA;color:#1A1F47}
 @media (min-width:720px){.componenti{grid-template-columns:1fr 1fr}.comp--largo{grid-column:1 / -1;grid-template-columns:minmax(0,440px) 1fr}.comp--largo .fig{margin-top:0}}
@@ -298,6 +310,21 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
       </div>
     </article>
 
+    <article class="riq comp">
+      <span class="id">C9</span>
+      <div class="fig">
+        <div class="ventaglio">
+          <span class="carta carta--mest"><svg class="sim" width="24" height="24" aria-hidden="true"><use href="#s-fabbro"/></svg>Fabbro</span>
+          <span class="carta carta--mest"><svg class="sim" width="24" height="24" aria-hidden="true"><use href="#s-comare"/></svg>Comare</span>
+          <span class="carta carta--mest"><svg class="sim" width="24" height="24" aria-hidden="true"><use href="#s-sensale"/></svg>Sensale</span>
+        </div>
+      </div>
+      <div>
+        <h3>Carte Mestiere <span class="qta">×8</span></h3>
+        <p>Tutte diverse, una a testa, segrete. Ognuna ha un effetto da usare una sola volta. Dettaglio in R4.</p>
+      </div>
+    </article>
+
   </div>
 </section>
 
@@ -308,14 +335,21 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
 .scheda-ruolo{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0}
 .scheda-ruolo dt{color:var(--muted);font-weight:600}
 .scheda-ruolo dd{margin:0}
+.mestieri{grid-template-columns:minmax(0,1fr);margin-top:12px}
+.mest{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--surface-2)}
+.mest p{font-size:15px;line-height:1.4}
+.tenue{color:var(--muted)}
+.quando{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;color:var(--muted);margin-bottom:4px}
+.quando i{width:20px;height:20px;border-radius:50%;background:var(--notte);color:#F3F1EA;display:grid;place-items:center;font:700 11.5px/1 var(--body)}
+.armi--oro .n{background:var(--oro)!important;color:#1A1F47!important}
 .armi{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
 .armi li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
 .armi .n{width:28px;height:28px;border-radius:50%;background:var(--corallo);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
-@media (min-width:720px){.ruoli{grid-template-columns:1fr 1fr}.ruoli .riq--armi{grid-column:1 / -1}.armi{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:720px){.ruoli{grid-template-columns:1fr 1fr}.ruoli .riq--armi{grid-column:1 / -1}.mestieri{grid-template-columns:1fr 1fr}.armi{grid-template-columns:repeat(3,1fr)}}
 </style>
 <section class="sezione" id="ruoli">
   <h2><span class="lettera">R</span>Ruoli</h2>
-  <p class="intro">Due soli ruoli. Lo Jettatore gioca con le stesse mosse dei Paesani: è l'intenzione a fare la differenza.</p>
+  <p class="intro">Ognuno ha due carte segrete: il <b>Ruolo</b> dice da che parte stai, il <b>Mestiere</b> che cosa sai fare. Anche lo Jettatore ne ha uno.</p>
   <div class="griglia ruoli">
     <article class="riq ruolo">
       <span class="id">R1</span>
@@ -325,7 +359,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
         <dl class="scheda-ruolo">
           <dt>Quanti</dt><dd>tutti tranne uno</dd>
           <dt>Vuole</dt><dd>salvarsi e aiutare gli altri a incrociare il proprio compare</dd>
-          <dt>Può</dt><dd>inseguire, servire, accusare in Piazza</dd>
+          <dt>Può</dt><dd>inseguire, servire, accusare in Piazza e usare il suo Mestiere una volta</dd>
         </dl>
       </div>
     </article>
@@ -337,7 +371,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
         <dl class="scheda-ruolo">
           <dt>Quanti</dt><dd>1</dd>
           <dt>Vuole</dt><dd>lasciare un Paesano senza cornetti</dd>
-          <dt>Può</dt><dd>tutto ciò che fa un Paesano, più il Malocchio una sola volta</dd>
+          <dt>Può</dt><dd>tutto ciò che fa un Paesano, Mestiere compreso, più il Malocchio una sola volta</dd>
         </dl>
       </div>
     </article>
@@ -348,6 +382,46 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
         <li><span class="n">1</span><span><b>Non ricambia.</b> Chi lo ha come compare lo fissa, lui guarda altrove: «Non ti avevo visto».</span></li>
         <li><span class="n">2</span><span><b>Distrae.</b> Fissa qualcuno che non gli serve, per fargli sprecare rintocchi a servirlo.</span></li>
         <li><span class="n">3</span><span><b>Malocchio.</b> Una volta sola: occhiolino durante un incrocio, l'altro perde subito 1 cornetto.</span></li>
+      </ul>
+    </article>
+    <article class="riq riq--armi">
+      <span class="id">R4</span>
+      <h3>Gli otto Mestieri</h3>
+      <p>Due per ogni fase della Notte. Quando dice "scegli un giocatore" puoi scegliere anche te.</p>
+      <div class="griglia mestieri">
+        <div class="riq mest"><span class="id">R4a</span>
+          <span class="carta carta--mest carta--grande"><svg class="sim" width="36" height="36" aria-hidden="true"><use href="#s-comare"/></svg>Comare</span>
+          <div><span class="quando"><i>1</i>Sorte</span><h3>Comare</h3><p>Scegli un giocatore: mostra a tutti la sua carta Compare.</p><p class="tenue">Tutti sanno chi deve servirlo, e il suo compare non ha più scuse.</p></div></div>
+        <div class="riq mest"><span class="id">R4b</span>
+          <span class="carta carta--mest carta--grande"><svg class="sim" width="36" height="36" aria-hidden="true"><use href="#s-fabbro"/></svg>Fabbro</span>
+          <div><span class="quando"><i>1</i>Sorte</span><h3>Fabbro</h3><p>Scegli un giocatore: stanotte non perde cornetti in nessun modo.</p><p class="tenue">Ferma anche l'occhiolino e i processi sbagliati.</p></div></div>
+        <div class="riq mest"><span class="id">R4c</span>
+          <span class="carta carta--mest carta--grande"><svg class="sim" width="36" height="36" aria-hidden="true"><use href="#s-lampionaio"/></svg>Lampionaio</span>
+          <div><span class="quando"><i>2</i>Veglia</span><h3>Lampionaio</h3><p>Prima di un rintocco: non fissi nessuno e guardi tutto il tavolo.</p><p class="tenue">Per un rintocco chi sabota è sotto gli occhi di qualcuno.</p></div></div>
+        <div class="riq mest"><span class="id">R4d</span>
+          <span class="carta carta--mest carta--grande"><svg class="sim" width="36" height="36" aria-hidden="true"><use href="#s-sagrestano"/></svg>Sagrestano</span>
+          <div><span class="quando"><i>2</i>Veglia</span><h3>Sagrestano</h3><p>Dopo il quarto rintocco: ne fai suonare un quinto.</p><p class="tenue">L'ultima occasione, anche per l'occhiolino.</p></div></div>
+        <div class="riq mest"><span class="id">R4e</span>
+          <span class="carta carta--mest carta--grande"><svg class="sim" width="36" height="36" aria-hidden="true"><use href="#s-sensale"/></svg>Sensale</span>
+          <div><span class="quando"><i>3</i>Alba</span><h3>Sensale</h3><p>Scegli un giocatore: un incrocio qualsiasi di stanotte lo salva.</p><p class="tenue">Serve che ne abbia fatto almeno uno.</p></div></div>
+        <div class="riq mest"><span class="id">R4f</span>
+          <span class="carta carta--mest carta--grande"><svg class="sim" width="36" height="36" aria-hidden="true"><use href="#s-fattucchiera"/></svg>Fattucchiera</span>
+          <div><span class="quando"><i>3</i>Alba</span><h3>Fattucchiera</h3><p>Dopo le perdite, scegli un giocatore: riprende 1 cornetto perso.</p><p class="tenue">Non resuscita chi è già a zero.</p></div></div>
+        <div class="riq mest"><span class="id">R4g</span>
+          <span class="carta carta--mest carta--grande"><svg class="sim" width="36" height="36" aria-hidden="true"><use href="#s-maresciallo"/></svg>Maresciallo</span>
+          <div><span class="quando"><i>4</i>Piazza</span><h3>Maresciallo</h3><p>Prima del voto: stanotte il tuo dito vale 2 voti, anche se si rivota.</p><p class="tenue">Potente anche nelle mani sbagliate.</p></div></div>
+        <div class="riq mest"><span class="id">R4h</span>
+          <span class="carta carta--mest carta--grande"><svg class="sim" width="36" height="36" aria-hidden="true"><use href="#s-sindaco"/></svg>Sindaco</span>
+          <div><span class="quando"><i>4</i>Piazza</span><h3>Sindaco</h3><p>Se nessuno ha la maggioranza: altri 30 secondi e si rivota.</p><p class="tenue">Il primo voto ha già scoperto le carte di tutti.</p></div></div>
+      </div>
+    </article>
+    <article class="riq riq--armi">
+      <span class="id">R5</span>
+      <h3>Perché tenerlo segreto</h3>
+      <ul class="armi armi--oro">
+        <li><span class="n">1</span><span><b>Non è un alibi.</b> Lo Jettatore ha un Mestiere vero: mostrarlo non prova che sei un Paesano.</span></li>
+        <li><span class="n">2</span><span><b>Si può mentire.</b> Finché la carta è coperta puoi dire di essere chiunque, o tacere.</span></li>
+        <li><span class="n">3</span><span><b>Presto o tardi.</b> Usato subito aiuta poco, tenuto troppo resta in mano: la partita può finire prima.</span></li>
       </ul>
     </article>
   </div>
@@ -366,14 +440,17 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
   <div class="griglia passi" style="margin-top:14px">
     <article class="riq passo"><span class="id">P1</span><span class="n">1</span><p>Ognuno prende una <b>tessera Casa</b> e <b>3 cornetti</b> e li tiene in vista.</p></article>
     <article class="riq passo"><span class="id">P2</span><span class="n">2</span><p>Mescola 1 Jettatore e i Paesani che servono: una <b>carta Ruolo</b> coperta a testa.</p></article>
-    <article class="riq passo"><span class="id">P3</span><span class="n">3</span><p>Forma il <b>mazzo Compare</b> con le sole Case in gioco e mettilo sulla plancia.</p></article>
-    <article class="riq passo"><span class="id">P4</span><span class="n">4</span><p>Segnalino Notte sulla casella 1, Occhio aperto. Il <b>Campanaro</b> va a chi ha rotto uno specchio più di recente.</p></article>
+    <article class="riq passo"><span class="id">P5</span><span class="n">3</span><p>Una <b>carta Mestiere</b> coperta a testa; le altre tornano nella scatola senza guardarle. In 4-5 giocatori togli prima Fabbro e Fattucchiera.</p></article>
+    <article class="riq passo"><span class="id">P3</span><span class="n">4</span><p>Forma il <b>mazzo Compare</b> con le sole Case in gioco e mettilo sulla plancia.</p></article>
+    <article class="riq passo"><span class="id">P4</span><span class="n">5</span><p>Segnalino Notte sulla casella 1, Occhio aperto. Il <b>Campanaro</b> va a chi ha rotto uno specchio più di recente.</p></article>
   </div>
 </section>
 
 <!-- F - FUNZIONAMENTO -->
 <style>
 .fasi{grid-template-columns:1fr}
+.riq p.usi{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px;margin-top:11px}
+.usi span{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:600;border:1px solid var(--oro);border-radius:999px;padding:3px 9px 3px 7px}
 .fase__testa{display:flex;align-items:center;gap:10px;padding-right:46px}
 .fase__n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--notte);color:#F3F1EA;display:grid;place-items:center;font-weight:700}
 .fase__icone{display:flex;gap:4px;margin-left:auto}
@@ -409,6 +486,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
       <div class="fase__testa"><span class="fase__n">1</span><h3>Sorte</h3></div>
       <p>Ognuno pesca una <b>carta Compare</b> e la guarda in segreto. Chi pesca la propria Casa la scambia, coperta, con il vicino di sinistra.</p>
       <p style="color:var(--muted)">Risultato: ognuno ha un compare ed è il compare di qualcun altro.</p>
+      <p class="usi">Mestieri: <span><svg class="sim" width="18" height="18" aria-hidden="true"><use href="#s-comare"/></svg>Comare</span> <span><svg class="sim" width="18" height="18" aria-hidden="true"><use href="#s-fabbro"/></svg>Fabbro</span></p>
     </article>
 
     <article class="riq">
@@ -444,12 +522,14 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
           <p>Solo lo Jettatore, una volta per partita: occhiolino durante un incrocio. Bruno perde subito 1 cornetto e l'Occhio si chiude.</p>
         </div>
       </div>
+      <p class="usi">Mestieri: <span><svg class="sim" width="18" height="18" aria-hidden="true"><use href="#s-lampionaio"/></svg>Lampionaio</span> <span><svg class="sim" width="18" height="18" aria-hidden="true"><use href="#s-sagrestano"/></svg>Sagrestano</span></p>
     </article>
 
     <article class="riq">
       <span class="id">F3</span>
       <div class="fase__testa"><span class="fase__n">3</span><h3>Alba</h3><span class="fase__icone"><svg class="sim" width="26" height="26" aria-hidden="true"><use href="#s-cornetto"/></svg></span></div>
       <p>Chi non ha girato la carta la mostra a tutti e <b>perde 1 cornetto</b>.</p>
+      <p class="usi">Mestieri: <span><svg class="sim" width="18" height="18" aria-hidden="true"><use href="#s-sensale"/></svg>Sensale</span> <span><svg class="sim" width="18" height="18" aria-hidden="true"><use href="#s-fattucchiera"/></svg>Fattucchiera</span></p>
     </article>
 
     <article class="riq">
@@ -457,7 +537,15 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
       <div class="fase__testa"><span class="fase__n">4</span><h3>Piazza</h3></div>
       <p>2 minuti di discussione libera. Poi, al tre, ognuno <b>indica un sospetto</b> oppure mostra il pugno chiuso.</p>
       <p><b>Processo:</b> se più di metà dei giocatori indica la stessa persona, questa rivela il Ruolo. Se è un Paesano perde 1 cornetto e resta a carta scoperta.</p>
+      <p class="usi">Mestieri: <span><svg class="sim" width="18" height="18" aria-hidden="true"><use href="#s-maresciallo"/></svg>Maresciallo</span> <span><svg class="sim" width="18" height="18" aria-hidden="true"><use href="#s-sindaco"/></svg>Sindaco</span></p>
       <p style="color:var(--muted)">Poi il segnalino Notte avanza, il Campanaro passa a sinistra e le carte Compare si rimescolano.</p>
+    </article>
+
+    <article class="riq">
+      <span class="id">F5</span>
+      <div class="fase__testa"><span class="fase__n">+</span><h3>Usare il Mestiere</h3></div>
+      <p>Nella sua fase, <b>gira la carta</b> davanti a tutti e applica l'effetto. Poi resta scoperta: è già usata. Nessuno è obbligato a usarlo.</p>
+      <p class="tenue">Se due carte si girano insieme si procede in senso orario dal Campanaro. Durante la Veglia si gira la carta senza parlare.</p>
     </article>
   </div>
 
@@ -493,10 +581,12 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
 .rintocchi figcaption{font-size:13px;line-height:1.35;margin-top:4px}
 .rintocchi figcaption b{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .racconto{margin:0 0 10px}
+.compari--mest li{font-size:12.5px;gap:4px}
 .riga{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:start;margin:0 0 7px;font-size:14.5px;line-height:1.4}
-.riga>span{font:700 11px/1 var(--body);letter-spacing:.07em;text-transform:uppercase;border-radius:6px;padding:5px 6px;text-align:center;background:var(--surface-2);color:var(--muted)}
-.riga--processo>span{background:var(--notte);color:#F3F1EA}
-.riga--malocchio>span{background:var(--corallo);color:#fff}
+.riga>span:first-child{font:700 11px/1 var(--body);letter-spacing:.07em;text-transform:uppercase;border-radius:6px;padding:5px 6px;text-align:center;background:var(--surface-2);color:var(--muted)}
+.riga--mestiere>span:first-child{background:var(--oro);color:#1A1F47}
+.riga--processo>span:first-child{background:var(--notte);color:#F3F1EA}
+.riga--malocchio>span:first-child{letter-spacing:0;background:var(--corallo);color:#fff}
 .conta{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .conta li{display:flex;align-items:center;gap:5px;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:5px 7px;min-width:0;flex-wrap:wrap}
 .conta .corni{display:flex;margin-left:auto}
@@ -530,6 +620,8 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
     <article class="riq"><span class="id">L2</span><h3>Incrocio inutile</h3><p>Due giocatori si incrociano ma nessuno dei due è il compare dell'altro: non succede nulla.</p></article>
     <article class="riq"><span class="id">L3</span><h3>Incrocio contestato</h3><p>Se uno dei due nega l'incrocio, non vale. Se ne discute in Piazza.</p></article>
     <article class="riq"><span class="id">L4</span><h3>Processo fatale</h3><p>Un Paesano con 1 cornetto processato per errore resta a zero: vince lo Jettatore.</p></article>
+    <article class="riq"><span class="id">L5</span><h3>Processato, ma con il Mestiere</h3><p>Chi è a carta scoperta dopo un processo sbagliato può ancora usare il proprio Mestiere.</p></article>
+    <article class="riq"><span class="id">L6</span><h3>Occhiolino al protetto</h3><p>Se lo Jettatore fa l'occhiolino a chi ha il ferro del Fabbro, il colpo è sprecato: l'Occhio si chiude e nessuno perde cornetti.</p></article>
   </div>
 </section>
 
@@ -548,17 +640,20 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
   <p class="intro">Valori e regole ancora da verificare al tavolo.</p>
   <div class="griglia prove">
     <article class="riq"><span class="id">T1</span><h3>Rintocchi</h3><p>4 per Notte bastano per salvare tutti senza rendere banale la Veglia?</p><p class="sim-dice">Vedi M4: con 5 rintocchi, tra giocatori medi, il paese diventa nettamente favorito.</p></article>
-    <article class="riq"><span class="id">T2</span><h3>Cornetti e Notti</h3><p>3 cornetti e 5 Notti. Obiettivo indicativo: Jettatore vincente in circa 4 partite su 10.</p><p class="sim-dice">Vedi M2: obiettivo centrato solo a 4-5 giocatori medi.</p></article>
-    <article class="riq"><span class="id">T3</span><h3>Compare ostile</h3><p>Un Paesano con 1 cornetto che pesca lo Jettatore come compare è quasi spacciato. Serve una protezione?</p><p class="sim-dice">Vedi M6d: la sconfitta è certa.</p></article>
+    <article class="riq"><span class="id">T2</span><h3>Cornetti e Notti</h3><p>3 cornetti e 5 Notti. Obiettivo indicativo: Jettatore vincente in circa 4 partite su 10.</p><p class="sim-dice">Vedi M2: con i Mestieri i giocatori medi sono vicini all'obiettivo a ogni tavolo.</p></article>
+    <article class="riq"><span class="id">T3</span><h3>Compare ostile</h3><p>Un Paesano con 1 cornetto che pesca lo Jettatore come compare è quasi spacciato. Serve una protezione?</p><p class="sim-dice">Vedi M6d: con i Mestieri non è più una condanna certa.</p></article>
     <article class="riq"><span class="id">T4</span><h3>Processo a 4</h3><p>Con 4 giocatori servono 3 voti su 4. Troppo difficile da ottenere?</p><p class="sim-dice">Vedi M3: no, il processo giusto chiude <b data-r="base.medio.0.esiti.0"></b>% delle partite a 4.</p></article>
-    <article class="riq"><span class="id">T5</span><h3>Tavoli da 7-8</h3><p>Basta 1 Jettatore o ne servono 2?</p><p class="sim-dice">Vedi M6a: 1 basta, è già favorito.</p></article>
+    <article class="riq"><span class="id">T5</span><h3>Tavoli da 7-8</h3><p>Basta 1 Jettatore o ne servono 2?</p><p class="sim-dice">Vedi M6a: 1 basta.</p></article>
     <article class="riq"><span class="id">T6</span><h3>Sguardi</h3><p>3 secondi a rintocco sono giusti? A un tavolo lungo ci si vede tutti?</p></article>
     <article class="riq"><span class="id">T7</span><h3>Malocchio</h3><p>Nel gioco base, oppure modulo da aggiungere dopo le prime partite?</p><p class="sim-dice">Vedi M6e: decide molte partite, ma solo come colpo finale.</p></article>
     <article class="riq"><span class="id">T8</span><h3>Età e durata</h3><p>10+ e 15-20 minuti sono stime da confermare.</p><p class="sim-dice">Vedi M6h: la durata sembra più breve.</p></article>
+    <article class="riq"><span class="id">T9</span><h3>Mestieri coperti</h3><p>Quanti restano inutilizzati a fine partita? Se sono troppi, l'effetto sorpresa si perde.</p><p class="sim-dice">Vedi M6a: nella simulazione se ne usa meno di metà.</p></article>
+    <article class="riq"><span class="id">T10</span><h3>Otto effetti da ricordare</h3><p>Il testo sulla carta basta, o alla prima partita ne servono meno?</p></article>
   </div>
   <article class="riq registro">
     <span class="id">LOG</span>
     <h3>Registro modifiche</h3>
+    <p><b>v0.4</b> - Aggiunti i Mestieri (C9, P5, R4, R5, F5): ogni giocatore, Jettatore compreso, ha un secondo ruolo segreto da usare una volta. Esempi e simulazione aggiornati.</p>
     <p><b>v0.3</b> - Esempi richiudibili: restano in vista titolo, esito e insegnamento. Regole invariate.</p>
     <p><b>v0.2</b> - Aggiunta la sezione M con la simulazione Monte Carlo. Regole invariate.</p>
     <p><b>v0.1</b> - Prima scheda: regole base, tre esempi su un tavolo da 4.</p>
@@ -619,6 +714,14 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
 .avvia:disabled{opacity:.55}
 .esito-mc{margin-top:14px}
 .esito-mc .grande{font:800 42px/1 var(--display);margin:0}
+.pesi{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 4px;font-variant-numeric:tabular-nums;table-layout:fixed}
+.pesi th{text-align:left;font-weight:600;padding:7px 4px 7px 0}
+.pesi thead th{color:var(--muted);font-size:12.5px;vertical-align:bottom}
+.pesi th span{display:flex;align-items:center;gap:6px}
+.pesi td{padding:7px 4px;border-top:1px solid var(--line)}
+.pesi tbody th{border-top:1px solid var(--line)}
+.dl{display:inline-block;height:12px;border-radius:0 3px 3px 0;margin-right:6px;vertical-align:-1px;min-width:2px}
+.dl--p{background:var(--v-paese)}.dl--j{background:var(--v-jett)}
 .prove-fatte{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px;font-variant-numeric:tabular-nums}
 .prove-fatte th{text-align:left;color:var(--muted);font-weight:600}
 .prove-fatte td,.prove-fatte th{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}
@@ -628,7 +731,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
 </style>
 <section class="sezione" id="montecarlo">
   <h2><span class="lettera">M</span>Simulazione Monte Carlo</h2>
-  <p class="intro">Con le regole attuali il gioco è equilibrato a 4-5 giocatori medi; da 6 in su favorisce lo Jettatore.</p>
+  <p class="intro">Con i Mestieri i giocatori medi stanno vicini all'equilibrio a ogni tavolo. I principianti restano in difficoltà.</p>
   <div class="griglia mc">
 
     <article class="riq largo">
@@ -650,7 +753,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
       <h3>Come finiscono le partite</h3>
       <ul class="leg"><li><i class="k0"></i>processo giusto</li><li><i class="k1"></i>Notti superate o autogol</li><li><i class="k2"></i>occhiolino</li><li><i class="k3"></i>Alba o processo sbagliato</li></ul>
       <div id="m-finali"></div>
-      <p>Giocatori medi, valori in %. Blu vince il paese, rosso lo Jettatore. L'occhiolino decide più di un terzo delle partite.</p>
+      <p>Giocatori medi, valori in %. Blu vince il paese, rosso lo Jettatore. L'occhiolino decide circa una partita su tre.</p>
     </article>
 
     <article class="riq">
@@ -673,22 +776,30 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
     </article>
 
     <article class="riq largo">
+      <span class="id">M8</span>
+      <h3>Quanto pesa ogni Mestiere</h3>
+      <p>Un solo Mestiere in gioco, 6 giocatori medi: di quanti punti cambia la vittoria dello Jettatore rispetto a una partita senza Mestieri (<b data-r="varianti.senzaMestieri.medio.2"></b>%). Sotto 1 punto la differenza può essere caso.</p>
+      <div id="m-mestieri"></div>
+      <p>Fattucchiera e Fabbro sono i più forti, per questo escono dai tavoli da 4-5. Il Lampionaio sembra debole perché la simulazione conta solo l'effetto sugli altri, non ciò che scopre guardando: va provato al tavolo.</p>
+    </article>
+
+    <article class="riq largo">
       <span class="id">M6</span>
       <h3>Cosa cambiare nel gioco</h3>
       <p>Proposte non ancora applicate alle regole. Le percentuali sono vittorie dello Jettatore con giocatori medi.</p>
       <div class="griglia scelte">
-        <div class="riq"><span class="id">M6a</span><h3>Tavoli da 6-8</h3>
-          <p>Più Paesani vuol dire più bersagli: oggi si va da <b data-r="base.medio.2.jett"></b>% a <b data-r="base.medio.4.jett"></b>%.</p>
-          <p class="cosa"><b>(a)</b> 4 cornetti, 3 rintocchi, 4 Notti: <b data-r="varianti.tarata.medio.2"></b>%, <b data-r="varianti.tarata.medio.3"></b>%, <b data-r="varianti.tarata.medio.4"></b>%.<br><b>(b)</b> Una Fattucchiera che una volta si rivela e ridà 1 cornetto: <b data-r="varianti.ruolo.medio.2"></b>%, <b data-r="varianti.ruolo.medio.3"></b>%, <b data-r="varianti.ruolo.medio.4"></b>%.</p></div>
+        <div class="riq"><span class="id">M6a</span><h3>Mestieri usati</h3>
+          <p>I tavoli da 6-8 sono riequilibrati: a 8 giocatori si passa da <b data-r="varianti.senzaMestieri.medio.4"></b>% a <b data-r="base.medio.4.jett"></b>%. Però si giocano in media <b data-r="base.medio.0.usati"></b> Mestieri su 4 e <b data-r="base.medio.4.usati"></b> su 8.</p>
+          <p class="cosa"><b>(a)</b> Lasciare così: il dubbio su quando usarli è parte del gioco. <b>(b)</b> Premiare chi lo usa, o farlo scadere alla quarta Notte.</p></div>
         <div class="riq"><span class="id">M6b</span><h3>Prima partita</h3>
           <p>Tra principianti lo Jettatore vince dal <b data-r="base.principiante.0.jett"></b>% al <b data-r="base.principiante.4.jett"></b>%.</p>
-          <p class="cosa">Regola d'avvio: 4 cornetti e 4 rintocchi, 5 Notti in 4-5 giocatori e 4 Notti in 6-8. Si scende tra <b data-r="varianti.primaPartita.principiante" data-f="min"></b>% e <b data-r="varianti.primaPartita.principiante" data-f="max"></b>%.</p></div>
+          <p class="cosa">Regola d'avvio: 4 cornetti a testa invece di 3, il resto invariato. Si scende tra <b data-r="varianti.cornetti4.principiante" data-f="min"></b>% e <b data-r="varianti.cornetti4.principiante" data-f="max"></b>%.</p></div>
         <div class="riq"><span class="id">M6c</span><h3>Regola mancante</h3>
           <p>Un Paesano e lo Jettatore possono finire i cornetti nella stessa Alba. Succede fino al <b data-r="base.principiante.4.pari"></b>% delle partite (8 principianti).</p>
           <p class="cosa">Da decidere chi vince. Qui la vittoria è assegnata allo Jettatore.</p></div>
         <div class="riq"><span class="id">M6d</span><h3>Compare ostile</h3>
-          <p>Con 1 cornetto e lo Jettatore come compare la sconfitta è certa: gli basta non ricambiare. Capita in circa 1 partita su 4.</p>
-          <p class="cosa">Far valere qualsiasi incrocio a chi ha 1 cornetto aiuta poco: a 6 giocatori <b data-r="varianti.ultimoSguardo.medio.2"></b>% contro <b data-r="base.medio.2.jett"></b>%.</p></div>
+          <p>Con 1 cornetto e lo Jettatore come compare la sconfitta era certa. Con i Mestieri, a 6 giocatori, la partita si perde quella Notte nel <b data-r="base.medio.2.condannati"></b>% dei casi: Fabbro e Sensale danno una via d'uscita.</p>
+          <p class="cosa">A 4-5 giocatori resta quasi una condanna (<b data-r="base.medio.0.condannati"></b>% a 4), perché il Fabbro non c'è.</p></div>
         <div class="riq"><span class="id">M6e</span><h3>Segnalino Occhio inutile</h3>
           <p>Il cornetto perso si vede: la simulazione dà quindi per creduta la vittima e lo Jettatore viene processato. Usato appena possibile, l'occhiolino lo fa vincere al massimo nel <b data-r="strategie.precoce.medio" data-f="max"></b>% dei casi: conviene solo come colpo finale.</p>
           <p class="cosa"><b>(a)</b> Togliere il segnalino. <b>(b)</b> Far pagare il cornetto solo all'Alba, così il colpo resta coperto.</p></div>
@@ -699,7 +810,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
           <p>Nel <b data-r="base.medio.1.scambi"></b>% delle Notti qualcuno pesca la propria Casa, e scambiandola scopre chi lo cercherà. È un aiuto al paese: rimescolando, a 5 giocatori si passa da <b data-r="base.medio.1.jett"></b>% a <b data-r="varianti.rimescola.medio.1"></b>%.</p>
           <p class="cosa">Tenere lo scambio e dichiararlo nelle regole come indizio.</p></div>
         <div class="riq"><span class="id">M6h</span><h3>Ultima Piazza e durata</h3>
-          <p>Dopo l'ultima Alba il paese ha già vinto: votare può solo farlo perdere. In media si gioca per <b data-r="base.medio.1.notti"></b>-<b data-r="base.medio.4.notti"></b> Notti, circa 10-12 minuti se una Notte ne dura 3,50 <span class="ipotesi">ipotesi</span>.</p>
+          <p>Dopo l'ultima Alba il paese ha già vinto: votare può solo farlo perdere. In media si gioca per <b data-r="base.medio.1.notti"></b>-<b data-r="base.medio.4.notti"></b> Notti, circa 8-11 minuti se una Notte ne dura 3,50 <span class="ipotesi">ipotesi</span>.</p>
           <p class="cosa">Togliere la Piazza dell'ultima Notte; rivedere i 15-20 minuti dichiarati.</p></div>
       </div>
     </article>
@@ -719,7 +830,8 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
         </div>
         <div class="spunte">
           <label><input type="checkbox" id="s-malocchio" checked>Malocchio in gioco</label>
-          <label><input type="checkbox" id="s-fattucchiera">Fattucchiera</label>
+          <label><input type="checkbox" id="s-mestieri" checked>Mestieri in gioco</label>
+          <label><input type="checkbox" id="s-senzaForti" checked>In 4-5 senza Fabbro e Fattucchiera</label>
           <label><input type="checkbox" id="s-ultimoSguardo">Con 1 cornetto salva qualsiasi incrocio</label>
           <label><input type="checkbox" id="s-rimescola">Rimescolare invece di scambiare</label>
           <label><input type="checkbox" id="s-votiMeta">Processo con metà dei voti</label>
@@ -808,6 +920,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
   var ESEMPI = [
     {
       id: 'E1', titolo: 'Partita media: il paese resiste fino all\u2019alba', jett: 'D', tipo: 'caso medio',
+      mestieri: { A: 'Sensale', B: 'Sindaco', C: 'Sagrestano', D: 'Lampionaio' },
       notti: [
         {
           compari: { A: 'B', B: 'C', C: 'D', D: 'A' },
@@ -821,33 +934,41 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
         },
         { compari: { A: 'C', C: 'A', B: 'D', D: 'B' }, perde: [], t: 'Compari reciproci: al primo rintocco due incroci salvano tutti.', piazza: 'Nessuna accusa.' },
         { compari: { A: 'B', B: 'D', D: 'C', C: 'A' }, perde: ['A'], t: 'Ada e Bruno non si trovano: quando lei insegue lui insegue, quando lei serve lui serve. Dario gioca pulito.', piazza: 'Sembra un errore onesto: tutti mostrano il pugno.' },
-        { compari: { A: 'D', D: 'B', B: 'C', C: 'A' }, perde: ['A'], t: 'Ada ha bisogno di Dario, che non la ricambia mai: «Inseguivo Bruno».', piazza: 'Ada e Clara indicano Dario, Bruno resta in dubbio: 2 voti su 4, niente processo.' },
-        { compari: { A: 'B', B: 'A', C: 'D', D: 'C' }, perde: [], t: 'Ada ha 1 cornetto e l\u2019Occhio è ancora aperto: guarda soltanto Bruno. Dario la fissa per tre rintocchi, lei non alza mai gli occhi su di lui.' }
+        { compari: { A: 'D', D: 'B', B: 'C', C: 'A' }, perde: ['A'], t: 'Ada ha bisogno di Dario, che per quattro rintocchi guarda altrove: «Inseguivo Bruno».',
+          mVeglia: { q: 'Sagrestano', t: 'Clara gira il Sagrestano: un quinto rintocco per salvare Ada.' },
+          mVeglia2: { q: 'Lampionaio', t: 'Dario gira subito il Lampionaio: «Controllo io il tavolo». È la scusa perfetta per non ricambiare Ada.' },
+          piazza: 'Ada e Clara indicano Dario, Bruno resta in dubbio: 2 voti su 4, niente processo.' },
+        { compari: { A: 'D', D: 'A', B: 'C', C: 'B' }, perde: ['D'], t: 'Ada ha 1 cornetto e il suo compare è proprio Dario, con l\u2019Occhio ancora aperto. Non lo guarda mai: incrocia Clara, che le serve a poco. Bruno e Clara si salvano a vicenda.',
+          mAlba: { q: 'Sensale', t: 'Ada gira il Sensale: l\u2019incrocio con Clara vale come quello con il compare. È salva.' } }
       ],
       fine: 'Alba dopo la quinta Notte: ogni Paesano ha almeno 1 cornetto. Vince il paese.', vince: 'paese',
-      lezione: 'Due mancati incroci con lo stesso giocatore accendono il sospetto, ma senza maggioranza non c\u2019è processo.'
+      lezione: 'Il Sensale tenuto fino all\u2019ultima Notte salva la partita. Un Mestiere mostrato, invece, non prova l\u2019innocenza: Dario lo usa come scusa.'
     },
     {
       id: 'E2', titolo: 'Caso estremo: partita lampo', jett: 'B', tipo: 'caso estremo',
+      mestieri: { A: 'Comare', B: 'Lampionaio', C: 'Sensale', D: 'Sindaco' },
       notti: [
         {
           compari: { A: 'B', B: 'A', C: 'D', D: 'C' }, perde: ['A', 'B'],
+          mSorte: { q: 'Comare', t: 'Ada gira la Comare e mostra a tutti la propria carta Compare: cerca Bruno.' },
           t: 'Ada e Bruno sono compari reciproci: basterebbe un incrocio. Lei lo fissa per 4 rintocchi, lui guarda sempre altrove. Clara e Dario, salvi dal primo rintocco, vedono tutto.',
           piazza: 'Ada, Clara e Dario indicano Bruno: 3 voti su 4.',
           processo: { chi: 'B', t: 'Bruno rivela il Ruolo: è lo Jettatore.' }
         }
       ],
       fine: 'Jettatore processato alla prima Notte. Vince il paese.', vince: 'paese',
-      lezione: 'Con compari reciproci, schivarsi è plateale. Allo Jettatore conviene sabotare solo quando ha una scusa credibile.'
+      lezione: 'Con la carta Compare in vista, schivarsi è plateale. Allo Jettatore conviene sabotare solo quando ha una scusa credibile.'
     },
     {
       id: 'E3', titolo: 'Caso estremo: processo sbagliato e Malocchio', jett: 'C', tipo: 'caso estremo',
+      mestieri: { A: 'Sagrestano', B: 'Sensale', C: 'Maresciallo', D: 'Comare' },
       notti: [
         { compari: { A: 'B', B: 'C', C: 'D', D: 'A' }, perde: ['B', 'D'], t: 'Clara non ricambia Bruno: «Inseguivo Dario». Ada e Dario invece si mancano per errore.', piazza: 'Bruno indica Clara. Dario e Clara indicano Ada. Nessuna maggioranza.' },
         {
           compari: { A: 'D', D: 'C', C: 'B', B: 'A' }, perde: ['B', 'C'],
           t: 'Clara fissa Ada fingendo di cercarla: Ada spreca rintocchi a servirla e non ricambia mai Bruno. Clara rinuncia anche al proprio incrocio, per sembrare una vittima.',
-          piazza: 'Bruno: «Ada, ti ho fissata quattro volte». Bruno, Clara e Dario indicano Ada: 3 voti su 4.',
+          mPiazza: { q: 'Maresciallo', t: 'Clara gira il Maresciallo: il suo dito vale 2 voti.' },
+          piazza: 'Bruno: «Ada, ti ho fissata quattro volte». Bruno e Clara indicano Ada, Dario mostra il pugno: 3 voti su 4.',
           processo: { chi: 'A', t: 'Ada rivela il Ruolo: è una Paesana. Perde 1 cornetto e resta a carta scoperta.' }
         },
         {
@@ -860,7 +981,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
         }
       ],
       fine: 'Bruno resta senza cornetti. Vince lo Jettatore.', vince: 'jett',
-      lezione: 'Con 1 cornetto e l\u2019Occhio aperto, servire qualcuno di cui non ti fidi può costare la partita.'
+      lezione: 'Il Maresciallo dello Jettatore condanna un\u2019innocente. E il Sensale di Bruno resta coperto: la prima Notte aveva incrociato Ada e poteva salvarsi.'
     }
   ];
 
@@ -887,14 +1008,18 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
     return '<p class="riga' + (tipo ? ' riga--' + tipo : '') + '"><span>' + etichetta + '</span>' + testo + '</p>';
   }
 
+  function icona(m) { return '<svg class="sim" width="18" height="18" aria-hidden="true"><use href="#s-' + m.toLowerCase() + '"/></svg>'; }
+
   function gioca(es) {
     var corn = { A: 3, B: 3, C: 3, D: 3 }, scoperti = new Set();
     var h = '<article class="riq esempio"><span class="id">' + es.id + '</span><h3>' + es.titolo + '</h3>'
       + '<span class="tag">' + es.tipo + '</span><span class="tag tag--jett">Jettatore: ' + G[es.jett].nome + '</span>'
-      + '<details class="svolgi"><summary>Partita Notte per Notte (' + es.notti.length + ')</summary>';
+      + '<details class="svolgi"><summary>Partita Notte per Notte (' + es.notti.length + ')</summary>'
+      + '<p class="micro" style="margin-top:12px">Mestieri segreti</p><ul class="compari compari--mest" aria-label="Mestieri dei giocatori">' + Object.keys(G).map(function (k) { return '<li>' + sim(G[k].casa, 16) + '<b>' + G[k].nome + '</b>' + icona(es.mestieri[k]) + es.mestieri[k] + '</li>'; }).join('') + '</ul>';
+    var mest = function (m) { return m ? riga('Mestiere', '<span class="testo">' + icona(m.q) + ' ' + m.t + '</span>', 'mestiere') : ''; };
     es.notti.forEach(function (n, i) {
       var salvi = new Set(), perde = [], chiusa = false;
-      h += '<section class="notte"><h4>Notte ' + (i + 1) + '</h4>' + htmlCompari(n.compari);
+      h += '<section class="notte"><h4>Notte ' + (i + 1) + '</h4>' + htmlCompari(n.compari) + mest(n.mSorte);
       if (n.rintocchi) {
         h += '<div class="rintocchi">';
         n.rintocchi.forEach(function (r, j) {
@@ -920,8 +1045,10 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
         perde = n.perde;
       }
       if (!chiusa) {
+        h += mest(n.mVeglia) + mest(n.mVeglia2) + mest(n.mAlba);
         perde.forEach(function (k) { corn[k]--; });
         h += riga('Alba', perde.length ? nomi(perde) + (perde.length > 1 ? ' perdono 1 cornetto a testa.' : ' perde 1 cornetto.') : 'Nessuno perde cornetti.');
+        h += mest(n.mPiazza);
         if (n.piazza) h += riga('Piazza', n.piazza);
         if (n.processo) {
           if (n.processo.chi !== es.jett) { corn[n.processo.chi]--; scoperti.add(n.processo.chi); }
@@ -997,9 +1124,16 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
     + barre('Jettatore: evita chi lo cerca', serie('sabotaggio'), 'Il sabotaggio continuo si paga: rende di più colpire una Notte su quattro.')
     + barre('Paese in Piazza', [['non vota mai', S.senzaVoto.medio[2]], ['vota', R.base.medio[2].jett]], 'Accusare conviene, anche se ' + due(R.base.medio[2].sbagliati) + '% dei processi colpisce un innocente.');
 
+  // M8: 6 giocatori medi
+  var senza = R.varianti.senzaMestieri.medio[2], NOMI = { comare: 'Comare', fabbro: 'Fabbro', lampionaio: 'Lampionaio', sagrestano: 'Sagrestano', sensale: 'Sensale', fattucchiera: 'Fattucchiera', maresciallo: 'Maresciallo', sindaco: 'Sindaco' };
+  function delta(v) { var d = v - senza; return '<td><span class="dl dl--' + (d < 0 ? 'p' : 'j') + '" style="width:' + Math.abs(d) / 13 * 40 + '%"></span><b>' + (d < 0 ? '\u2212' : '+') + due(Math.abs(d)) + '</b></td>'; }
+  el('m-mestieri').innerHTML = '<table class="pesi"><thead><tr><th scope="col">Mestiere</th><th scope="col">a un Paesano</th><th scope="col">allo Jettatore</th></tr></thead><tbody>'
+    + Object.keys(NOMI).sort(function (a, b) { return R.singoli[a].paese[2] - R.singoli[b].paese[2]; }).map(function (m) {
+      return '<tr><th scope="row"><span><svg class="sim" width="20" height="20" aria-hidden="true"><use href="#s-' + m + '"/></svg>' + NOMI[m] + '</span></th>' + delta(R.singoli[m].paese[2]) + delta(R.singoli[m].jett[2]) + '</tr>'; }).join('') + '</tbody></table>';
+
   // M7
-  var CAMPI = ['giocatori', 'cornetti', 'rintocchi', 'notti'], SPUNTE = ['malocchio', 'fattucchiera', 'ultimoSguardo', 'rimescola', 'votiMeta'];
-  var ETI = { fattucchiera: 'Fattucchiera', ultimoSguardo: 'ultimo sguardo', rimescola: 'rimescola', votiMeta: 'metà dei voti' };
+  var CAMPI = ['giocatori', 'cornetti', 'rintocchi', 'notti'], SPUNTE = ['malocchio', 'mestieri', 'senzaForti', 'ultimoSguardo', 'rimescola', 'votiMeta'];
+  var ETI = { ultimoSguardo: 'ultimo sguardo', rimescola: 'rimescola', votiMeta: 'metà dei voti' };
   var CHIAVE = 'malocchio-simulatore', prove = [], seme = 1;
   try { var s = JSON.parse(localStorage.getItem(CHIAVE) || 'null'); if (s) {
     CAMPI.concat('profilo', 'partite').forEach(function (k) { if (s[k]) { var c = el('s-' + k), prima = c.value; c.value = s[k]; if (!c.value) c.value = prima; } });
@@ -1016,15 +1150,17 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
     bottone.disabled = true; bottone.textContent = 'Simulo...';
     setTimeout(function () {
       var x = M.simula({ regole: regole, profilo: ricorda.profilo, partite: +ricorda.partite, seme: 1000 + seme++ });
-      var extra = SPUNTE.filter(function (k) { return k !== 'malocchio' && regole[k]; }).map(function (k) { return ETI[k]; });
+      var extra = SPUNTE.filter(function (k) { return ETI[k] && regole[k]; }).map(function (k) { return ETI[k]; });
       if (!regole.malocchio) extra.push('senza Malocchio');
+      if (!regole.mestieri) extra.push('senza Mestieri');
+      else if (!regole.senzaForti && regole.giocatori <= 5) extra.push('tutti gli 8 Mestieri');
       prove.unshift({ testo: regole.giocatori + ' ' + LIVELLI[ricorda.profilo] + ', ' + regole.cornetti + ' cornetti, ' + regole.rintocchi + ' rintocchi, ' + regole.notti + ' Notti' + (extra.length ? ', ' + extra.join(', ') : ''), v: x.jettatore });
       prove = prove.slice(0, 8);
       var g = x.jettatore < 35 ? 'Favorisce il paese.' : x.jettatore > 45 ? 'Favorisce lo Jettatore.' : 'In equilibrio.';
       el('s-esito').innerHTML = '<p class="grande">' + due(x.jettatore) + '%</p><p>Vittorie dello Jettatore, margine ±' + due(x.margine) + '. <b>' + g + '</b></p>'
         + '<ul class="leg"><li><i class="k0"></i>processo giusto</li><li><i class="k1"></i>Notti superate o autogol</li><li><i class="k2"></i>occhiolino</li><li><i class="k3"></i>Alba o processo sbagliato</li></ul>'
         + pila(M.ESITI.map(function (e) { return x.esiti[e]; }))
-        + '<p>Notti medie ' + due(x.notti) + '. Cornetti persi all\'Alba: ' + due(x.mancati) + '% dei giocatori ogni Notte. Processi sbagliati: ' + due(x.sbagliati) + '%.</p>'
+        + '<p>Notti medie ' + due(x.notti) + '. Mestieri usati ' + due(x.usati) + '. Senza incrocio all\'Alba: ' + due(x.mancati) + '% dei giocatori ogni Notte. Processi sbagliati: ' + due(x.sbagliati) + '%.</p>'
         + '<table class="prove-fatte"><thead><tr><th>Prove fatte</th><th>Jettatore %</th></tr></thead><tbody>' + prove.map(function (p) { return '<tr><td>' + p.testo + '</td><td>' + due(p.v) + '</td></tr>'; }).join('') + '</tbody></table>';
       bottone.disabled = false; bottone.textContent = 'Simula';
     }, 30);

@@ -29,7 +29,9 @@ Object.keys(M.PROFILI).forEach(function (pr) {
     assert(Math.abs(t - 100) < 1e-6);
     assert(Math.abs(x.jettatore - x.esiti.alba - x.esiti.occhiolino - x.esiti.errore) < 1e-6);
     assert(x.notti >= 1 && x.notti <= 5);
-    assert(x.spacciati === 0 || x.condannati === 100); // T3: senza correzioni la condanna e' certa
+    assert(x.usati >= 0 && x.usati <= g); // un uso a testa
+    x = M.simula({ partite: 2000, profilo: pr, regole: { giocatori: g, mestieri: false } });
+    assert(x.usati === 0 && (x.spacciati === 0 || x.condannati === 100)); // T3: senza Mestieri la condanna e' certa
   }
 });
 
@@ -38,4 +40,7 @@ assert.strictEqual(M.simula({ partite: 2000, regole: { cornetti: 6 }, senzaVoto:
 assert.strictEqual(M.simula({ partite: 2000, regole: { malocchio: false } }).esiti.occhiolino, 0);
 assert.strictEqual(M.simula({ partite: 2000, senzaVoto: true }).processi, 0);
 assert.strictEqual(M.simula({ partite: 2000, regole: { rimescola: true } }).scambi, 0);
+M.MESTIERI.forEach(function (m) { ['paese', 'jett'].forEach(function (a) {
+  assert(M.simula({ partite: 2000, regole: { mestieri: false, soloMestiere: m, soloA: a } }).usati <= 1);
+}); });
 console.log('Tutti i controlli superati');

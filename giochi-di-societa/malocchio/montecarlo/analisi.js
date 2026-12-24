@@ -1,4 +1,4 @@
-// Analisi in blocco: node analisi.js  (circa 6 minuti)
+// Analisi in blocco: node analisi.js  (circa 5 minuti)
 // Scrive risultati.js (letto dalla scheda), griglia.csv e RISULTATI.md
 var fs = require('fs'), path = require('path'), M = require('./motore.js');
 var TAVOLI = [4, 5, 6, 7, 8], PROFILI = ['principiante', 'medio', 'esperto'], ESITI = M.ESITI;
@@ -23,13 +23,14 @@ var ris = { partite: 0, obiettivo: OBIETTIVO, tavoli: TAVOLI, base: {}, varianti
 // 1. Regole attuali
 PROFILI.forEach(function (p) { ris.base[p] = TAVOLI.map(function (n) {
   var s = esegui(p, n, {}, {}, GRANDE);
-  return { jett: d2(s.jettatore), margine: d2(s.margine), esiti: ESITI.map(function (e) { return d2(s.esiti[e]); }), notti: d2(s.notti),
+  return { jett: d2(s.jettatore), margine: d2(s.margine), esiti: ESITI.map(function (e) { return d2(s.esiti[e]); }), notti: d2(s.notti), usati: d2(s.usati),
     durata: s.durata.slice(1).map(d2), mancati: d2(s.mancati), scambi: d2(s.scambi), processi: d2(s.processi), sbagliati: d2(s.sbagliati), pari: d2(s.pari), spacciati: d2(s.spacciati), condannati: d2(s.condannati) };
 }); });
 
 // 2. Varianti di regole, una alla volta e nella combinazione proposta
 var VARIANTI = {
-  fattucchiera: ['Fattucchiera', { fattucchiera: true }],
+  senzaMestieri: ['Senza Mestieri (regole v0.3)', { mestieri: false }],
+  tuttiOtto: ['Tutti gli 8 Mestieri anche con 4-5 giocatori', { senzaForti: false }],
   ultimoSguardo: ['Ultimo sguardo: con 1 cornetto salva qualsiasi incrocio', { ultimoSguardo: true }],
   rintocchi5: ['5 rintocchi', { rintocchi: 5 }],
   cornetti4: ['4 cornetti', { cornetti: 4 }],
@@ -37,12 +38,14 @@ var VARIANTI = {
   notti6: ['6 Notti', { notti: 6 }],
   rimescola: ['Rimescolare invece di scambiare', { rimescola: true }],
   votiMeta: ['Processo con metà dei voti', { votiMeta: true }],
-  senzaMalocchio: ['Senza occhiolino', { malocchio: false }],
-  tarata: ['Taratura per tavolo: da 6 giocatori 4 cornetti, 3 rintocchi, 4 Notti', function (n) { return n >= 6 ? { cornetti: 4, rintocchi: 3, notti: 4 } : {}; }],
-  ruolo: ['Fattucchiera solo da 6 giocatori', function (n) { return { fattucchiera: n >= 6 }; }],
-  primaPartita: ['Prima partita: 4 cornetti, 4 rintocchi, 5 Notti (4 Notti da 6 giocatori)', function (n) { return { cornetti: 4, rintocchi: 4, notti: n >= 6 ? 4 : 5 }; }]
+  senzaMalocchio: ['Senza occhiolino', { malocchio: false }]
 };
 Object.keys(VARIANTI).forEach(function (k) { ris.varianti[k] = perTutti(VARIANTI[k][1], {}, MEDIO); ris.varianti[k].nome = VARIANTI[k][0]; });
+
+// 2b. Un solo Mestiere in gioco, in mano a un Paesano o allo Jettatore: giocatori medi
+ris.singoli = {};
+M.MESTIERI.forEach(function (m) { ris.singoli[m] = {}; ['paese', 'jett'].forEach(function (a) {
+  ris.singoli[m][a] = TAVOLI.map(function (n) { return d2(esegui('medio', n, { mestieri: false, soloMestiere: m, soloA: a }, {}, MEDIO).jettatore); }); }); });
 
 // 3. Strategie: si muove un comportamento alla volta
 [['servi', [0, 0.25, 0.5, 0.75, 1]], ['sabotaggio', [0, 0.25, 0.5, 0.75, 1]]].forEach(function (c) {
@@ -62,7 +65,7 @@ PROFILI.forEach(function (p) { ris.griglia.valori[p] = {}; TAVOLI.forEach(functi
     return d2(s.jettatore);
   }); }); });
 }); });
-ris.partite = 15 * GRANDE + (Object.keys(VARIANTI).length + 5 + 5 + 2) * 15 * MEDIO + (csv.length - 1) * PICCOLO;
+ris.partite = 15 * GRANDE + (Object.keys(VARIANTI).length + 5 + 5 + 2) * 15 * MEDIO + M.MESTIERI.length * 2 * TAVOLI.length * MEDIO + (csv.length - 1) * PICCOLO;
 
 scrivi('risultati.js', 'window.RISULTATI = ' + JSON.stringify(ris) + ';\n');
 scrivi('griglia.csv', '\ufeff' + csv.join('\r\n') + '\r\n');
@@ -77,8 +80,11 @@ var md = '# Malocchio - risultati Monte Carlo\n\nFile generato da `analisi.js`. 
   + 'Le regole sono quelle della scheda; i comportamenti dei giocatori sono ipotesi (vedi `PROFILI` in `motore.js`). I confronti tra varianti sono più affidabili dei valori assoluti.\n\n'
   + '## Regole attuali: vittorie dello Jettatore (%)\n\n' + tabJett({ principiante: ris.base.principiante.map(function (x) { return x.jett; }), medio: ris.base.medio.map(function (x) { return x.jett; }), esperto: ris.base.esperto.map(function (x) { return x.jett; }) })
   + '\n\n## Regole attuali: come finiscono le partite, giocatori medi (%)\n\n'
-  + tab(['Giocatori', 'Processo giusto', 'Notti superate', 'Autogol', 'Alba', 'Occhiolino', 'Processo sbagliato', 'Notti medie', 'Cadute simultanee'], ris.base.medio.map(function (x, i) { return [TAVOLI[i]].concat(x.esiti.map(it), it(x.notti), it(x.pari)); }))
+  + tab(['Giocatori', 'Processo giusto', 'Notti superate', 'Autogol', 'Alba', 'Occhiolino', 'Processo sbagliato', 'Notti medie', 'Cadute simultanee', 'Mestieri usati'], ris.base.medio.map(function (x, i) { return [TAVOLI[i]].concat(x.esiti.map(it), it(x.notti), it(x.pari), it(x.usati)); }))
   + '\n\n## Varianti: vittorie dello Jettatore (%)\n' + Object.keys(VARIANTI).map(function (k) { return '\n### ' + VARIANTI[k][0] + '\n\n' + tabJett(ris.varianti[k]) + '\n'; }).join('')
+  + '\n## Un solo Mestiere in gioco: vittorie dello Jettatore (%), giocatori medi\n\n'
+  + tab(['Mestiere', 'In mano a'].concat(testa.slice(1)), [['nessuno', '-'].concat(ris.varianti.senzaMestieri.medio.map(it))].concat(M.MESTIERI.reduce(function (o, m) {
+      return o.concat([[m, 'Paesano'].concat(ris.singoli[m].paese.map(it)), [m, 'Jettatore'].concat(ris.singoli[m].jett.map(it))]); }, []))) + '\n'
   + '\n## Strategie: vittorie dello Jettatore (%)\n'
   + [['servi', 'Paesani: probabilità di servire chi li cerca invece di inseguire'], ['sabotaggio', 'Jettatore: probabilità di evitare chi lo cerca']].map(function (c) {
       return ris.strategie[c[0]].valori.map(function (v, i) { return '\n### ' + c[1] + ' = ' + it(v) + '\n\n' + tabJett(ris.strategie[c[0]].esiti[i]) + '\n'; }).join(''); }).join('')
