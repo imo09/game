@@ -80,7 +80,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
     <circle cx="120" cy="88" r="16" fill="#1A1F47"/>
     <circle cx="133" cy="75" r="6" fill="#F3F1EA"/>
   </svg>
-  <p class="occhiello">Scheda di gioco <span>bozza v0.2</span></p>
+  <p class="occhiello">Scheda di gioco <span>bozza v0.3</span></p>
   <h1>Malocchio</h1>
   <p class="motto">Uno sguardo ti salva. Un altro, stanotte, porta male.</p>
   <ul class="rapidi">
@@ -479,6 +479,9 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
 .tag{display:inline-block;font:600 12px/1 var(--body);border-radius:999px;padding:5px 9px;margin:8px 6px 0 0;border:1px solid var(--line);color:var(--muted)}
 .tag--jett{border-color:var(--corallo);color:var(--corallo)}
 .notte{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+.svolgi>summary{cursor:pointer;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-weight:700;font-size:14.5px}
+.svolgi[open]>summary{margin-bottom:2px}
+.svolgi:not([open])+.fine{margin-top:10px}
 .notte>h4{font:800 17px/1.2 var(--display);margin-bottom:8px}
 .compari{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .compari li{display:flex;align-items:center;gap:5px;font-size:13px;background:var(--surface-2);border-radius:8px;padding:5px 7px;min-width:0}
@@ -556,6 +559,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
   <article class="riq registro">
     <span class="id">LOG</span>
     <h3>Registro modifiche</h3>
+    <p><b>v0.3</b> - Esempi richiudibili: restano in vista titolo, esito e insegnamento. Regole invariate.</p>
     <p><b>v0.2</b> - Aggiunta la sezione M con la simulazione Monte Carlo. Regole invariate.</p>
     <p><b>v0.1</b> - Prima scheda: regole base, tre esempi su un tavolo da 4.</p>
   </article>
@@ -886,7 +890,8 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
   function gioca(es) {
     var corn = { A: 3, B: 3, C: 3, D: 3 }, scoperti = new Set();
     var h = '<article class="riq esempio"><span class="id">' + es.id + '</span><h3>' + es.titolo + '</h3>'
-      + '<span class="tag">' + es.tipo + '</span><span class="tag tag--jett">Jettatore: ' + G[es.jett].nome + '</span>';
+      + '<span class="tag">' + es.tipo + '</span><span class="tag tag--jett">Jettatore: ' + G[es.jett].nome + '</span>'
+      + '<details class="svolgi"><summary>Partita Notte per Notte (' + es.notti.length + ')</summary>';
     es.notti.forEach(function (n, i) {
       var salvi = new Set(), perde = [], chiusa = false;
       h += '<section class="notte"><h4>Notte ' + (i + 1) + '</h4>' + htmlCompari(n.compari);
@@ -925,7 +930,7 @@ h1{font-size:clamp(46px,14vw,88px);font-weight:800;font-style:italic;line-height
       }
       h += htmlConta(corn, scoperti) + '</section>';
     });
-    h += '<p class="fine' + (es.vince === 'jett' ? ' fine--jett' : '') + '">' + es.fine + '</p>'
+    h += '</details><p class="fine' + (es.vince === 'jett' ? ' fine--jett' : '') + '">' + es.fine + '</p>'
       + '<p class="lezione"><b>Cosa insegna:</b> ' + es.lezione + '</p></article>';
     return h;
   }

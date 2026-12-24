@@ -6,7 +6,7 @@ Raccolta di giochi in fase di ideazione, organizzati per tipologia.
 
 | Tipologia | Gioco | Versione | In breve |
 |---|---|---|---|
-| [Giochi di società](giochi-di-societa/) | [Malocchio](giochi-di-societa/malocchio/) | bozza v0.2 | Ruoli nascosti e sguardi, 4-8 giocatori |
+| [Giochi di società](giochi-di-societa/) | [Malocchio](giochi-di-societa/malocchio/) | bozza v0.3 | Ruoli nascosti e sguardi, 4-8 giocatori |
 
 ## Struttura
 

@@ -1,6 +1,6 @@
 # Istruzioni per la scheda di gioco
 
-Versione 0.2. Ricavate dalla creazione della scheda di Malocchio; si aggiornano a ogni iterazione.
+Versione 0.3. Ricavate dalla creazione della scheda di Malocchio; si aggiornano a ogni iterazione.
 
 ## Principi
 
@@ -20,7 +20,7 @@ Versione 0.2. Ricavate dalla creazione della scheda di Malocchio; si aggiornano 
 | R | Riquadri specifici | sezioni proprie del tipo di gioco, per esempio i ruoli |
 | P | Preparazione | passi numerati, uno per riquadro |
 | F, V | Funzionamento | fasi del turno in ordine, mini-schemi per le azioni chiave, condizioni di fine partita |
-| E, L | Esempi | una partita media e almeno due estreme, dall'inizio alla fine, più i casi limite |
+| E, L | Esempi | una partita media e almeno due estreme, dall'inizio alla fine, più i casi limite; ogni partita è richiudibile, con titolo, esito e insegnamento sempre in vista |
 | T, LOG | Da testare | dubbi aperti con rimando ai risultati della simulazione, registro delle modifiche |
 | M | Simulazione Monte Carlo | sempre in fondo: equilibrio, finali, combinazioni, strategie, modifiche proposte, simulatore |
 
