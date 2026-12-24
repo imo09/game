@@ -1,4 +1,4 @@
-// Taglia la corda - motore di simulazione. Usato dalla scheda (browser) e dalle analisi (Node.js).
+// Viaggi pazzi - motore di simulazione. Usato dalla scheda (browser) e dalle analisi (Node.js).
 // REGOLE = prese dalla scheda. PROFILI, STILI e IPOTESI = come giocano le persone, da tarare con le partite vere.
 (function (radice) {
   'use strict';
@@ -410,5 +410,5 @@
   }
 
   var api = { TIPI: TIPI, REGOLE: REGOLE, PROFILI: PROFILI, STILI: STILI, IPOTESI: IPOTESI, TEMPO: TEMPO, generatore: generatore, porti: porti, scillaVa: scillaVa, nuova: nuova, valuta: valuta, simula: simula, racconta: racconta, completa: completa };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api; else radice.TagliaLaCorda = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else radice.ViaggiPazzi = api;
 })(typeof window !== 'undefined' ? window : this);

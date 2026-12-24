@@ -6,4 +6,4 @@ Giochi da tavolo e di gruppo, con carte, plancia, segnalini o sola interazione t
 |---|---|---|---|---|
 | [Malocchio](malocchio/) | bozza v0.4 | 4-8 | 15-20 minuti (ipotesi) | ruoli nascosti, poteri una tantum, sguardi, deduzione, voto |
 | [Ci sta](ci-sta/) | bozza v0.2 | 4-10, in 2 squadre | 17-20 minuti (ipotesi) | asta, associazioni, girate di disturbo |
-| [Taglia la corda](taglia-la-corda/) | bozza v0.1 | 3-6 | 17-40 minuti (ipotesi) | percorso, scelta dei dadi, azzardo, alleanze e tradimenti |
+| [Viaggi pazzi](viaggi-pazzi/) | bozza v0.2 | 3-6 | 17-40 minuti (ipotesi) | percorso, scelta dei dadi, azzardo, alleanze e tradimenti |

@@ -1,6 +1,6 @@
-# Taglia la corda - risultati della simulazione
+# Viaggi pazzi - risultati della simulazione
 
-Regole della bozza v0.1, set Odissea, 4 giocatori salvo dove indicato. Partite simulate: 2.436.000. Margine sulle vittorie (95%): ±0,35 punti per le regole attuali. Il margine non copre gli errori sulle ipotesi di comportamento, che pesano di più.
+Regole della bozza v0.2, set Odissea, 4 giocatori salvo dove indicato. Partite simulate: 2.436.000. Margine sulle vittorie (95%): ±0,35 punti per le regole attuali. Il margine non copre gli errori sulle ipotesi di comportamento, che pesano di più.
 
 ## Regole attuali
 

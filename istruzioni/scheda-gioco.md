@@ -1,6 +1,6 @@
 # Istruzioni per la scheda di gioco
 
-Versione 0.6. Ricavate dalla creazione delle schede di Malocchio, Ci sta e Taglia la corda; si aggiornano a ogni iterazione.
+Versione 0.6. Ricavate dalla creazione delle schede di Malocchio, Ci sta e Viaggi pazzi; si aggiornano a ogni iterazione.
 
 ## Requisiti di ogni gioco
 
