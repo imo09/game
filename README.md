@@ -8,6 +8,7 @@ Raccolta di giochi in fase di ideazione, organizzati per tipologia.
 |---|---|---|---|
 | [Giochi di società](giochi-di-societa/) | [Malocchio](giochi-di-societa/malocchio/) | bozza v0.4 | Ruoli nascosti, Mestieri e sguardi, 4-8 giocatori |
 | [Giochi di società](giochi-di-societa/) | [Ci sta](giochi-di-societa/ci-sta/) | bozza v0.2 | Asta e associazioni a squadre, 4-10 giocatori, 18+ |
+| [Giochi di società](giochi-di-societa/) | [Viaggi pazzi](giochi-di-societa/viaggi-pazzi/) | bozza v0.2 | Percorso con dadi, mostri e tradimenti, 3-6 giocatori, 18+ |
 
 ## Struttura
 
@@ -18,6 +19,7 @@ istruzioni/              regole comuni a tutti i giochi
 giochi-di-societa/       una cartella per tipologia
   ci-sta/                una cartella per gioco
   malocchio/             una cartella per gioco
+  viaggi-pazzi/          una cartella per gioco
     index.html           scheda di gioco
     montecarlo/          motore, analisi e risultati
 ```
