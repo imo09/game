@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheda di gioco Taglia la corda</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;700;800&family=Caesar+Dressing&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Vaso a figure nere: argilla, vernice nera, ingobbio chiaro. Verde = salvo, rosso = morte, blu = mare, oro = obolo. */
+  color-scheme:light;--bg:#F6ECD9;--surface:#FFF9EC;--surface-2:#EEDFC2;--ink:#1A1410;--muted:#66564A;--line:#D6C29C;
+  --argilla:#C4582A;--nero:#1A1410;--ingobbio:#F3E6CC;--mare:#1F5C7A;--salvo:#27704A;--morte:#B3261E;--oro:#D9A21B;--ipo:#8A5A00;
+  --titoli:"Alegreya",Georgia,"Times New Roman",serif;--insegna:"Caesar Dressing","Alegreya",Georgia,serif;--testo:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14100C;--surface:#211913;--surface-2:#30251B;--ink:#F3E6CC;--muted:#C2B099;--line:#4D3D2D;--mare:#7DBDDC;--salvo:#74C592;--morte:#FF8D7E;--ipo:#F0B840}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14100C;--surface:#211913;--surface-2:#30251B;--ink:#F3E6CC;--muted:#C2B099;--line:#4D3D2D;--mare:#7DBDDC;--salvo:#74C592;--morte:#FF8D7E;--ipo:#F0B840}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 var(--testo);overflow-x:clip}
+.dentro{max-width:1060px;margin:0 auto;padding:0 16px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+h2{font:800 clamp(26px,6vw,36px)/1.1 var(--titoli);display:flex;align-items:center;gap:12px}
+h3{font:800 20px/1.2 var(--titoli);padding-right:52px}
+h4{font:800 17px/1.3 var(--testo)}
+.riq>h4{padding-right:50px}
+.lettera{font:800 21px/1 var(--titoli);background:var(--argilla);color:#1A1410;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 3px #1A1410}
+.sezione{padding:44px 0 0}
+.intro{color:var(--muted);margin:8px 0 16px;max-width:64ch}
+.griglia{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.riq{position:relative;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.riq p{margin:7px 0 0}
+.id{position:absolute;top:12px;right:12px;font:700 13px/1 var(--testo);color:var(--muted);background:var(--surface);border:1.5px solid var(--line);border-radius:3px;padding:4px 6px}
+.ipotesi,.proposta{font:700 13px/1 var(--testo);color:var(--ipo);border-bottom:2px dotted currentColor;margin-left:4px;white-space:nowrap}
+.proposta{color:var(--salvo)}
+.fig{background:var(--surface-2);border-radius:4px;margin:10px 0 0;padding:10px;display:grid;place-items:center}
+.fig svg{display:block;width:100%;max-width:330px;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mare);outline-offset:2px}
+.salvo{color:var(--salvo)}.morte{color:var(--morte)}
+.greca{height:16px;background:#1A1410 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M0 13h16V3H6v6h5' fill='none' stroke='%23C4582A' stroke-width='2'/%3E%3C/svg%3E") repeat-x}
+@media (min-width:720px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.largo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Illustrazioni: definite una volta, riusate in tutta la scheda -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="nave" viewBox="0 0 64 48"><path d="M31 27V5" stroke="currentColor" stroke-width="3"/><path d="M15 7q17 5 34 0v15q-17-5-34 0z" fill="currentColor"/><path d="M3 27h49l8-9v8c0 8-7 14-15 14H17C9 40 4 35 3 27z" fill="currentColor"/><circle cx="50" cy="31" r="3.2" fill="#F3E6CC"/><circle cx="50.6" cy="31" r="1.4" fill="#1A1410"/><path d="M14 40l-4 7M24 40l-4 7M34 40l-4 7M44 40l-4 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="scilla" viewBox="0 0 64 64"><g fill="none" stroke="#1A1410" stroke-linecap="round"><path d="M30 58c-10-14 9-20 3-31-3-6 0-12 7-13" stroke-width="9"/><path d="M13 58c-6-11 7-15 4-24" stroke-width="6"/><path d="M49 58c7-9-4-13 1-22" stroke-width="6"/></g><g fill="#1A1410"><path d="M35 5l23 5-13 4 13 6-23 3z"/><path d="M21 25L4 28l10 3-10 5 18 1z"/><path d="M46 30l16 1-9 3 9 4-16 2z"/><path d="M2 58q7.500-7 15 0t15 0 15 0 15 0v6H2z"/></g><circle cx="41" cy="10.500" r="2.200" fill="#F3E6CC"/><circle cx="17" cy="29.500" r="1.600" fill="#F3E6CC"/><circle cx="50.500" cy="33.500" r="1.600" fill="#F3E6CC"/><path d="M28 50c-4-9 8-14 4-23" fill="none" stroke="#F3E6CC" stroke-width="1.600" stroke-dasharray="1 4" stroke-linecap="round"/></symbol>
+    <symbol id="obolo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#D9A21B"/><circle cx="32" cy="32" r="24.500" fill="none" stroke="#1A1410" stroke-width="2" stroke-dasharray="2 3.100"/><path d="M20 23q12-9 24 0v15q0 12-12 12T20 38z" fill="#1A1410"/><circle cx="26.500" cy="30" r="5" fill="#D9A21B"/><circle cx="37.500" cy="30" r="5" fill="#D9A21B"/><circle cx="26.500" cy="30" r="2" fill="#1A1410"/><circle cx="37.500" cy="30" r="2" fill="#1A1410"/><path d="M32 33l-2.600 5.200h5.200z" fill="#D9A21B"/></symbol>
+    <symbol id="vendetta" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="currentColor"/><circle cx="32" cy="32" r="24.500" fill="none" stroke="#F3E6CC" stroke-width="2"/><path d="M32 9l5.500 27h-11z" fill="#F3E6CC"/><path d="M21 36h22v4.500H21zM29 40.500h6V50h-6z" fill="#F3E6CC"/><circle cx="32" cy="53" r="3.600" fill="#F3E6CC"/></symbol>
+    <symbol id="cima" viewBox="0 0 64 64"><g fill="none" stroke-width="7"><circle cx="23" cy="32" r="15" stroke="#B98A4A"/><circle cx="41" cy="32" r="15" stroke="#B98A4A"/><circle cx="23" cy="32" r="15" stroke="#7A5527" stroke-dasharray="3 5.300"/><circle cx="41" cy="32" r="15" stroke="#7A5527" stroke-dasharray="3 5.300"/></g></symbol>
+    <symbol id="ancora" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="12" r="5" stroke-width="4"/><path d="M32 17v36M21 27h22M10 38q2 16 22 16t22-16"/></g><path d="M5 45l5-11 7 7zM59 45l-5-11-7 7z" fill="currentColor"/></symbol>
+    <symbol id="coppa" viewBox="0 0 64 64"><path d="M8 18h48q-2 17-24 17T8 18zM29 34h6v14h-6zM19 48h26v5H19z" fill="currentColor"/><path d="M9 21q-8-1-6 6t10 2M55 21q8-1 6 6t-10 2" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/></symbol>
+    <symbol id="fulmine" viewBox="0 0 64 64"><path d="M37 3L13 36h15l-7 25 30-37H35z" fill="currentColor"/></symbol>
+    <symbol id="cavallo" viewBox="0 0 64 64"><g fill="currentColor"><rect x="12" y="24" width="34" height="18" rx="4"/><path d="M38 28l7-17 9 4-6 15zM45 9l15-2 2 8-14 3zM16 40h5v9h-5zM37 40h5v9h-5zM12 27l-8 10 3 2 8-8z"/><circle cx="19" cy="53" r="5.500"/><circle cx="40" cy="53" r="5.500"/></g><circle cx="52" cy="12" r="1.500" fill="#F3E6CC"/><circle cx="19" cy="53" r="1.800" fill="#F3E6CC"/><circle cx="40" cy="53" r="1.800" fill="#F3E6CC"/></symbol>
+    <symbol id="itaca" viewBox="0 0 64 64"><path d="M2 56q30-34 60 0z" fill="currentColor"/><path d="M22 22l10-9 10 9zM24 24h16v3H24zM25 28h3v10h-3zM30.500 28h3v10h-3zM36 28h3v10h-3z" fill="currentColor"/><path d="M2 58q7.500-5 15 0t15 0 15 0 15 0" fill="none" stroke="#F3E6CC" stroke-width="2"/></symbol>
+    <g id="pallino"><circle r="3.100" fill="#1A1410"/></g>
+    <symbol id="d1" viewBox="0 0 32 32"><rect x="1.500" y="1.500" width="29" height="29" rx="6" fill="#F3E6CC" stroke="#1A1410" stroke-width="2"/><use href="#pallino" x="16" y="16"/></symbol>
+    <symbol id="d2" viewBox="0 0 32 32"><rect x="1.500" y="1.500" width="29" height="29" rx="6" fill="#F3E6CC" stroke="#1A1410" stroke-width="2"/><use href="#pallino" x="9" y="9"/><use href="#pallino" x="23" y="23"/></symbol>
+    <symbol id="d3" viewBox="0 0 32 32"><rect x="1.500" y="1.500" width="29" height="29" rx="6" fill="#F3E6CC" stroke="#1A1410" stroke-width="2"/><use href="#pallino" x="9" y="9"/><use href="#pallino" x="16" y="16"/><use href="#pallino" x="23" y="23"/></symbol>
+    <symbol id="d4" viewBox="0 0 32 32"><rect x="1.500" y="1.500" width="29" height="29" rx="6" fill="#F3E6CC" stroke="#1A1410" stroke-width="2"/><use href="#pallino" x="9" y="9"/><use href="#pallino" x="23" y="9"/><use href="#pallino" x="9" y="23"/><use href="#pallino" x="23" y="23"/></symbol>
+    <symbol id="d5" viewBox="0 0 32 32"><rect x="1.500" y="1.500" width="29" height="29" rx="6" fill="#F3E6CC" stroke="#1A1410" stroke-width="2"/><use href="#pallino" x="9" y="9"/><use href="#pallino" x="23" y="9"/><use href="#pallino" x="16" y="16"/><use href="#pallino" x="9" y="23"/><use href="#pallino" x="23" y="23"/></symbol>
+    <symbol id="d6" viewBox="0 0 32 32"><rect x="1.500" y="1.500" width="29" height="29" rx="6" fill="#F3E6CC" stroke="#1A1410" stroke-width="2"/><use href="#pallino" x="9" y="8"/><use href="#pallino" x="23" y="8"/><use href="#pallino" x="9" y="16"/><use href="#pallino" x="23" y="16"/><use href="#pallino" x="9" y="24"/><use href="#pallino" x="23" y="24"/></symbol>
+    <!-- Carte del set Odissea: figure nere su disco d'argilla -->
+    <symbol id="c-calmo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C4582A"/><circle cx="32" cy="22" r="8.500" fill="#1A1410"/><g fill="none" stroke="#1A1410" stroke-width="4" stroke-linecap="round"><path d="M10 39q5.500-6 11 0t11 0 11 0 11 0M14 50q4.500-5 9 0t9 0 9 0 9 0"/></g></symbol>
+    <symbol id="c-vento" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C4582A"/><g fill="none" stroke="#1A1410" stroke-width="5" stroke-linecap="round"><path d="M10 25h25a7 7 0 1 0-7-7M10 37h34a6.500 6.500 0 1 1-6.500 6.500M10 49h14"/></g></symbol>
+    <symbol id="c-sirene" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C4582A"/><g fill="#1A1410"><ellipse cx="29" cy="38" rx="14" ry="9.500"/><circle cx="43" cy="22" r="6.500"/><path d="M36 33l5-9 5 4-4 9zM17 35L6 29l3 13z"/><circle cx="52" cy="17" r="2.800"/></g><g fill="none" stroke="#1A1410" stroke-width="3" stroke-linecap="round"><path d="M26 47v8M33 47v8M54.500 17V7l-5 2"/></g><path d="M20 37q8-11 17-1" fill="none" stroke="#F3E6CC" stroke-width="2.200" stroke-linecap="round"/><circle cx="45" cy="21" r="1.300" fill="#F3E6CC"/></symbol>
+    <symbol id="c-cariddi" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C4582A"/><path d="M32 32a3.500 3.500 0 0 1 7 0a9 9 0 0 1-18 0a14.500 14.500 0 0 1 29 0a20 20 0 0 1-40 0" fill="none" stroke="#1A1410" stroke-width="4.600" stroke-linecap="round"/></symbol>
+    <symbol id="c-ciclope" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C4582A"/><circle cx="32" cy="34" r="20" fill="#1A1410"/><circle cx="32" cy="29" r="8" fill="#F3E6CC"/><circle cx="32" cy="29" r="3.500" fill="#1A1410"/><g fill="none" stroke="#F3E6CC" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M21 19q11-6 22 0M22 44l3.500 3.500 3.300-3.500 3.200 3.500 3.200-3.500 3.300 3.500 3.500-3.500"/></g></symbol>
+    <symbol id="c-dono" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C4582A"/><path d="M26 9h12v4q0 4 3 7 7 8 7 16c0 9-7 13-11 16h3v3.500H24V52h3c-4-3-11-7-11-16q0-8 7-16 3-3 3-7z" fill="#1A1410"/><path d="M26 15q-9 1-8 11M38 15q9 1 8 11" fill="none" stroke="#1A1410" stroke-width="3.200" stroke-linecap="round"/><path d="M17.500 33h29M18 39h28" stroke="#F3E6CC" stroke-width="2.200"/></symbol>
+    <symbol id="c-circe" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C4582A"/><g fill="#1A1410"><path d="M15 24L13 9l13 8zM49 24l2-15-13 8z"/><circle cx="32" cy="35" r="19"/></g><ellipse cx="32" cy="41" rx="9.500" ry="7" fill="#F3E6CC"/><circle cx="28.200" cy="41" r="2.100" fill="#1A1410"/><circle cx="35.800" cy="41" r="2.100" fill="#1A1410"/><circle cx="24" cy="28.500" r="2.400" fill="#F3E6CC"/><circle cx="40" cy="28.500" r="2.400" fill="#F3E6CC"/></symbol>
+    <symbol id="c-tiresia" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C4582A"/><path d="M8 36q24-21 48 0-24 21-48 0z" fill="#1A1410"/><circle cx="32" cy="36" r="8" fill="#F3E6CC"/><circle cx="32" cy="36" r="3.600" fill="#1A1410"/><g stroke="#1A1410" stroke-width="4" stroke-linecap="round"><path d="M32 9v8M17 14l4.500 6.500M47 14l-4.500 6.500"/></g></symbol>
+    <symbol id="c-tempesta" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C4582A"/><path d="M17 33a8.500 8.500 0 0 1 1.500-16.800 12.500 12.500 0 0 1 24-2A9.700 9.700 0 0 1 47 33z" fill="#1A1410"/><path d="M33 30l-9 14h7l-3.500 12 13-17h-7l5-9z" fill="#1A1410" stroke="#C4582A" stroke-width="1.600" stroke-linejoin="round"/></symbol>
+    <symbol id="c-lotofagi" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#C4582A"/><g fill="#1A1410" stroke="#C4582A" stroke-width="1.400" stroke-linejoin="round"><path d="M32 44q-22 2-24-10 18-2 24 10zM32 44q22 2 24-10-18-2-24 10z"/><path d="M32 43q-17-4-18-21 15 4 18 21zM32 43q17-4 18-21-15 4-18 21z"/><path d="M32 12q10 14 0 31-10-17 0-31z"/></g><path d="M13 52q19 7 38 0" fill="none" stroke="#1A1410" stroke-width="4" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- TESTATA -->
+<style>
+.testata{background:#1A1410;color:#F3E6CC;overflow:hidden}
+.testata .dentro{display:grid;gap:16px;padding-top:26px;padding-bottom:28px}
+.insegna{font:400 clamp(44px,13.5vw,92px)/.95 var(--insegna);color:#E0703C;letter-spacing:.01em}
+.insegna span{display:block;color:#F3E6CC}
+.taglio{display:block;width:min(100%,420px);height:auto;margin-top:6px}
+.motto{margin:0;font-size:21px;line-height:1.3;max-width:28ch;font-weight:700}
+.rapidi{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16.500px}
+.rapidi b{color:#E0703C}
+.fregio{width:100%;max-width:440px;height:auto;display:block;border-radius:6px}
+.indice{background:var(--argilla);color:#1A1410}
+.indice ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;gap:4px 18px;flex-wrap:wrap;max-width:1060px}
+.indice a{font-weight:800;font-size:15.500px;text-decoration:none;display:block;padding:5px 0}
+.indice a:hover{text-decoration:underline}
+@media (min-width:800px){.testata .dentro{grid-template-columns:minmax(0,1fr) 440px;align-items:center;padding-top:38px;padding-bottom:40px}.testata .fregio{grid-column:2;grid-row:1/4}}
+</style>
+<div class="greca"></div>
+<header class="testata"><div class="dentro">
+  <div><h1 class="insegna" aria-label="Taglia la corda"><span aria-hidden="true">Taglia</span><span aria-hidden="true" style="color:#E0703C">la corda</span></h1>
+    <svg class="taglio" viewBox="0 0 420 26" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="7"><path d="M4 10h168q14 0 22 9" stroke="#B98A4A"/><path d="M416 10H250q-14 0-20 9" stroke="#B98A4A"/><path d="M4 10h168q14 0 22 9" stroke="#7A5527" stroke-dasharray="3 6"/><path d="M416 10H250q-14 0-20 9" stroke="#7A5527" stroke-dasharray="3 6"/></g><path d="M203 0l10 2-5 22-6-1z" fill="#F3E6CC"/></svg></div>
+  <p class="motto">Tornare a Itaca è facile. Basta che affoghi qualcun altro.</p>
+  <ul class="rapidi"><li><b>3-6</b> giocatori</li><li><b>18+</b> anni</li><li><b data-r="tavoli.3.minuti" data-f="intero"></b>-<b data-r="tavoli.6.minuti" data-f="intero"></b> minuti</li><li>set <b>Odissea</b></li><li>bozza v0.1</li></ul>
+  <svg class="fregio" viewBox="0 0 440 190" role="img" aria-label="Una nave nera in fuga da Scilla sotto un fulmine"><rect width="440" height="190" fill="#C4582A"/><use href="#fulmine" x="196" y="12" width="46" height="46" style="color:#1A1410"/><use href="#nave" x="34" y="62" width="150" height="112" style="color:#1A1410"/><use href="#scilla" x="262" y="26" width="158" height="158"/><path d="M0 172q11-9 22 0t22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0v18H0z" fill="#1A1410"/><path d="M0 0h440v10H0z" fill="#1A1410"/><path d="M4 5h432" stroke="#C4582A" stroke-width="2" stroke-dasharray="10 6"/></svg>
+</div></header>
+<div class="greca"></div>
+<nav class="indice" aria-label="Sezioni della scheda"><ul>
+  <li><a href="#obiettivo">A Obiettivo</a></li><li><a href="#componenti">C Componenti</a></li><li><a href="#regole">R Carte e colpi bassi</a></li><li><a href="#preparazione">P Preparazione</a></li><li><a href="#funzionamento">F Turno</a></li><li><a href="#esempi">E Esempi</a></li><li><a href="#prove">T Da testare</a></li><li><a href="#montecarlo">M Monte Carlo</a></li>
+</ul></nav>
+
+<!-- A -->
+<style>
+.dati{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 18px;margin:10px 0 0}
+.dati dt{color:var(--muted)}.dati dd{margin:0;font-weight:700}
+.mosse{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:9px}
+.mosse li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.mosse b:first-child{font:800 26px/1.05 var(--titoli);color:var(--argilla)}
+</style>
+<section class="sezione" id="obiettivo"><div class="dentro">
+  <h2><span class="lettera">A</span>Obiettivo e dati</h2>
+  <p class="intro">Un gioco di percorso per adulti: si naviga, si bestemmia, ci si lega e ci si tradisce. Si muore spesso, ma non si esce mai dal gioco.</p>
+  <div class="griglia g3">
+    <article class="riq"><span class="id">A1</span><h3>Obiettivo</h3>
+      <p>Riportare la tua nave da Troia a Itaca prima degli altri. Vince un solo capitano.</p>
+      <p>Se i Proci finiscono il banchetto prima che qualcuno arrivi, vince chi è più vicino a casa.</p></article>
+    <article class="riq"><span class="id">A2</span><h3>Dati principali</h3>
+      <dl class="dati"><dt>Giocatori</dt><dd>3-6, tutti contro tutti</dd><dt>Età</dt><dd>18+</dd><dt>Durata</dt><dd><span data-r="tavoli.3.minuti" data-f="intero"></span>-<span data-r="tavoli.6.minuti" data-f="intero"></span> minuti <span class="ipotesi">ipotesi</span></dd><dt>Giri</dt><dd>da <span id="giri-min"></span> a <span data-g="proci+1"></span></dd><dt>Genere</dt><dd>percorso, azzardo, colpi bassi</dd><dt>Eliminazione</dt><dd>nessuna: chi muore risorge</dd></dl></article>
+    <article class="riq"><span class="id">A3</span><h3>Il gioco in tre mosse</h3>
+      <ol class="mosse"><li><b>1</b><span>Tiri 2 dadi: uno muove la tua nave, l'altro muove Scilla. Decidi tu quale.</span></li><li><b>2</b><span>Scopri la carta dove ti fermi: un dono, un mostro o un guaio per tutti.</span></li><li><b>3</b><span>Chi muore risorge al porto alle sue spalle, con un obolo in tasca e un conto da regolare.</span></li></ol></article>
+  </div>
+</div></section>
+
+<!-- C -->
+<style>
+.vaso{background:#1A1410;color:#F3E6CC;margin-top:44px;padding-bottom:40px}
+.vaso .intro{color:#D9C6A6}
+.vaso .riq{background:#241B14;color:#F3E6CC;border-color:#4D3D2D}
+.vaso .id{background:#241B14;color:#C2B099;border-color:#4D3D2D}
+.vaso .fig{background:#30251B}
+.vaso .ipotesi{color:#F0B840}
+.tab{width:100%;height:auto;display:block}
+.carta{width:var(--w,96px);aspect-ratio:5/7;background:#F3E6CC;color:#1A1410;border:3px solid #1A1410;border-radius:calc(var(--w,96px)*.08);padding:calc(var(--w,96px)*.07);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:2px;justify-items:center;align-items:center;flex:none;box-shadow:0 3px 10px #0005}
+.carta svg{width:100%;height:100%;display:block}
+.carta b{font:400 calc(var(--w,96px)*.125)/1.02 var(--insegna);text-align:center;text-wrap:balance}
+.carta.dorso{background:#1A1410;border-color:#C4582A;color:#C4582A;grid-template-rows:1fr}
+.carta.dorso svg{width:70%;height:auto}
+.mazzetto{display:flex;justify-content:center;padding:6px 0}
+.mazzetto .carta{--w:clamp(78px,22vw,104px);margin:0 -5px}
+.mazzetto .carta:nth-child(1){transform:rotate(-8deg) translateY(6px)}.mazzetto .carta:nth-child(3){transform:rotate(8deg) translateY(6px)}.mazzetto .carta:nth-child(2){z-index:1}
+.pezzi{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.pezzi svg{width:54px;height:54px;max-width:none}
+.pezzi .n{width:62px;height:48px}
+.c0{color:#2F6DB5}.c1{color:#C7372F}.c2{color:#2F8F5B}.c3{color:#C99A12}.c4{color:#8A5BB8}.c5{color:#7C8792}
+</style>
+<section class="sezione vaso" id="componenti"><div class="dentro">
+  <h2><span class="lettera">C</span>Componenti</h2>
+  <p class="intro">Il tabellone è neutro: ospita le carte di qualsiasi set. Mescolandole, il viaggio cambia a ogni partita.</p>
+  <div class="griglia g2">
+    <article class="riq largo"><span class="id">C1</span><h3>Tabellone</h3>
+      <p><b data-g="caselle"></b> caselle in 4 tratti di mare. Ogni tratto finisce in un porto, l'ultimo a Itaca. Sotto, la traccia dei banchetti.</p>
+      <div class="fig"><svg class="tab" id="tabellone" style="max-width:560px" role="img" aria-label="Schema del tabellone: percorso a serpentina da Troia a Itaca con tre porti e la traccia dei Proci"></svg></div></article>
+    <article class="riq"><span class="id">C2</span><h3>Carte viaggio</h3>
+      <p><b data-g="mazzo.totale"></b> carte per set, in <b>10</b> tipi (R1). <b data-g="carteSulPercorso"></b> stanno coperte sul percorso, <b data-g="riserva"></b> in riserva.</p>
+      <div class="fig"><div class="mazzetto" aria-hidden="true"><span class="carta dorso"><svg viewBox="0 0 64 48"><use href="#nave"/></svg></span><span class="carta"><svg><use href="#c-ciclope"/></svg><b>Ciclope</b></span><span class="carta"><svg><use href="#c-vento"/></svg><b>Vento di Eolo</b></span></div></div></article>
+    <article class="riq"><span class="id">C3</span><h3>Navi</h3>
+      <p><b>6</b> navi, una per colore. Partono tutte da Troia.</p>
+      <div class="fig"><div class="pezzi" aria-hidden="true"><svg class="n c0"><use href="#nave"/></svg><svg class="n c1"><use href="#nave"/></svg><svg class="n c2"><use href="#nave"/></svg><svg class="n c3"><use href="#nave"/></svg><svg class="n c4"><use href="#nave"/></svg><svg class="n c5"><use href="#nave"/></svg></div></div></article>
+    <article class="riq"><span class="id">C4</span><h3>Dadi e Scilla</h3>
+      <p><b>2</b> dadi a sei facce e <b>1</b> pedina di Scilla, il mostro che pattuglia il percorso (R2).</p>
+      <div class="fig"><div class="pezzi" aria-hidden="true"><svg><use href="#d5"/></svg><svg><use href="#d2"/></svg><svg style="width:84px;height:84px;background:#C4582A;border-radius:50%"><use href="#scilla"/></svg></div></div></article>
+    <article class="riq"><span class="id">C5</span><h3>Oboli</h3>
+      <p><b>24</b> monete <span class="ipotesi">ipotesi</span>. Le riceve chi muore e chi trova un dono. Servono ad aggiustare i dadi (R4).</p>
+      <div class="fig"><div class="pezzi" aria-hidden="true"><svg><use href="#obolo"/></svg><svg><use href="#obolo"/></svg><svg><use href="#obolo"/></svg></div></div></article>
+    <article class="riq"><span class="id">C6</span><h3>Gettoni Vendetta</h3>
+      <p><b>6</b>, uno per colore. Il tuo finisce in mano a chi fai morire, e prima o poi torna (R6).</p>
+      <div class="fig"><div class="pezzi" aria-hidden="true"><svg class="c0"><use href="#vendetta"/></svg><svg class="c1"><use href="#vendetta"/></svg><svg class="c2"><use href="#vendetta"/></svg></div></div></article>
+    <article class="riq"><span class="id">C7</span><h3>Cime</h3>
+      <p><b>3</b> anelli di corda. Ognuno lega due navi alleate, finché una delle due non taglia (R7).</p>
+      <div class="fig"><div class="pezzi" aria-hidden="true"><svg class="n c0"><use href="#nave"/></svg><svg><use href="#cima"/></svg><svg class="n c1"><use href="#nave"/></svg></div></div></article>
+    <article class="riq"><span class="id">C8</span><h3>Coppa dei Proci</h3>
+      <p><b>1</b> segnalino. Avanza di un banchetto a ogni giro: è l'orologio della partita (V2).</p>
+      <div class="fig"><div class="pezzi" aria-hidden="true"><svg style="color:#E0703C"><use href="#coppa"/></svg></div></div></article>
+  </div>
+</div></section>
+<div class="greca"></div>
+
+<!-- R -->
+<style>
+.tipo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.tipo .carta{--w:82px}
+.tipo p{margin:4px 0 0}
+.quante{color:var(--muted);font-weight:700;font-size:15px}
+.resta,.via{display:inline-block;font:800 12.500px/1 var(--testo);border-radius:3px;padding:4px 6px;margin-top:6px}
+.resta{background:var(--ink);color:var(--bg)}.via{border:1.5px solid var(--ink)}
+.duo{display:grid;gap:10px;margin-top:10px}
+.duo>div{background:var(--surface-2);border-radius:4px;padding:10px;border-left:5px solid var(--salvo)}
+.duo>div.no{border-left-color:var(--morte)}
+.icona{float:right;width:54px;height:54px;margin:0 0 4px 10px}
+.set{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.500px}
+.set th,.set td{text-align:left;padding:7px 6px;border-bottom:1.5px solid var(--line);vertical-align:top}
+@media (min-width:720px){.duo{grid-template-columns:1fr 1fr}}
+</style>
+<section class="sezione" id="regole"><div class="dentro">
+  <h2><span class="lettera">R</span>Carte e colpi bassi</h2>
+  <p class="intro">Le carte sono del set Odissea. Scilla, oboli, bestemmie, vendette, cime e speronamenti valgono in ogni set, con altri nomi.</p>
+  <div class="riq"><span class="id">R1</span><h3>Le 10 carte del set Odissea</h3>
+    <p><span class="resta">resta</span> la carta rimane scoperta e colpisce chiunque ci finisca. <span class="via">si consuma</span> dopo l'effetto è sostituita da una carta coperta della riserva.</p>
+    <div class="griglia g2" style="margin-top:12px" id="carte-set"></div></div>
+  <div class="griglia g2" style="margin-top:12px">
+    <article class="riq"><span class="id">R2</span><svg class="icona" style="background:#C4582A;border-radius:50%" aria-hidden="true"><use href="#scilla"/></svg><h3>Scilla</h3>
+      <p>Parte dalla casella <b data-g="caselle-1"></b> e viene incontro alle navi. Avanza del dado che le assegni, rimbalza ai due capi del percorso e <b class="morte">divora chi trova dove si ferma</b>.</p>
+      <p>Nei porti non entra. Se mangia grazie al tuo dado, prendi <b data-g="bottino"></b> obolo di bottino.</p></article>
+    <article class="riq"><span class="id">R3</span><svg class="icona salvo" aria-hidden="true"><use href="#ancora"/></svg><h3>Morte e resurrezione</h3>
+      <p>Chi muore torna al porto alle sue spalle, o a Troia se non ne ha ancora superati, e prende <b data-g="oboloMorte"></b> obolo.</p>
+      <p>Nessuno salta il turno e nessuno esce dal gioco. In media si muore <b data-r="base.medio.morti"></b> volte a testa.</p></article>
+    <article class="riq"><span class="id">R4</span><svg class="icona" aria-hidden="true"><use href="#obolo"/></svg><h3>Obolo</h3>
+      <p>Dopo il tiro, ogni obolo speso sposta un dado di 1, in più o in meno. È il modo per mirare: a un porto, a un vento, o alla nave di un amico.</p>
+      <p>Un obolo paga anche i tappi di cera per superare le Sirene.</p></article>
+    <article class="riq"><span class="id">R5</span><svg class="icona" style="color:var(--oro)" aria-hidden="true"><use href="#fulmine"/></svg><h3>Bestemmia</h3>
+      <p>Una volta per turno puoi bestemmiare gli dèi e ritirare tutti e due i dadi. Se esce un doppio, Zeus ti fulmina: <b class="morte">muori, niente obolo, turno finito</b>.</p>
+      <p>Il rischio è 1 su 6. Nelle simulazioni: <b data-r="base.medio.fulmini"></b>% delle bestemmie.</p></article>
+    <article class="riq"><span class="id">R6</span><svg class="icona c1" aria-hidden="true"><use href="#vendetta"/></svg><h3>Vendetta</h3>
+      <p>Se muori per mano di un altro, Scilla mandata da lui o cima tagliata, ti consegna il suo gettone.</p>
+      <p>Quando lui ha finito di sistemare i dadi, puoi restituirglielo: <b>i suoi dadi li assegni tu</b>. Finché il gettone è in giro, non ne deve altri.</p></article>
+    <article class="riq"><span class="id">R7</span><svg class="icona" aria-hidden="true"><use href="#cima"/></svg><h3>Cima <span class="ipotesi">scenario a</span></h3>
+      <p>Due navi sulla stessa casella possono legarsi. Se una delle due sta per morire, decide l'altra.</p>
+      <div class="duo"><div><b class="salvo">Regge.</b> Nessuno muore. Chi regge arretra di <b data-g="regge"></b>.</div><div class="no"><b class="morte">Taglia la corda.</b> Il compagno muore e riceve la sua Vendetta.</div></div>
+      <p>Al massimo 2 navi per cima. Si scioglie al terzo porto e non salva dal fulmine.</p></article>
+    <article class="riq"><span class="id">R8</span><h3>Speronamento</h3>
+      <p>Se finisci il movimento sulla casella di un'altra nave, fuori dai porti, puoi speronarla: arretra di <b data-g="sperona"></b> caselle.</p>
+      <p>Oppure le proponi la cima. Non puoi fare entrambe le cose, e non puoi speronare il tuo compagno.</p></article>
+    <article class="riq"><span class="id">R9</span><h3>Porti</h3>
+      <p>Caselle <b id="elenco-porti"></b>. Non hanno carta, Scilla non ci entra, niente speronamenti e niente Tempesta.</p>
+      <p>Sono il punto da cui si riparte dopo la morte: superarne uno mette al sicuro la strada fatta.</p></article>
+    <article class="riq largo"><span class="id">R10</span><h3>Gli altri set</h3>
+      <p>Ogni set cambia quattro cose e lascia identico tutto il resto: turno, oboli, vendette, cime.</p>
+      <table class="set"><thead><tr><th>Set</th><th>Minaccia</th><th>Orologio</th><th>Chi punisce le bestemmie</th></tr></thead><tbody>
+        <tr><td><b>Odissea</b></td><td>Scilla</td><td>banchetti dei Proci</td><td>Zeus</td></tr>
+        <tr><td><b>Viaggio all'italiana</b> <span class="ipotesi">da definire</span></td><td>-</td><td>-</td><td>-</td></tr>
+        <tr><td><b>Spedizione in terra ignota</b> <span class="ipotesi">da definire</span></td><td>-</td><td>-</td><td>-</td></tr>
+      </tbody></table></article>
+  </div>
+</div></section>
+
+<!-- P -->
+<style>
+.passo{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding-right:58px}
+.passo>b{font:800 34px/1 var(--titoli);color:var(--argilla)}
+.passo p{margin:0}
+</style>
+<section class="sezione" id="preparazione"><div class="dentro">
+  <h2><span class="lettera">P</span>Preparazione</h2>
+  <p class="intro">Due minuti. L'unica cosa lunga è mettere le carte sul percorso.</p>
+  <div class="griglia g2">
+    <article class="riq passo"><span class="id">P1</span><b>1</b><p>Mescola le <span data-g="mazzo.totale"></span> carte. Mettine una coperta su ogni casella di mare: <span data-g="carteSulPercorso"></span> carte. Le altre <span data-g="riserva"></span> sono la riserva.</p></article>
+    <article class="riq passo"><span class="id">P2</span><b>2</b><p>Ogni giocatore prende una nave e il gettone Vendetta dello stesso colore. Le navi vanno a Troia.</p></article>
+    <article class="riq passo"><span class="id">P3</span><b>3</b><p>Scilla va sulla casella <span data-g="caselle-1"></span>, davanti a Itaca, rivolta verso Troia.</p></article>
+    <article class="riq passo"><span class="id">P4</span><b>4</b><p>La coppa dei Proci va all'inizio della traccia dei banchetti. Oboli e cime al centro del tavolo.</p></article>
+    <article class="riq passo"><span class="id">P5</span><b>5</b><p>Si sorteggia chi inizia. Si gioca in senso orario, un turno a testa.</p></article>
+  </div>
+</div></section>
+
+<!-- F, V -->
+<style>
+.fase{display:grid;grid-template-columns:34px 1fr;gap:12px}
+.fase>b{font:800 34px/1 var(--titoli);color:var(--argilla)}
+.fase p{margin:4px 0 0}
+.opz{display:grid;gap:10px;margin-top:12px}
+.opz>div{background:var(--surface-2);border-radius:4px;padding:12px}
+.opz h4{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dd{width:26px;height:26px;vertical-align:-7px;margin:0 1px}
+.rotta{position:relative;height:var(--h,58px);margin:12px 14px 34px;border-bottom:4px solid var(--mare)}
+.rotta i{position:absolute;bottom:-4px;width:2px;height:12px;background:var(--mare);transform:translateX(-1px)}
+.rotta i.porto{width:12px;height:12px;border-radius:50%;background:var(--salvo);transform:translate(-6px,4px)}
+.rotta small{position:absolute;bottom:-24px;transform:translateX(-50%);font:700 12.500px/1 var(--testo);color:var(--muted)}
+.rotta span{position:absolute;transform:translateX(-50%);font:800 12.500px/20px var(--testo);min-width:20px;height:20px;border-radius:10px;text-align:center;color:#fff;padding:0 3px}
+.rotta .sc{background:#1A1410;color:#E0703C;border-radius:3px;outline:1.5px solid #E0703C}
+.p0{background:#2F6DB5;color:#fff}.p1{background:#C7372F;color:#fff}.p2{background:#2F8F5B;color:#fff}.p3{background:#E0B030;color:#1A1410}.p4{background:#8A5BB8;color:#fff}.p5{background:#59626C;color:#fff}
+.legrotta{font-size:15px;color:var(--muted)}
+@media (min-width:720px){.opz{grid-template-columns:1fr 1fr}}
+</style>
+<section class="sezione" id="funzionamento"><div class="dentro">
+  <h2><span class="lettera">F</span>Il turno</h2>
+  <p class="intro">Sei passi, sempre nello stesso ordine. Chi non è di turno tiene d'occhio Scilla e il proprio gettone Vendetta.</p>
+  <div class="griglia g2">
+    <article class="riq fase"><span class="id">F1</span><b>1</b><div><h3>Tira</h3><p>Lancia i 2 dadi.</p></div></article>
+    <article class="riq fase"><span class="id">F2</span><b>2</b><div><h3>Aggiusta</h3><p>Se vuoi: spendi oboli, uno per ogni punto in più o in meno su un dado (R4), e bestemmia una volta (R5).</p></div></article>
+    <article class="riq fase"><span class="id">F3</span><b>3</b><div><h3>Assegna</h3><p>Un dado a Scilla, l'altro alla tua nave. Chi ha il tuo gettone Vendetta può decidere al posto tuo (R6).</p></div></article>
+    <article class="riq fase"><span class="id">F4</span><b>4</b><div><h3>Scilla si muove</h3><p>Per prima. Divora ogni nave che trova sulla casella di arrivo, fuori dai porti (R2, R3).</p></div></article>
+    <article class="riq fase"><span class="id">F5</span><b>5</b><div><h3>Naviga e scopri</h3><p>Avanza del tuo dado. Se la carta è coperta la giri e la subisci. Se è scoperta e resta, la subisci lo stesso (R1).</p></div></article>
+    <article class="riq fase"><span class="id">F6</span><b>6</b><div><h3>Incontro</h3><p>Se ora sei sulla casella di un'altra nave: sperona (R8) o proponi la cima (R7).</p></div></article>
+    <article class="riq largo"><span class="id">F3a</span><h3>La scelta che fa il gioco</h3>
+      <p id="schema-testo"></p>
+      <div class="opz" id="schema-dadi"></div>
+      <p class="legrotta">Sulla rotta: i pallini verdi sono i porti, il riquadro nero è Scilla.</p></article>
+    <article class="riq"><span class="id">F7</span><h3>Fine del giro</h3>
+      <p>Quando tutti hanno giocato, la coppa dei Proci avanza di un banchetto.</p></article>
+    <article class="riq"><span class="id">V1</span><h3>Itaca</h3>
+      <p>Per arrivare non serve il tiro esatto. Il giro si completa, così tutti giocano gli stessi turni.</p>
+      <p>Se arrivano più navi vince chi ha più oboli. Se sono ancora pari, vittoria condivisa: Penelope non sa scegliere.</p></article>
+    <article class="riq"><span class="id">V2</span><h3>Volata</h3>
+      <p>Al <b data-g="proci"></b>º banchetto i Proci hanno finito: si gioca un ultimo giro. Poi vince chi è più avanti; a pari casella, chi ha più oboli.</p>
+      <p>Finisce così il <b data-r="base.medio.volata"></b>% delle partite in 4 e il <b data-r="tavoli.6.volata"></b>% in 6.</p></article>
+    <article class="riq"><span class="id">V3</span><h3>Quanto dura</h3>
+      <p>In media <b data-r="base.medio.giri"></b> giri, cioè <b data-r="tavoli.4.minuti"></b> minuti in 4 e <b data-r="tavoli.6.minuti"></b> in 6 <span class="ipotesi">ipotesi</span>. Mai più di <b data-g="proci+1"></b> giri.</p></article>
+  </div>
+</div></section>
+
+<!-- E, L -->
+<style>
+.esempio .sotto{color:var(--muted)}
+.verdetto{font:800 19px/1.25 var(--titoli);margin-top:8px!important}
+details{margin-top:12px;border-top:1.5px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px}
+summary::before{content:"+";font:800 22px/1 var(--titoli);width:30px;height:30px;border-radius:50%;background:var(--argilla);color:#1A1410;display:grid;place-items:center;flex:none}
+details[open] summary::before{content:"-"}
+summary::-webkit-details-marker{display:none}
+.giro{margin-top:18px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.giro h4{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.giro h4 small{font-weight:700;color:var(--muted)}
+.turni{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.turni li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start}
+.chi{font:800 14px/24px var(--testo);border-radius:3px;text-align:center;padding:0 4px;height:24px;overflow:hidden}
+.turni em{font-style:normal;font-weight:700}
+.turni .m{color:var(--morte);font-weight:700}.turni .s{color:var(--salvo);font-weight:700}
+.finegiro{color:var(--muted);font-weight:700;margin:10px 0 0!important}
+.classifica{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.avviso{color:var(--morte);font-weight:800}
+</style>
+<section class="sezione" id="esempi"><div class="dentro">
+  <h2><span class="lettera">E</span>Esempi di partita</h2>
+  <p class="intro">Tre partite dall'inizio alla fine, giocate dal motore di simulazione con giocatori di livello medio. Ogni mossa è calcolata dalle regole, non scritta a mano.</p>
+  <div class="griglia" id="lista-esempi"></div>
+  <h3 style="margin:26px 0 12px">Casi limite</h3>
+  <div class="griglia g2">
+    <article class="riq"><span class="id">L1</span><h4>Scilla trova due navi legate</h4><p>Muoiono entrambe: nessuna delle due può reggere l'altra. La cima resta.</p></article>
+    <article class="riq"><span class="id">L2</span><h4>Spostamenti che non sono dadi</h4><p>Vento, Cariddi, Tempesta, Circe, speronamenti e cime rette spostano la nave senza far scattare la carta di arrivo. Una sola carta per turno.</p></article>
+    <article class="riq"><span class="id">L3</span><h4>Circe senza nessuno davanti</h4><p>Se non c'è una nave più avanti, fuori dai porti, la carta si consuma senza effetto.</p></article>
+    <article class="riq"><span class="id">L4</span><h4>Fulmine</h4><p>Il turno finisce subito: la nave non avanza e Scilla resta ferma. La cima non salva e non c'è obolo.</p></article>
+    <article class="riq"><span class="id">L5</span><h4>Vendetta e colpe</h4><p>Se chi si vendica manda Scilla su una terza nave, bottino e gettone sono affar suo. Chi subisce una vendetta non ne riceve una in cambio.</p></article>
+    <article class="riq"><span class="id">L6</span><h4>Riserva finita</h4><p>La carta consumata non viene sostituita: la casella resta vuota, come un mare calmo.</p></article>
+    <article class="riq"><span class="id">L7</span><h4>Lotofagi</h4><p>Nel turno con un dado solo non si bestemmia e non si spendono oboli sui dadi. Le Sirene valgono comunque.</p></article>
+    <article class="riq"><span class="id">L8</span><h4>Sirene</h4><p>Fermano solo il movimento dei dadi. Un obolo vale per tutto il turno, anche se le Sirene sono più di una.</p></article>
+    <article class="riq"><span class="id">L9</span><h4>Doppio al primo tiro</h4><p>Nessun fulmine: Zeus punisce solo chi bestemmia. Ma con due dadi uguali non c'è scelta, ed è il momento in cui si bestemmia di più.</p></article>
+    <article class="riq"><span class="id">L10</span><h4>Morire prima del primo porto</h4><p>Si torna a Troia. A Troia non ci si lega e non ci si sperona.</p></article>
+  </div>
+</div></section>
+
+<!-- T, LOG -->
+<section class="sezione" id="prove"><div class="dentro">
+  <h2><span class="lettera">T</span>Da testare</h2>
+  <p class="intro">Domande a cui solo una partita vera può rispondere.</p>
+  <div class="griglia g2">
+    <article class="riq"><span class="id">T1</span><h4>Quanto dura un turno?</h4><p>La durata è calcolata con <b data-r="regole.tempo.turno"></b> minuti a turno. Con 0,90 una partita in 6 arriva a <b id="t-lento"></b> minuti (M1). Cronometrate.</p></article>
+    <article class="riq"><span class="id">T2</span><h4>La cima viene voglia di usarla?</h4><p>Nelle simulazioni se ne legano <b data-r="base.medio.cordate"></b> a partita, ma tradire rende quanto reggere (M6). Contate cime rette e tagliate.</p></article>
+    <article class="riq"><span class="id">T3</span><h4>Colpire è divertente o inutile?</h4><p>Chi colpisce sempre perde, chi non colpisce mai non ci guadagna (M5). Va capito se al tavolo ci si colpisce lo stesso, per gusto.</p></article>
+    <article class="riq"><span class="id">T4</span><h4>In 6 chi resta ultimo si annoia?</h4><p>L'ultimo a metà percorso vince solo il <b data-r="tavoli.6.coda"></b>% delle volte (M7). Le proposte M10c-M10e servono a questo.</p></article>
+    <article class="riq"><span class="id">T5</span><h4>La bestemmia va detta?</h4><p>Idea: chi bestemmia deve inventare un insulto per un dio dell'Olimpo, ad alta voce. Chi si ripete, paga un obolo.</p></article>
+    <article class="riq"><span class="id">T6</span><h4>Buchi nelle regole</h4><p>I casi L1-L10 li ha decisi il motore per poter simulare. Vanno confermati o cambiati uno per uno.</p></article>
+    <article class="riq"><span class="id">T7</span><h4>Nome e tono</h4><p>"Taglia la corda" è provvisorio: una ricerca veloce non ha trovato giochi da tavolo con lo stesso nome, ma non è una verifica. I testi delle carte sono ancora da scrivere.</p></article>
+    <article class="riq"><span class="id">LOG</span><h4>Registro delle modifiche</h4><p><b>v0.1</b> Prima scheda. Motore a due dadi, percorso di carte coperte, Scilla, oboli, bestemmia, vendetta, cima, speronamento, volata. Tre scelte già corrette con la simulazione: giro completato, vendetta solo per chi muore, un gettone a testa (M10a, M10b).</p></article>
+  </div>
+</div></section>
+
+<!-- M -->
+<style>
+.barre{display:grid;gap:9px;margin-top:12px}
+.barre>div{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr) 58px;gap:10px;align-items:center}
+.barre .pista{position:relative;height:20px;background:var(--surface-2);border-radius:2px}
+.barre i{display:block;height:20px;background:var(--mare);border-radius:2px;min-width:2px}
+.barre .ora i{background:var(--argilla)}
+.barre .equo{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.barre b{text-align:right;font-variant-numeric:tabular-nums}
+.barre span{font-size:15.500px;line-height:1.2}
+.nota{color:var(--muted);font-size:15px}
+.tris{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.tris b{display:block;font:800 clamp(22px,6vw,32px)/1.1 var(--titoli)}
+.tris div{font-size:15px;line-height:1.25}
+.comandi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+label{font-weight:700;font-size:15px;display:block}
+select{display:block;width:100%;margin-top:4px;font:500 16px/1.2 var(--testo);color:var(--ink);background:var(--surface-2);border:1.5px solid var(--muted);border-radius:3px;padding:0 8px;height:44px}
+.spunte{display:grid;gap:2px;margin:10px 0}
+.spunte label{display:flex;align-items:center;gap:10px;min-height:44px}
+.spunte input{width:22px;height:22px;accent-color:var(--argilla);flex:none}
+.avvia{font:800 19px/1 var(--titoli);background:var(--ink);color:var(--bg);border:0;border-radius:3px;min-height:50px;width:100%;cursor:pointer}
+.avvia:disabled{opacity:.6}
+table{font-variant-numeric:tabular-nums}
+.dati-t{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.dati-t th,.dati-t td{padding:8px 4px;border-bottom:1.5px solid var(--line);text-align:right}
+.dati-t th:first-child,.dati-t td:first-child{text-align:left}
+.dati-t th{font-size:14px;line-height:1.15;vertical-align:bottom}
+.dati-t tr.ora td{font-weight:800}
+.scorri{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mappa{border-collapse:separate;border-spacing:4px;width:100%;margin-top:12px}
+.mappa td{text-align:center;padding:14px 4px;border-radius:3px;font-weight:700;color:#1A1410}
+.mappa th{font-size:14.500px;text-align:center;font-weight:700}
+.mappa .ora{outline:3px solid var(--ink)}
+.cosa{border-top:1.5px solid var(--line);padding-top:8px}
+.fatta{font:800 12.500px/1 var(--testo);background:var(--salvo);color:var(--bg);border-radius:3px;padding:4px 6px}
+.scartata{font:800 12.500px/1 var(--testo);background:var(--morte);color:var(--bg);border-radius:3px;padding:4px 6px}
+.pila{display:flex;height:30px;border-radius:3px;overflow:hidden;font:800 13.500px/30px var(--testo);text-align:center;color:#1A1410;margin-top:10px}
+.pila span{min-width:0;overflow:hidden}
+.k-s{background:#E0703C}.k-c{background:#D9C19A}.k-f{background:#E0B030}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:10px 0 0;font-size:15px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:5px}
+.piede{color:var(--muted);padding:34px 0 40px}
+@media (min-width:720px){.comandi{grid-template-columns:repeat(4,minmax(0,1fr))}.spunte{grid-template-columns:repeat(3,1fr)}.avvia{width:auto;padding:0 34px}}
+</style>
+<section class="sezione" id="montecarlo"><div class="dentro">
+  <h2><span class="lettera">M</span>Simulazione Monte Carlo</h2>
+  <p class="intro">Che cosa succede in migliaia di viaggi, e che cosa conviene cambiare. Dove non è indicato, 4 giocatori di livello medio.</p>
+  <div class="griglia g2">
+    <article class="riq"><span class="id">M1</span><h3>Quanto fidarsi</h3>
+      <p><b data-r="partite" data-f="intero"></b> partite simulate. Le regole sono certe, il modo di giocare è un'ipotesi: il caso pesa al massimo ±<b data-r="base.medio.margine"></b> punti, le ipotesi molto di più.</p>
+      <p>Le due ipotesi più incerte: quanto dura un turno e quanto ci si colpisce. Per questo contano i confronti tra varianti, non i valori assoluti.</p>
+      <div class="scorri"><table class="dati-t" id="m-tempo"></table></div></article>
+    <article class="riq"><span class="id">M2</span><h3>Posti a tavola</h3>
+      <p>Vittorie per ordine di turno, in %. La linea è la quota equa.</p>
+      <div class="barre" id="m-posti"></div>
+      <p>Completando il giro, nessun posto si stacca di molto. Se vincesse subito il primo che arriva, chi inizia salirebbe al <b data-r="varianti.subito.medio.posti.0"></b>%.</p>
+      <p>In 3 chi gioca per ultimo arriva al <b data-r="tavoli.3.posti.2"></b>% contro 33,33: da tenere d'occhio.</p></article>
+    <article class="riq"><span class="id">M3</span><h3>Durata e finali</h3>
+      <div class="tris"><div><b data-r="base.medio.giri"></b>giri in media</div><div><b data-r="base.medio.arrivo"></b>% finisce a Itaca</div><div><b data-r="base.medio.volata"></b>% finisce in volata</div></div>
+      <p>Minuti per numero di giocatori <span class="ipotesi">ipotesi</span>.</p>
+      <div class="barre" id="m-minuti"></div>
+      <p>Nessuna partita supera <b data-g="proci+1"></b> giri: i Proci chiudono sempre. Con più giocatori ci si ostacola di più e la volata pesa di più.</p></article>
+    <article class="riq"><span class="id">M4</span><h3>Fortuna o scelte?</h3>
+      <p>Vittorie di un giocatore diverso dagli altri tre, in %. Quota equa 25,00.</p>
+      <div class="barre" id="m-scelte"></div>
+      <p>Chi assegna i dadi a caso quasi non vince: la scelta pesa. Un esperto tra principianti vince più spesso, ma non sempre: la fortuna resta. Nel <b data-r="base.medio.vere"></b>% dei turni le due assegnazioni valgono almeno una casella di differenza.</p></article>
+    <article class="riq"><span class="id">M5</span><h3>Esiste una strategia dominante?</h3>
+      <p>Uno stile fisso contro tre giocatori che valutano ogni turno, in %.</p>
+      <div class="barre" id="m-stili"></div>
+      <p>No. Bestemmiare sempre o mai rende meno che scegliere quando. Chi colpisce a ogni occasione paga, chi non colpisce mai non ci guadagna: la violenza va dosata. Esplorare o seguire, pari.</p></article>
+    <article class="riq"><span class="id">M7</span><h3>Rimonte</h3>
+      <div class="tris"><div><b data-r="base.medio.capo"></b>% vince chi è primo a metà</div><div><b data-r="base.medio.coda"></b>% vince chi è ultimo a metà</div><div><b data-r="base.medio.inCorsa"></b>% è ancora in corsa all'ultimo giro</div></div>
+      <div class="scorri"><table class="dati-t" id="m-rimonte"></table></div>
+      <p>Il punto debole della bozza: chi è primo a metà percorso vince più di una volta su due, e in 6 l'ultimo è quasi fuori. "In corsa" vuol dire entro 6 caselle dal primo.</p></article>
+    <article class="riq largo"><span class="id">M6</span><h3>Alleanze: i tre scenari a confronto</h3>
+      <p><b>a</b> cima tra due navi (R7). <b>b</b> solo patti a parole, nessuna regola. <b>c</b> unione contro Scilla: se trova due navi insieme non mangia nessuno e torna indietro.</p>
+      <div class="comandi" style="grid-template-columns:minmax(0,220px)"><label>Giocatori<select id="a-n"><option>3</option><option selected>4</option><option>6</option></select></label></div>
+      <div class="scorri"><table class="dati-t" id="m-alleanze"></table></div>
+      <div class="griglia g3" style="margin-top:12px">
+        <div class="riq"><span class="id">M6a</span><h4>a - Cima</h4><p>Se ne legano <b data-r="alleanze.cordata.4.cordate"></b> a partita: <b data-r="alleanze.cordata.4.rette"></b> vengono rette e <b data-r="alleanze.cordata.4.tagli"></b> tagliate. Gli incontri diventano patti invece che speronamenti e si arriva a Itaca più spesso.</p><p class="cosa">È lo scenario che cambia di più la partita.</p></div>
+        <div class="riq"><span class="id">M6b</span><h4>b - Solo a parole</h4><p>Senza una regola ogni incontro finisce a speronate: <b data-r="alleanze.nessuna.4.speronamenti"></b> contro <b data-r="alleanze.cordata.4.speronamenti"></b>. Chi è primo a metà vince il <b data-r="alleanze.nessuna.4.capo"></b>% delle volte invece del <b data-r="alleanze.cordata.4.capo"></b>%.</p><p class="cosa">Più violento, meno rimonte. I patti a voce non si possono simulare.</p></div>
+        <div class="riq"><span class="id">M6c</span><h4>c - Unione contro Scilla</h4><p>Scatta <b data-r="alleanze.gruppo.4.respinte"></b> volte a partita, <b data-r="alleanze.gruppo.6.respinte"></b> in 6. Il resto è uguale allo scenario b.</p><p class="cosa">Regola quasi inutile: capita troppo di rado.</p></div>
+      </div>
+      <p style="margin-top:14px"><b>Conviene legarsi? E tradire?</b> Vittorie % di un giocatore con comportamento fisso, al variare di quanto arretra chi regge.</p>
+      <div class="scorri"><table class="dati-t" id="m-cima"></table></div>
+      <p>Chi non si lega mai perde terreno. Ma una volta legati, tagliare rende quanto reggere o un po' di più: la lealtà oggi è una scelta di stile, non di convenienza (T2).</p></article>
+    <article class="riq"><span class="id">M8</span><h3>Si muore, ma quanto?</h3>
+      <p>Morti a testa per partita e causa.</p>
+      <div id="m-morti"></div>
+      <ul class="leg"><li><i class="k-s"></i>Scilla</li><li><i class="k-c"></i>Ciclope</li><li><i class="k-f"></i>fulmine</li></ul>
+      <p>Il <b id="m-mai"></b>% dei giocatori non muore mai, il <b id="m-tanto"></b>% muore 4 volte o più. Ogni morte costa in media <b data-r="base.medio.perse"></b> caselle.</p></article>
+    <article class="riq"><span class="id">M9</span><h3>Carte: quante volte scattano</h3>
+      <p>Scatti per partita. Tra parentesi le copie nel mazzo.</p>
+      <div class="barre" id="m-carte"></div>
+      <p>Le Sirene, da scoperte, fermano la nave <b data-r="base.medio.sireneFermate"></b> volte a partita: sono la carta che pesa di più. Nessuna carta è inutile.</p></article>
+    <article class="riq largo"><span class="id">M11</span><h3>Combinazioni</h3>
+      <div class="comandi">
+        <label>Giocatori<select id="g-n"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+        <label>Alleanze<select id="g-a"><option value="cordata" selected>a - cima</option><option value="nessuna">b - solo a parole</option><option value="gruppo">c - unione contro Scilla</option></select></label>
+        <label>Esperienza<select id="g-p"><option value="principiante">principianti</option><option value="medio" selected>medi</option><option value="esperto">esperti</option></select></label>
+        <label>Mostra<select id="g-cosa"><option value="0">arrivo a Itaca %</option><option value="1">giri</option><option value="2" selected>minuti</option><option value="3">vince il primo a metà %</option><option value="4">vince l'ultimo a metà %</option><option value="5">in corsa all'ultimo giro %</option><option value="6">morti a testa</option></select></label>
+      </div>
+      <div id="m-mappa"></div><p class="nota">La casella con il bordo indica le regole attuali. Ogni casella vale <span data-r="cella" data-f="intero"></span> partite.</p></article>
+    <article class="riq largo"><span class="id">M10</span><h3>Modifiche provate</h3>
+      <p>Effetti misurati su 4 giocatori medi. Le prime due sono già nella v0.1, le altre restano proposte.</p>
+      <div class="griglia g3" style="margin-top:12px">
+        <div class="riq"><span class="id">M10a</span><h4>Giro completato <span class="fatta">nella v0.1</span></h4><p>Se vince subito il primo che arriva, chi inizia vince il <b data-r="varianti.subito.medio.posti.0"></b>% e chi gioca per ultimo il <b data-r="varianti.subito.medio.posti.3"></b>%. Completando il giro: <b data-r="base.medio.posti.0"></b> e <b data-r="base.medio.posti.3"></b>.</p></div>
+        <div class="riq"><span class="id">M10b</span><h4>Vendetta solo per chi muore <span class="fatta">nella v0.1</span></h4><p>Con la Vendetta anche per speronamenti e scambi, chi non colpisce mai vince il <b data-r="varianti.vendettaTutto.pacifico"></b>%: conviene fare i buoni. Con la regola attuale scende al <b data-r="stili.pacifico.vittorie"></b>%.</p></div>
+        <div class="riq"><span class="id">M10c</span><h4>Pietà degli dèi <span class="proposta">proposta</span></h4><p>Chi è ultimo da solo tira 3 dadi e ne tiene 2. L'ultimo a metà vince il <b data-r="varianti.pieta.medio.coda"></b>% invece del <b data-r="base.medio.coda"></b>%.</p><p class="cosa">Aiuto piccolo, regola semplice.</p></div>
+        <div class="riq"><span class="id">M10d</span><h4>Circe punta il primo <span class="proposta">proposta</span></h4><p>Lo scambio avviene con la nave in testa, non con quella subito davanti. Primo a metà <b data-r="varianti.circePrimo.medio.capo"></b>%, ultimo <b data-r="varianti.circePrimo.medio.coda"></b>%.</p><p class="cosa">Più cattiva e più utile a chi insegue.</p></div>
+        <div class="riq"><span class="id">M10e</span><h4>Tre aiuti insieme <span class="proposta">proposta</span></h4><p>Pietà, Circe sul primo e Tempesta solo sulle navi davanti: primo a metà <b data-r="varianti.rimonta.medio.capo"></b>%, ultimo <b data-r="varianti.rimonta.medio.coda"></b>%. Ma chi gioca per ultimo sale al <b data-r="varianti.rimonta.medio.posti.3"></b>%.</p><p class="cosa">Funziona sulle rimonte, sbilancia i posti.</p></div>
+        <div class="riq"><span class="id">M10f</span><h4>Scilla a caccia del primo <span class="scartata">sconsigliata</span></h4><p>Scilla punta sempre la nave in testa: si arriva a Itaca solo nel <b data-r="varianti.caccia.medio.arrivo"></b>% delle partite, con <b data-r="varianti.caccia.medio.morti"></b> morti a testa.</p><p class="cosa">Troppo: il viaggio non finisce più.</p></div>
+        <div class="riq"><span class="id">M10g</span><h4>Obolo al primo di turno <span class="scartata">sconsigliata</span></h4><p>Per compensare chi apre la strada. Risultato: chi inizia sale al <b data-r="varianti.oboloPrimo.medio.posti.0"></b>%.</p><p class="cosa">Un obolo vale più del previsto.</p></div>
+        <div class="riq"><span class="id">M10h</span><h4>Percorso più lungo <span class="proposta">proposta</span></h4><p>36 caselle e 11 banchetti: <b data-r="varianti.lungo.medio.minuti"></b> minuti in 4, <b data-r="varianti.lungo.sei.minuti"></b> in 6, volata nel <b data-r="varianti.lungo.medio.volata"></b>% dei casi.</p><p class="cosa">Solo se i turni veri sono rapidi (T1).</p></div>
+        <div class="riq"><span class="id">M10i</span><h4>Che cosa tiene in piedi il gioco</h4><p>Senza Scilla: <b data-r="varianti.senzaScilla.medio.morti"></b> morti a testa invece di <b data-r="base.medio.morti"></b>. Senza bestemmia: <b data-r="varianti.senzaBestemmia.medio.giri"></b> giri invece di <b data-r="base.medio.giri"></b>. Senza Vendetta: primo posto al <b data-r="varianti.senzaVendetta.medio.posti.0"></b>%, ultimo al <b data-r="varianti.senzaVendetta.medio.posti.3"></b>%.</p><p class="cosa">Nessuno dei tre pezzi è di troppo.</p></div>
+      </div>
+      <div class="scorri"><table class="dati-t" id="m-varianti"></table></div></article>
+    <article class="riq largo"><span class="id">M12</span><h3>Prova una variante</h3>
+      <p>Cambia le regole e simula. Le prove restano in elenco per confrontarle.</p>
+      <form id="simulatore">
+        <div class="comandi">
+          <label>Giocatori<select id="s-giocatori"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+          <label>Esperienza<select id="s-profilo"><option value="principiante">principianti</option><option value="medio" selected>medi</option><option value="esperto">esperti</option></select></label>
+          <label>Caselle<select id="s-caselle"><option>24</option><option>28</option><option selected>32</option><option>36</option><option>40</option></select></label>
+          <label>Banchetti dei Proci<select id="s-proci"><option>8</option><option>9</option><option selected>10</option><option>11</option><option>12</option><option>14</option></select></label>
+          <label>Alleanze<select id="s-alleanza"><option value="cordata" selected>a - cima</option><option value="nessuna">b - solo a parole</option><option value="gruppo">c - unione contro Scilla</option></select></label>
+          <label>Chi regge arretra di<select id="s-regge"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <label>Obolo<select id="s-obolo"><option value="sposta" selected>sposta un dado di 1</option><option value="ritira">fa ritirare un dado</option></select></label>
+          <label>Vendetta<select id="s-vendettaPer"><option value="morte" selected>solo se muori</option><option value="tutto">per ogni colpo</option></select></label>
+          <label>Gettoni Vendetta<select id="s-gettoni"><option selected>1</option><option>2</option><option>3</option></select></label>
+          <label>Speronamento, caselle<select id="s-sperona"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <label>Fine<select id="s-fine"><option value="giro" selected>giro completato</option><option value="subito">vince il primo che arriva</option></select></label>
+          <label>Partite<select id="s-partite"><option value="2000">2.000</option><option value="10000" selected>10.000</option><option value="30000">30.000</option></select></label>
+        </div>
+        <div class="spunte">
+          <label><input type="checkbox" id="s-scilla" checked>Scilla</label>
+          <label><input type="checkbox" id="s-bestemmia" checked>Bestemmia</label>
+          <label><input type="checkbox" id="s-vendetta" checked>Vendetta</label>
+          <label><input type="checkbox" id="s-speronamento" checked>Speronamento</label>
+          <label><input type="checkbox" id="s-bottino" checked>Bottino a chi manda Scilla a segno</label>
+          <label><input type="checkbox" id="s-rimpiazzo" checked>Carte consumate sostituite</label>
+          <label><input type="checkbox" id="s-pieta">Pietà degli dèi</label>
+          <label><input type="checkbox" id="s-circePrimo">Circe punta il primo</label>
+          <label><input type="checkbox" id="s-tempestaAvanti">Tempesta solo in avanti</label>
+          <label><input type="checkbox" id="s-caccia">Scilla a caccia del primo</label>
+        </div>
+        <button class="avvia" type="submit">Simula</button>
+      </form>
+      <div id="s-esito" aria-live="polite"></div></article>
+  </div>
+  <p class="piede">Bozza di lavoro. Ogni riquadro ha un codice in alto a destra, da citare per chiedere una modifica.</p>
+</div></section>
+
+<script src="montecarlo/motore.js"></script>
+<script src="montecarlo/risultati.js"></script>
+<script>
+(function () {
+  var R = window.RISULTATI, M = window.TagliaLaCorda, el = function (id) { return document.getElementById(id); };
+  if (!R || !M) { el('lista-esempi').textContent = 'Dati non caricati: apri la scheda insieme alla cartella montecarlo.'; return; }
+  var REG = M.REGOLE, N = REG.caselle, PORTI = M.porti(REG), k;
+  var due = function (x) { return x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var intero = function (x) { return Math.round(x).toLocaleString('it-IT'); };
+  var NOMI = ['Ada', 'Bruno', 'Clara', 'Dario', 'Elsa', 'Fabio'];
+  function dd(n) { return '<svg class="dd" role="img" aria-label="' + n + '"><use href="#d' + n + '"/></svg>'; }
+  function dietro(x) { for (var p = 0, i = 0; i < PORTI.length; i++) if (PORTI[i] <= x) p = PORTI[i]; return p; }
+
+  // Numeri presi dalle regole del motore e dai risultati della simulazione
+  var tot = 0; for (k in REG.mazzo) tot += REG.mazzo[k];
+  var sul = N - 1 - PORTI.length;
+  var G = { caselle: N, 'caselle-1': N - 1, proci: REG.proci, 'proci+1': REG.proci + 1, 'mazzo.totale': tot, carteSulPercorso: sul, riserva: tot - sul, bottino: REG.bottino, oboloMorte: REG.oboloMorte, regge: REG.regge, sperona: REG.sperona };
+  document.querySelectorAll('[data-g]').forEach(function (e) { e.textContent = G[e.getAttribute('data-g')]; });
+  function leggi(p) { return p.split('.').reduce(function (o, q) { return o == null ? o : o[q]; }, R); }
+  document.querySelectorAll('[data-r]').forEach(function (e) { var v = leggi(e.getAttribute('data-r')); e.textContent = typeof v !== 'number' ? '?' : e.getAttribute('data-f') === 'intero' ? intero(v) : due(v); });
+  el('elenco-porti').textContent = PORTI.join(', ');
+  var corta = 99; ['principiante', 'medio', 'esperto'].forEach(function (p) { R.base[p].durata.forEach(function (x, g) { if (x > 0 && g < corta) corta = g; }); });
+  el('giri-min').textContent = corta;
+  el('t-lento').textContent = due(R.tavoli[6].turni * 0.9 + R.tavoli[6].eventi * R.regole.tempo.evento);
+
+  // C1: tabellone a serpentina, un tratto per riga
+  (function () {
+    var per = PORTI[0] || 8, righe = Math.ceil(N / per), P = 38, W = (per + 1) * P + 4, H = righe * 42 + 62, h = '', p, c, pt = [];
+    function cen(q) { if (!q) return { x: 2 + P / 2, y: 21 }; var r = Math.floor((q - 1) / per), i = (q - 1) % per; return { x: 2 + P / 2 + P * (r % 2 ? per - i : i + 1), y: 21 + 42 * r }; }
+    for (p = 0; p <= N; p++) { c = cen(p); pt.push((p ? 'L' : 'M') + c.x + ' ' + c.y); }
+    h += '<path d="' + pt.join('') + '" fill="none" stroke="#7DBDDC" stroke-width="5" stroke-linejoin="round" opacity=".55"/>';
+    for (p = 0; p <= N; p++) {
+      c = cen(p); var x = c.x - 16, y = c.y - 16;
+      if (p === 0) h += '<rect x="' + x + '" y="' + y + '" width="32" height="32" rx="6" fill="#C4582A"/><use href="#cavallo" x="' + (x + 4) + '" y="' + (y + 3) + '" width="24" height="24" style="color:#1A1410"/>';
+      else if (p === N) h += '<rect x="' + x + '" y="' + y + '" width="32" height="32" rx="6" fill="#D9A21B"/><use href="#itaca" x="' + (x + 3) + '" y="' + (y + 2) + '" width="26" height="26" style="color:#1A1410"/>';
+      else if (PORTI.indexOf(p) >= 0) h += '<rect x="' + x + '" y="' + y + '" width="32" height="32" rx="16" fill="#2F8F5B"/><use href="#ancora" x="' + (x + 7) + '" y="' + (y + 3) + '" width="18" height="18" style="color:#F3E6CC"/><text x="' + c.x + '" y="' + (c.y + 13) + '" text-anchor="middle" font-size="8.500" fill="#F3E6CC">' + p + '</text>';
+      else h += '<rect x="' + x + '" y="' + y + '" width="32" height="32" rx="5" fill="#1F5C7A" stroke="#7DBDDC" stroke-width="1"/><text x="' + c.x + '" y="' + (c.y + 4.500) + '" text-anchor="middle" font-size="12" fill="#F3E6CC">' + p + '</text>';
+    }
+    c = cen(N - 1); h += '<circle cx="' + (c.x + 11) + '" cy="' + (c.y - 11) + '" r="10" fill="#C4582A" stroke="#1A1410" stroke-width="1.500"/><use href="#scilla" x="' + (c.x + 3) + '" y="' + (c.y - 19) + '" width="16" height="16"/>';
+    var y0 = righe * 42 + 8, passo = (W - 24) / REG.proci;
+    h += '<text x="4" y="' + (y0 + 8) + '" font-size="10.500" fill="#F3E6CC">Banchetti dei Proci</text>';
+    for (p = 1; p <= REG.proci; p++) h += '<use href="#coppa" x="' + (12 + passo * (p - 1) + passo / 2 - 11) + '" y="' + (y0 + 13) + '" width="22" height="22" style="color:' + (p === REG.proci ? '#D9A21B' : '#E0703C') + '"/><text x="' + (12 + passo * (p - 1) + passo / 2) + '" y="' + (y0 + 46) + '" text-anchor="middle" font-size="9" fill="#F3E6CC">' + (p === REG.proci ? 'volata' : p) + '</text>';
+    var s = el('tabellone'); s.setAttribute('viewBox', '0 0 ' + W + ' ' + H); s.style.font = '700 10px var(--testo)'; s.innerHTML = h;
+  })();
+
+  // R1: carte del set. [nome, effetto, resta scoperta]
+  var CARTE = {
+    calmo: ['Mare calmo', 'Non succede nulla. Una casella sicura per chi segue.', 1],
+    vento: ['Vento di Eolo', 'Avanzi di ' + REG.vento + ' caselle. Chi ci arriva dopo vola anche lui.', 1],
+    sirene: ['Sirene', 'Da scoperte fermano ogni nave che prova a superarle: ci si arresta lì. Con 1 obolo, tappi di cera e si passa.', 1],
+    cariddi: ['Cariddi', 'Il gorgo ti risucchia: arretri di ' + REG.cariddi + ' caselle.', 1],
+    ciclope: ['Ciclope', 'Muori (R3). Chi ci ricasca muore di nuovo.', 1],
+    dono: ['Dono degli dèi', 'Prendi 1 obolo.', 0],
+    circe: ['Circe', 'Scambi di posto con la nave subito davanti a te, fuori dai porti. Lei non gradisce.', 0],
+    tiresia: ['Tiresia', 'Scopri 3 carte coperte a tua scelta, ovunque sul percorso.', 0],
+    tempesta: ['Tempesta', 'Tutte le navi fuori dai porti arretrano di ' + REG.tempesta + ', la tua compresa.', 0],
+    lotofagi: ['Lotofagi', 'Al prossimo turno tiri un dado solo: muove la nave, Scilla resta ferma.', 1]
+  };
+  el('carte-set').innerHTML = M.TIPI.map(function (t, i) {
+    var c = CARTE[t];
+    return '<div class="riq tipo"><span class="id">R1' + 'abcdefghij'.charAt(i) + '</span><span class="carta"><svg aria-hidden="true"><use href="#c-' + t + '"/></svg><b>' + c[0] + '</b></span><div><h4>' + c[0] + ' <span class="quante">x' + REG.mazzo[t] + '</span></h4><p>' + c[1] + '</p><span class="' + (c[2] ? 'resta">resta' : 'via">si consuma') + '</span></div></div>';
+  }).join('');
+
+  // Rotta: navi e Scilla su una linea da Troia a Itaca
+  function rotta(pos, scilla) {
+    var n = pos.length, h = '<div class="rotta" style="--h:' + (30 + 22 * n) + 'px" aria-hidden="true"><i style="left:0"></i><i style="left:100%"></i><small style="left:0">Troia</small><small style="left:100%">Itaca</small>';
+    PORTI.forEach(function (x) { h += '<i class="porto" style="left:' + 100 * x / N + '%"></i><small style="left:' + 100 * x / N + '%">' + x + '</small>'; });
+    pos.forEach(function (p, i) { h += '<span class="p' + i + '" style="left:' + 100 * Math.min(p, N) / N + '%;bottom:' + (6 + 22 * (n - 1 - i)) + 'px">' + NOMI[i].charAt(0) + '</span>'; });
+    if (scilla) h += '<span class="sc" style="left:' + 100 * scilla / N + '%;bottom:' + (6 + 22 * n) + 'px">S</span>';
+    return h + '</div>';
+  }
+
+  // F3a: la stessa coppia di dadi, due turni diversi. Posizioni di Scilla calcolate dal motore
+  (function () {
+    var ada = 9, bruno = 12, sc = 17, a = 5, b = 2;
+    el('schema-testo').innerHTML = 'Ada è alla casella ' + ada + ', Bruno alla ' + bruno + '. Scilla è alla ' + sc + ' e sta scendendo verso Troia. Ada tira ' + dd(a) + dd(b) + ' e non spende oboli.';
+    el('schema-dadi').innerHTML = [[a, b], [b, a]].map(function (o) {
+      var q = M.scillaVa(sc, -1, o[1], N)[0], preso = q === bruno && PORTI.indexOf(q) < 0, pb = preso ? dietro(bruno) : bruno;
+      return '<div><h4>Nave ' + dd(o[0]) + ' Scilla ' + dd(o[1]) + '</h4><p>Scilla scende alla ' + q + (preso ? ' e <b class="morte">divora Bruno</b>, che riparte dal porto ' + pb + ' con 1 obolo e il gettone Vendetta di Ada. Ada prende ' + REG.bottino + ' obolo di bottino' : ' e non trova nessuno') + '. Poi Ada avanza alla ' + (ada + o[0]) + '.</p>' + rotta([ada + o[0], pb], q) + '<p class="legrotta">' + (preso ? 'Meno strada, un rivale indietro e un conto aperto.' : 'Più strada e nessun nemico in più.') + '</p></div>';
+    }).join('');
+  })();
+
+  // E: partite raccontate dal motore. Il seme e l'esito atteso arrivano dal file dei risultati
+  var ESEMPI = [
+    { id: 'E1', titolo: 'Partita media: cime, tradimenti e conti da regolare', lezione: 'La cima salva finché conviene a chi regge. Quando viene tagliata, la Vendetta torna indietro nel turno peggiore: quello in cui servivano i dadi giusti.' },
+    { id: 'E2', titolo: 'Caso estremo: il viaggio lampo', lezione: 'Con dadi alti e mare libero si chiude in pochissimi giri. È il limite inferiore: chi resta indietro non ha il tempo di rimontare né di vendicarsi.' },
+    { id: 'E3', titolo: 'Caso estremo: i Proci finiscono il banchetto', lezione: 'Quando tutti si colpiscono nessuno arriva, e decide la volata. Conta solo la casella: chi è indietro deve colpire prima, non all\'ultimo giro.' }
+  ];
+  var CAUSA = { scilla: 'Scilla divora la nave di ', ciclope: 'Il Ciclope affonda la nave di ', fulmine: 'Zeus fulmina la nave di ' };
+  function casella(x) { return x <= 0 ? 'Troia' : x >= N ? 'Itaca' : PORTI.indexOf(x) >= 0 ? 'porto ' + x : String(x); }
+  function alla(x) { return x <= 0 ? 'a Troia' : x >= N ? 'a Itaca' : PORTI.indexOf(x) >= 0 ? 'al porto ' + x : 'alla ' + x; }
+  function dalla(x) { return x <= 0 ? 'da Troia' : PORTI.indexOf(x) >= 0 ? 'dal porto ' + x : 'dalla ' + x; }
+  function racconto(e) {
+    var h = '', chi = -1, frasi = [], aperto = false, c = { morte: 0, cordata: 0, regge: 0, taglia: 0, bestemmia: 0, fulmine: 0, vendicato: 0, sperona: 0 };
+    function chiudi() { if (chi >= 0) h += '<li><b class="chi p' + chi + '">' + NOMI[chi] + '</b><span>' + frasi.join(' ') + '</span></li>'; chi = -1; frasi = []; }
+    function fineGiro() { chiudi(); if (aperto) h += '</ol>'; aperto = false; }
+    e.eventi.forEach(function (x) {
+      if (c[x.t] !== undefined) c[x.t]++;
+      switch (x.t) {
+        case 'giro': fineGiro(); h += '<section class="giro"><h4>Giro ' + x.n + (x.volata ? ' <small>volata finale</small>' : '') + '</h4>' + rotta(x.pos, x.scilla) + '<ol class="turni">'; aperto = true; break;
+        case 'pieta': chiudi(); chi = x.g; frasi.push('Ultima nave: tre dadi, ' + dd(x.a) + dd(x.b) + dd(x.c) + '.'); break;
+        case 'tiro': if (chi !== x.g) { chiudi(); chi = x.g; } frasi.push(x.b ? 'Tira ' + dd(x.a) + dd(x.b) + '.' : 'Lotofagi: un dado solo, ' + dd(x.a) + '.'); break;
+        case 'bestemmia': frasi.push('<em>Bestemmia</em> e ritira: ' + dd(x.a) + dd(x.b) + (x.a === x.b ? ' Doppio.' : '.')); break;
+        case 'obolo': frasi.push('Spende 1 obolo: ' + dd(x.a) + dd(x.b) + '.'); break;
+        case 'vendicato': frasi.push('<em>' + NOMI[x.da] + ' si vendica</em>: i dadi li assegna ' + NOMI[x.da] + '.'); break;
+        case 'assegna': frasi.push('Nave ' + dd(x.nave) + ' Scilla ' + dd(x.scilla) + '.'); break;
+        case 'scilla': frasi.push('Scilla va ' + alla(x.a) + '.'); break;
+        case 'respinta': frasi.push('Due navi insieme: Scilla è respinta.'); break;
+        case 'regge': frasi.push('<span class="s">' + NOMI[x.chi] + ' regge la cima</span>: la nave di ' + NOMI[x.per] + ' è salva, chi regge arretra ' + alla(x.a) + '.'); break;
+        case 'taglia': frasi.push('<span class="m">' + NOMI[x.chi] + ' taglia la corda.</span>'); break;
+        case 'morte': if (x.causa === 'fulmine') c.fulmine++; frasi.push('<span class="m">' + CAUSA[x.causa] + NOMI[x.g] + '</span>, che riparte ' + dalla(x.a) + '.'); break;
+        case 'vendetta': frasi.push(NOMI[x.a] + ' prende il gettone Vendetta di ' + NOMI[x.da] + '.'); break;
+        case 'sirene': frasi.push('Le Sirene fermano la nave alla ' + x.x + '.'); break;
+        case 'cera': frasi.push('Tappi di cera: 1 obolo e le Sirene cantano da sole.'); break;
+        case 'muove': frasi.push('Naviga ' + dalla(x.da) + ' ' + alla(x.a) + '.'); break;
+        case 'carta': frasi.push((x.nuova ? 'Scopre <em>' : 'Carta già scoperta: <em>') + CARTE[x.tipo][0] + '</em>' + (x.tipo === 'vento' ? ', vola ' + alla(x.a) : x.tipo === 'cariddi' ? ', risucchio fino ' + alla(x.a) : x.tipo === 'dono' ? ', 1 obolo' : x.tipo === 'tempesta' ? ', tutte le navi fuori dai porti arretrano di ' + REG.tempesta : x.tipo === 'lotofagi' ? ', al prossimo turno un dado solo' : '') + '.'); break;
+        case 'vista': frasi.push('Tiresia mostra la ' + x.x + ': ' + CARTE[x.tipo][0] + '.'); break;
+        case 'scambio': frasi.push('Scambia posto con ' + NOMI[x.con] + ' e sale ' + alla(x.a) + '.'); break;
+        case 'cordata': frasi.push('<span class="s">' + NOMI[x.a] + ' e ' + NOMI[x.b] + ' si legano con una cima.</span>'); break;
+        case 'sciolta': frasi.push('Terzo porto: la cima tra ' + NOMI[x.a] + ' e ' + NOMI[x.b] + ' si scioglie.'); break;
+        case 'sperona': frasi.push('Sperona la nave di ' + NOMI[x.su] + ', che arretra ' + alla(x.a) + '.'); break;
+        case 'arrivo': frasi.push('<span class="s">Itaca!</span>'); break;
+        case 'proci': fineGiro(); h += '<p class="finegiro">I Proci sono al banchetto ' + x.n + ' di ' + REG.proci + '.</p></section>'; break;
+        case 'volata': h = h.replace(/<\/section>$/, '<p class="finegiro">Il banchetto è finito: resta un solo giro.</p></section>'); break;
+        case 'fine': fineGiro(); h += '</section>'; break;
+      }
+    });
+    return { html: h, conta: c };
+  }
+  function pl(n, uno, tanti) { return n + ' ' + (n === 1 ? uno : tanti); }
+  el('lista-esempi').innerHTML = ESEMPI.map(function (x) {
+    var d = R.esempi[x.id], e = M.racconta({ seme: d.seme, regole: { giocatori: d.giocatori } }), r = racconto(e), c = r.conta, w = e.vincitori[0];
+    var ok = JSON.stringify(e.vincitori) === JSON.stringify(d.vincitori) && e.giri === d.giri && e.finale === d.finale;
+    var ordine = e.pos.map(function (p, i) { return [p, i]; }).sort(function (a, b) { return b[0] - a[0]; });
+    return '<article class="riq esempio"><span class="id">' + x.id + '</span><h3>' + x.titolo + '</h3>'
+      + '<p class="sotto">' + d.giocatori + ' giocatori: ' + NOMI.slice(0, d.giocatori).join(', ') + '. ' + pl(c.morte, 'morte', 'morti') + ', ' + pl(c.cordata, 'cima', 'cime') + ' (rette ' + c.regge + ', tagliate ' + c.taglia + '), ' + pl(c.bestemmia, 'bestemmia', 'bestemmie') + ' (fulmini ' + c.fulmine + '), ' + pl(c.vendicato, 'vendetta', 'vendette') + ', ' + pl(c.sperona, 'speronamento', 'speronamenti') + '.</p>'
+      + '<p class="verdetto">Vince ' + NOMI[w] + ' in ' + e.giri + ' giri' + (e.finale === 'arrivo' ? ', arrivando a Itaca' : ', in volata dalla casella ' + e.pos[w]) + '</p>'
+      + (ok ? '' : '<p class="avviso">Esempio da aggiornare: le regole sono cambiate dopo l\'ultima analisi.</p>')
+      + '<ul class="classifica">' + ordine.map(function (o) { return '<li><b class="chi p' + o[1] + '" style="display:inline-block;padding:0 8px">' + NOMI[o[1]] + '</b> ' + casella(o[0]) + '</li>'; }).join('') + '</ul>'
+      + '<p><b>Cosa insegna:</b> ' + x.lezione + '</p><details><summary>Partita giro per giro (' + e.giri + ')</summary>' + r.html + '</details></article>';
+  }).join('');
+
+  // M: grafici e tabelle letti dal file dei risultati
+  function barre(id, righe, max, equo) {
+    el(id).innerHTML = righe.map(function (r) { return '<div' + (r[2] ? ' class="ora"' : '') + '><span>' + r[0] + '</span><div class="pista"><i style="width:' + Math.min(100, 100 * r[1] / max) + '%"></i>' + (equo ? '<span class="equo" style="left:' + 100 * equo / max + '%"></span>' : '') + '</div><b>' + due(r[1]) + '</b></div>'; }).join('');
+  }
+  function tabella(id, testa, righe, ora) {
+    el(id).innerHTML = '<thead><tr>' + testa.map(function (t) { return '<th>' + t + '</th>'; }).join('') + '</tr></thead><tbody>' + righe.map(function (r, i) { return '<tr' + (i === ora ? ' class="ora"' : '') + '>' + r.map(function (v) { return '<td>' + (typeof v === 'number' ? due(v) : v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  var bm = R.base.medio, ORD = ['Primo', 'Secondo', 'Terzo', 'Quarto', 'Quinto', 'Sesto'], LIV = { principiante: 'principianti', medio: 'medi', esperto: 'esperti' };
+  barre('m-posti', bm.posti.map(function (v, i) { return [ORD[i] + ' di turno', v]; }), 40, 25);
+  barre('m-minuti', [3, 4, 5, 6].map(function (n) { return [n + ' giocatori', R.tavoli[n].minuti, n === 4]; }), 60);
+  barre('m-scelte', [['Assegna i dadi a caso', R.stili.caso.vittorie], ['Sempre il dado alto alla nave', R.stili.velocista.vittorie], ['Principiante tra medi', R.sfide.principiante_medi], ['Esperto tra medi', R.sfide.esperto_medi], ['Esperto tra principianti', R.sfide.esperto_principianti]], 40, 25);
+  barre('m-stili', ['devoto', 'bestemmiatore', 'pacifico', 'violento', 'apripista', 'seguace'].map(function (s) { return [R.stili[s].nome.split(':')[0], R.stili[s].vittorie]; }), 40, 25);
+  tabella('m-rimonte', ['Giocatori', 'Quota equa %', 'Vince il primo a metà %', 'Vince l\'ultimo a metà %', 'In corsa all\'ultimo giro %'], [3, 4, 5, 6].map(function (n) { var x = R.tavoli[n]; return [String(n), 100 / n, x.capo, x.coda, x.inCorsa]; }), 1);
+  tabella('m-tempo', ['Minuti per turno'].concat([3, 4, 5, 6].map(function (n) { return 'In ' + n; })), R.sensibilita.tempo.map(function (t) { return [due(t)].concat([3, 4, 5, 6].map(function (n) { return R.tavoli[n].turni * t + R.tavoli[n].eventi * R.regole.tempo.evento; })); }), 1);
+  var SCEN = [['cordata', 'a - cima'], ['nessuna', 'b - solo a parole'], ['gruppo', 'c - unione contro Scilla']];
+  function alleanze() { var n = el('a-n').value; tabella('m-alleanze', ['Scenario', 'Arrivo a Itaca %', 'Minuti', 'Vince il primo a metà %', 'Vince l\'ultimo a metà %', 'Morti a testa', 'Speronamenti', 'Cime'], SCEN.map(function (s) { var x = R.alleanze[s[0]][n]; return [s[1], x.arrivo, x.minuti, x.capo, x.coda, x.morti, x.speronamenti, x.cordate]; }), 0); }
+  el('a-n').addEventListener('change', alleanze); alleanze();
+  tabella('m-cima', ['Chi regge arretra di', 'Leale: regge sempre', 'Traditore: taglia sempre', 'Solitario: non si lega'], [1, 2, 3].map(function (c) { return [c + (c === 1 ? ' casella' : ' caselle'), R.cima[c].leale, R.cima[c].traditore, R.cima[c].solitario]; }), REG.regge - 1);
+  el('m-morti').innerHTML = ['principiante', 'medio', 'esperto'].map(function (p) {
+    var x = R.base[p], v = [['s', x.perScilla], ['c', x.perCiclope], ['f', x.perFulmine]];
+    return '<p style="margin-top:10px"><b>' + LIV[p].charAt(0).toUpperCase() + LIV[p].slice(1) + '</b>: ' + due(x.morti) + ' morti a testa</p><div class="pila" style="width:' + Math.min(100, 100 * x.morti / 2) + '%">' + v.map(function (y) { return '<span class="k-' + y[0] + '" style="flex:' + y[1] + ' 1 0">' + due(y[1]) + '</span>'; }).join('') + '</div>';
+  }).join('');
+  el('m-mai').textContent = due(bm.mortiG[0]); el('m-tanto').textContent = due(bm.mortiG.slice(4).reduce(function (a, b) { return a + b; }, 0));
+  barre('m-carte', M.TIPI.map(function (t, i) { return [CARTE[t][0] + ' (' + REG.mazzo[t] + ')', bm.carte[i]]; }), 8);
+  var VAR = Object.keys(R.varianti);
+  tabella('m-varianti', ['Variante', 'Primo di turno %', 'Ultimo di turno %', 'Arrivo a Itaca %', 'Minuti', 'Minuti in 6', 'Vince il primo a metà %', 'Vince l\'ultimo a metà %', 'Morti a testa'],
+    [['Regole attuali', bm, R.tavoli[6]]].concat(VAR.map(function (v) { return [R.varianti[v].nome, R.varianti[v].medio, R.varianti[v].sei]; })).map(function (v) { var x = v[1]; return [v[0], x.posti[0], x.posti[x.posti.length - 1], x.arrivo, x.minuti, v[2].minuti, x.capo, x.coda, x.morti]; }), 0);
+
+  // M11: mappa delle combinazioni, caselle per banchetti
+  var CAS = [28, 32, 36], BAN = [8, 10, 12];
+  function mappa() {
+    var n = el('g-n').value, a = el('g-a').value, p = el('g-p').value, q = +el('g-cosa').value, v = [], mn = 1e9, mx = -1e9;
+    CAS.forEach(function (c) { BAN.forEach(function (b) { var x = R.griglia[[n, c, b, a, p].join('_')][q]; v.push(x); if (x < mn) mn = x; if (x > mx) mx = x; }); });
+    el('m-mappa').innerHTML = '<table class="mappa"><thead><tr><th></th>' + BAN.map(function (b) { return '<th>' + b + ' banchetti</th>'; }).join('') + '</tr></thead><tbody>' + CAS.map(function (c, i) {
+      return '<tr><th>' + c + ' caselle</th>' + BAN.map(function (b, j) { var x = v[i * 3 + j], t = mx > mn ? (x - mn) / (mx - mn) : 0.5; return '<td' + (c === N && b === REG.proci ? ' class="ora"' : '') + ' style="background:color-mix(in srgb,#E0703C ' + Math.round(100 * t) + '%,#F3E6CC)">' + due(x) + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</tbody></table>';
+  }
+  ['g-n', 'g-a', 'g-p', 'g-cosa'].forEach(function (id) { el(id).addEventListener('change', mappa); }); mappa();
+
+  // M12: simulatore. Usa lo stesso motore dell'analisi in blocco
+  var prove = [], ETI = { giocatori: 'giocatori', caselle: 'caselle', proci: 'banchetti', alleanza: 'alleanze', regge: 'chi regge arretra di', obolo: 'obolo', vendettaPer: 'vendetta', gettoni: 'gettoni', sperona: 'speronamento', fine: 'fine', scilla: 'Scilla', bestemmia: 'bestemmia', vendetta: 'Vendetta', speronamento: 'speronamento', bottino: 'bottino', rimpiazzo: 'carte sostituite', pieta: 'pietà', circePrimo: 'Circe sul primo', tempestaAvanti: 'Tempesta in avanti', caccia: 'Scilla a caccia' };
+  el('simulatore').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var b = ev.target.querySelector('button'), reg = {}, diff = [], k, e, v;
+    ['giocatori', 'caselle', 'proci', 'regge', 'gettoni', 'sperona'].forEach(function (k) { reg[k] = +el('s-' + k).value; });
+    ['alleanza', 'obolo', 'vendettaPer', 'fine'].forEach(function (k) { reg[k] = el('s-' + k).value; });
+    ['scilla', 'bestemmia', 'vendetta', 'speronamento', 'rimpiazzo', 'pieta', 'circePrimo', 'tempestaAvanti', 'caccia'].forEach(function (k) { reg[k] = el('s-' + k).checked; });
+    reg.bottino = el('s-bottino').checked ? 1 : 0;
+    for (k in reg) if (reg[k] !== REG[k]) { e = el('s-' + k); v = e.type === 'checkbox' ? (e.checked ? 'sì' : 'no') : e.options[e.selectedIndex].text; diff.push(ETI[k] + ' ' + v); }
+    var prof = el('s-profilo').value, n = +el('s-partite').value;
+    if (prof !== 'medio') diff.push(LIV[prof]);
+    b.disabled = true; b.textContent = 'Calcolo...';
+    setTimeout(function () {
+      var x = M.simula({ regole: reg, profilo: prof, partite: n, seme: prove.length + 11 });
+      prove.push([diff.length ? diff.join(', ') : 'regole attuali', x.posti[0], x.posti[x.posti.length - 1], x.arrivo, x.giri, x.minuti, x.capo, x.coda, x.morti]);
+      el('s-esito').innerHTML = '<div class="scorri"><table class="dati-t" id="s-tab"></table></div><p class="nota">Margine sulle vittorie dell\'ultima prova: ±' + due(x.margine) + ' punti.</p>';
+      tabella('s-tab', ['Prova', 'Primo di turno %', 'Ultimo di turno %', 'Arrivo a Itaca %', 'Giri', 'Minuti', 'Vince il primo a metà %', 'Vince l\'ultimo a metà %', 'Morti a testa'], prove, prove.length - 1);
+      b.disabled = false; b.textContent = 'Simula';
+    }, 30);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Istruzioni per la scheda di gioco
 
-Versione 0.5. Ricavate dalla creazione delle schede di Malocchio e Ci sta; si aggiornano a ogni iterazione.
+Versione 0.6. Ricavate dalla creazione delle schede di Malocchio, Ci sta e Taglia la corda; si aggiornano a ogni iterazione.
 
 ## Requisiti di ogni gioco
 
@@ -48,6 +48,8 @@ Versione 0.5. Ricavate dalla creazione delle schede di Malocchio e Ci sta; si ag
 1. **Esempi calcolati**: gli esiti degli esempi sono prodotti dalle regole nel codice della pagina, non scritti a mano.
 2. **Numeri collegati**: le percentuali nel testo della sezione M sono lette dal file dei risultati.
 3. **Notazione italiana**: virgola decimale e due cifre dopo la virgola per le misure.
+4. **Regole lette dal motore**: i numeri delle regole nei riquadri (caselle, carte, costi) arrivano dal motore, non sono scritti a mano.
+5. **Esempi giocati dal motore**: nei giochi fatti di dadi e mosse meccaniche le partite di esempio sono giocate dal motore con un seme fisso, scelto dall'analisi con criteri dichiarati. La scheda avvisa se l'esito non corrisponde più.
 
 ## Iterazione
 

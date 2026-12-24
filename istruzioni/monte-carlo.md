@@ -1,6 +1,6 @@
 # Istruzioni per la simulazione Monte Carlo
 
-Versione 0.1. Servono a capire che cosa succede in un gioco su molte partite e quali regole cambiare.
+Versione 0.2. Servono a capire che cosa succede in un gioco su molte partite e quali regole cambiare.
 
 ## Procedimento
 
@@ -27,6 +27,12 @@ Versione 0.1. Servono a capire che cosa succede in un gioco su molte partite e q
 1. **Margine**: riportare sempre numero di partite e margine statistico (95%).
 2. **Limite principale**: il margine misura il caso, non gli errori sulle ipotesi di comportamento, che pesano di più.
 3. **Confronti prima dei valori assoluti**: la differenza tra due varianti simulate con le stesse ipotesi è più affidabile della singola percentuale.
+
+## Giochi tutti contro tutti
+
+1. **Equilibrio senza fazioni**: si misura sui posti a tavola (ordine di turno), sulle rimonte (quanto vince chi è primo o ultimo a metà partita) e su quanto vince un giocatore diverso dagli altri.
+2. **Stili fissi**: per cercare una strategia dominante si mette un solo giocatore con una regola fissa (sempre, mai) contro gli altri che valutano ogni turno, ruotandone il posto.
+3. **Taratura dei profili**: prima dell'analisi si prova ogni parametro di comportamento su un solo giocatore. Se un valore diverso vince molto di più, il profilo normale non è un buon riferimento e va corretto.
 
 ## File di ogni gioco
 
