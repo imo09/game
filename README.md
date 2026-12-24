@@ -1,2 +1,28 @@
 # game
-Giochi
+
+Raccolta di giochi in fase di ideazione, organizzati per tipologia.
+
+## Giochi
+
+| Tipologia | Gioco | Versione | In breve |
+|---|---|---|---|
+| [Giochi di società](giochi-di-societa/) | [Malocchio](giochi-di-societa/malocchio/) | bozza v0.2 | Ruoli nascosti e sguardi, 4-8 giocatori |
+
+## Struttura
+
+```
+istruzioni/              regole comuni a tutti i giochi
+  scheda-gioco.md        come si costruisce la scheda di un gioco
+  monte-carlo.md         come si simula e si tara un gioco
+giochi-di-societa/       una cartella per tipologia
+  malocchio/             una cartella per gioco
+    index.html           scheda di gioco
+    montecarlo/          motore, analisi e risultati
+```
+
+## Aggiungere un gioco
+
+1. Scegliere la tipologia. Se manca, creare una nuova cartella con nome breve, minuscolo e con i trattini (per esempio `giochi-di-carte`).
+2. Creare la cartella del gioco e la scheda `index.html` seguendo [istruzioni/scheda-gioco.md](istruzioni/scheda-gioco.md).
+3. Simulare il gioco seguendo [istruzioni/monte-carlo.md](istruzioni/monte-carlo.md) e chiudere la scheda con la sezione M.
+4. Aggiungere una riga alla tabella qui sopra e al README della tipologia.

@@ -1,0 +1,44 @@
+# Istruzioni per la scheda di gioco
+
+Versione 0.2. Ricavate dalla creazione della scheda di Malocchio; si aggiornano a ogni iterazione.
+
+## Principi
+
+1. **Una scheda per gioco**: un solo `index.html`, regolamento visivo leggibile a colpo d'occhio, aggiornato a ogni iterazione.
+2. **Riquadri con codice**: ogni riquadro ha un codice in alto a destra (A1, C3, F2b), da citare per chiedere una modifica. I codici esistenti non si riassegnano.
+3. **Telefono prima di tutto**: una colonna su schermo stretto, griglia da 720 px in su, nessuno scorrimento orizzontale della pagina.
+4. **Testi brevi**: massimo 2-3 righe per riquadro.
+5. **Ipotesi dichiarate**: ogni valore non verificato porta l'etichetta "ipotesi".
+
+## Sezioni, in ordine
+
+| Codice | Sezione | Contenuto |
+|---|---|---|
+| - | Testata | marchio grafico, nome, motto in una frase, versione della bozza, dati rapidi, indice |
+| A | Obiettivo e dati | obiettivo di ogni fazione, giocatori, età, durata, genere, il gioco in tre mosse |
+| C | Componenti | un riquadro per oggetto fisico: grafica, quantità, spiegazione in 1-2 righe |
+| R | Riquadri specifici | sezioni proprie del tipo di gioco, per esempio i ruoli |
+| P | Preparazione | passi numerati, uno per riquadro |
+| F, V | Funzionamento | fasi del turno in ordine, mini-schemi per le azioni chiave, condizioni di fine partita |
+| E, L | Esempi | una partita media e almeno due estreme, dall'inizio alla fine, più i casi limite |
+| T, LOG | Da testare | dubbi aperti con rimando ai risultati della simulazione, registro delle modifiche |
+| M | Simulazione Monte Carlo | sempre in fondo: equilibrio, finali, combinazioni, strategie, modifiche proposte, simulatore |
+
+## Grafica
+
+1. **Disegni originali**, fatti in SVG e definiti una volta sola come simboli, poi riusati identici in tutte le sezioni.
+2. **Carattere del gioco**: colori e caratteri nascono dal tema, non da un modello fisso.
+3. **Colori con significato fisso** in tutta la scheda. In Malocchio: verde salvo, rosso perdita. Nei grafici della sezione M le fazioni usano blu e rosso, distinguibili anche da chi confonde rosso e verde.
+4. **Tema chiaro e scuro** entrambi leggibili.
+
+## Coerenza
+
+1. **Esempi calcolati**: gli esiti degli esempi sono prodotti dalle regole nel codice della pagina, non scritti a mano.
+2. **Numeri collegati**: le percentuali nel testo della sezione M sono lette dal file dei risultati.
+3. **Notazione italiana**: virgola decimale e due cifre dopo la virgola per le misure.
+
+## Iterazione
+
+1. Si modifica la stessa scheda, si alza la versione in testata e si aggiunge una riga al registro.
+2. Se cambia una regola, si aggiornano nell'ordine: riquadri F e V, esempi, motore di simulazione, risultati, sezione M.
+3. Le modifiche suggerite dalla simulazione restano proposte finché non vengono approvate.
