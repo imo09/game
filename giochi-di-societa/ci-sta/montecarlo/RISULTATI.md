@@ -1,56 +1,66 @@
 # Ci sta - risultati della simulazione
 
-Partite simulate: 5.210.000. Margine massimo sulle vittorie (95%): ±0,22 punti per le regole attuali. Il margine non copre gli errori sulle ipotesi di comportamento, che pesano di più.
+Regole della bozza v0.2, 6 giocatori salvo dove indicato. Partite simulate: 2.564.000. Margine sulle vittorie (95%): ±0,31 punti per le regole attuali. Il margine non copre gli errori sulle ipotesi di comportamento, che pesano di più.
 
 ## Regole attuali
 
-| Esperienza | Vince chi apre % | Aste riuscite % | Puntate 2 / 3 / 4 / 5 % | Riuscita 2 / 3 / 4 / 5 % | Round | Minuti | Rimonte % | Pareggi % | Riserva vuota % |
-|---|---|---|---|---|---|---|---|---|---|
-| principiante | 50,74 | 27,61 | 9,16 / 40,90 / 37,80 / 12,14 | 52,69 / 34,97 / 19,32 / 9,69 | 4,65 | 13,99 | 19,24 | 5,95 | 0,15 |
-| medio | 50,35 | 29,07 | 3,24 / 18,94 / 41,25 / 36,57 | 63,44 / 48,52 / 30,96 / 13,81 | 4,10 | 13,31 | 18,02 | 5,54 | 1,34 |
-| esperto | 51,69 | 31,57 | 1,79 / 3,81 / 20,05 / 74,35 | 73,82 / 60,24 / 45,67 / 25,28 | 3,59 | 12,46 | 16,75 | 4,40 | 7,33 |
+| Esperienza | Aste riuscite % | Puntate 2 / 3 / 4 / 5 % | Riuscita 2 / 3 / 4 / 5 % | Aste con girate % | Girate a segno % | Round | Minuti | Rimonte % | Pareggi % | Riserva finita % |
+|---|---|---|---|---|---|---|---|---|---|---|
+| principiante | 17,87 | 1,45 / 23,89 / 52,09 / 22,57 | 43,67 / 29,10 / 16,36 / 7,83 | 27,77 | 53,60 | 5,42 | 18,34 | 20,20 | 5,32 | 5,92 |
+| medio | 21,89 | 1,42 / 7,00 / 37,45 / 54,14 | 55,34 / 42,45 / 28,69 / 13,65 | 49,14 | 67,77 | 4,95 | 18,10 | 17,41 | 3,81 | 18,69 |
+| esperto | 27,31 | 0,42 / 1,43 / 9,28 / 88,87 | 68,85 / 54,74 / 42,74 / 25,06 | 75,06 | 69,22 | 4,34 | 17,04 | 18,17 | 3,42 | 37,40 |
 
 ## Varianti, giocatori medi
 
-| Variante | Aste riuscite % | Puntate da 4-5 % | Round | Minuti | Rimonte % | Riserva vuota % |
-|---|---|---|---|---|---|---|
-| Regole attuali | 29,07 | 77,82 | 4,10 | 13,31 | 18,02 | 1,34 |
-| Penalità doppia: 2 punti per carta mancata | 40,69 | 56,15 | 4,51 | 13,80 | 19,70 | 3,21 |
-| Premi 2 / 4 / 6 / 8 | 31,16 | 74,41 | 4,16 | 13,33 | 18,62 | 0,01 |
-| Puntata massima 4 | 33,75 | 72,99 | 4,31 | 13,28 | 18,64 | 0,16 |
-| 24 carte a terra, 6 in riserva | 28,36 | 81,37 | 4,96 | 16,24 | 18,01 | 8,98 |
-| Fine a 3 carte | 29,09 | 76,95 | 4,52 | 14,59 | 17,33 | 1,57 |
-| Ci si ferma al primo errore | 38,14 | 58,63 | 4,41 | 13,64 | 17,81 | 1,31 |
-| Le carte riconosciute valgono 1 punto anche se si fallisce | 12,29 | 98,62 | 3,33 | 11,79 | 13,68 | 2,31 |
-| Senza girata | 27,55 | 69,08 | 4,27 | 13,53 | 17,58 | 0,60 |
-| Proposta: penalità doppia, premi 2 / 4 / 6 / 8, 24 carte | 43,65 | 52,32 | 5,70 | 17,26 | 20,16 | 10,01 |
+| Variante | Aste riuscite % | Puntate da 4-5 % | Round | Minuti | Rimonte % | Riserva finita % | Mai Capitani % |
+|---|---|---|---|---|---|---|---|
+| Regole attuali | 21,89 | 91,58 | 4,95 | 18,10 | 17,41 | 18,69 | 34,97 |
+| Seconda parola del Capitano, costa 1 punto | 39,16 | 92,65 | 4,88 | 18,90 | 18,56 | 53,25 | 35,92 |
+| Furto degli avversari, 1 punto | 24,16 | 88,91 | 5,03 | 18,92 | 17,78 | 20,48 | 34,27 |
+| Seconda parola e furto | 42,87 | 89,76 | 4,98 | 19,55 | 18,70 | 58,85 | 35,12 |
+| Raddoppio del Capitano | 21,20 | 90,47 | 4,89 | 17,87 | 14,71 | 50,90 | 35,90 |
+| Seconda parola e furto, mazzo da 40 carte | 42,87 | 89,76 | 4,98 | 19,55 | 18,70 | 8,33 | 35,12 |
+| Premi 2 / 4 / 6 / 8 | 24,73 | 89,36 | 5,05 | 18,12 | 18,48 | 2,97 | 34,10 |
+| Senza girate | 22,07 | 92,94 | 4,90 | 17,19 | 20,34 | 19,27 | 35,72 |
+| Un Capitano a turno invece di asta per tutti | 24,92 | 73,14 | 5,40 | 18,73 | 18,72 | 11,67 | 30,62 |
+| Asta per tutti, senza riposo del Capitano | 21,06 | 93,75 | 4,90 | 18,05 | 16,94 | 19,13 | 41,30 |
+| Penalità doppia | 32,22 | 77,95 | 5,30 | 18,24 | 19,99 | 35,20 | 32,21 |
+
+## Numero di giocatori, livello medio
+
+| Giocatori | Aste riuscite % | Puntate da 4-5 % | Minuti | Mai Capitani % |
+|---|---|---|---|---|
+| 4 | 23,72 | 82,73 | 18,36 | 14,79 |
+| 6 | 22,01 | 91,54 | 18,10 | 35,05 |
+| 8 | 20,98 | 94,64 | 17,95 | 48,69 |
+| 10 | 20,70 | 96,01 | 17,78 | 57,92 |
 
 ## Stili di gioco contro una squadra normale (vittorie %)
 
 | Stile | Principianti | Medi | Esperti |
 |---|---|---|---|
-| Prudente: apre a 2 e non rilancia mai | 45,37 | 15,85 | 4,75 |
-| Attesa: apre normalmente, poi lascia sempre | 47,52 | 30,82 | 21,12 |
-| Spaccone: punta sempre almeno 4 | 18,61 | 35,87 | 42,12 |
+| Prudente: punta 2 e non rilancia mai | 39,78 | 8,34 | 1,79 |
+| Attesa: apre normalmente, poi lascia sempre | 45,10 | 18,98 | 6,03 |
+| Spaccone: punta sempre almeno 4 | 11,03 | 29,72 | 44,48 |
 
 ## Squadre di livello diverso (vittorie % della prima)
 
 | Sfida | Vittorie % |
 |---|---|
-| esperto contro principiante | 85,66 |
-| medio contro principiante | 71,47 |
-| esperto contro medio | 71,59 |
+| esperto contro principiante | 89,00 |
+| medio contro principiante | 73,83 |
+| esperto contro medio | 74,02 |
 
 ## Ipotesi più incerta: difficoltà dei legami lunghi, giocatori medi
 
 Il calo indica quanto peggiora il legame per ogni carta in più. Il valore usato è 0,55.
 
-| Calo | Riuscite % (penalità 1) | Puntate 4-5 % (penalità 1) | Riuscite % (penalità 2) | Puntate 4-5 % (penalità 2) |
-|---|---|---|---|---|
-| 0,35 | 29,71 | 90,29 | 39,05 | 78,19 |
-| 0,45 | 29,08 | 85,04 | 39,59 | 67,97 |
-| 0,55 | 29,12 | 77,67 | 40,69 | 56,15 |
-| 0,65 | 29,82 | 67,82 | 41,95 | 43,67 |
-| 0,80 | 31,54 | 50,21 | 44,03 | 28,14 |
+| Calo | Riuscite %, regole attuali | Riuscite %, seconda parola e furto |
+|---|---|---|
+| 0,35 | 23,00 | 43,02 |
+| 0,45 | 21,69 | 41,67 |
+| 0,55 | 22,01 | 42,87 |
+| 0,65 | 23,00 | 44,71 |
+| 0,80 | 24,48 | 47,83 |
 
 Tutte le combinazioni sono in [griglia.csv](griglia.csv).

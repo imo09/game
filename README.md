@@ -7,7 +7,7 @@ Raccolta di giochi in fase di ideazione, organizzati per tipologia.
 | Tipologia | Gioco | Versione | In breve |
 |---|---|---|---|
 | [Giochi di società](giochi-di-societa/) | [Malocchio](giochi-di-societa/malocchio/) | bozza v0.3 | Ruoli nascosti e sguardi, 4-8 giocatori |
-| [Giochi di società](giochi-di-societa/) | [Ci sta](giochi-di-societa/ci-sta/) | bozza v0.1 | Asta e associazioni a squadre, 4-10 giocatori, 18+ |
+| [Giochi di società](giochi-di-societa/) | [Ci sta](giochi-di-societa/ci-sta/) | bozza v0.2 | Asta e associazioni a squadre, 4-10 giocatori, 18+ |
 
 ## Struttura
 
