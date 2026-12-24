@@ -113,7 +113,7 @@ scrivi('risultati.js', '// Generato da analisi.js: non modificare a mano\n(typeo
 var b = ris.base, T = M.TIPI, md = [];
 function tab(t, r) { md.push('| ' + t.join(' | ') + ' |', '|' + t.map(function () { return '---'; }).join('|') + '|'); r.forEach(function (x) { md.push('| ' + x.join(' | ') + ' |'); }); md.push(''); }
 md.push('# Viaggi pazzi - risultati della simulazione', '',
-  'Regole della bozza v0.2, set Odissea, 4 giocatori salvo dove indicato. Partite simulate: ' + totale.toLocaleString('it-IT') + '. Margine sulle vittorie (95%): ±' + it(b.medio.margine) + ' punti per le regole attuali. Il margine non copre gli errori sulle ipotesi di comportamento, che pesano di più.', '',
+  'Regole della bozza v0.3, nomi del set Odissea, 4 giocatori salvo dove indicato. Partite simulate: ' + totale.toLocaleString('it-IT') + '. Margine sulle vittorie (95%): ±' + it(b.medio.margine) + ' punti per le regole attuali. Il margine non copre gli errori sulle ipotesi di comportamento, che pesano di più.', '',
   '## Regole attuali', '');
 tab(['Esperienza', 'Vittorie per posto a tavola %', 'Arrivo a Itaca %', 'Volata %', 'Giri', 'Minuti', 'Capo a metà vince %', 'Ultimo a metà vince %', 'Morti a testa', 'Bestemmie a testa', 'Oboli spesi a testa', 'Turni con scelta vera %'],
   PROFILI.map(function (p) { var x = b[p]; return [p, x.posti.map(it).join(' / '), it(x.arrivo), it(x.volata), it(x.giri), it(x.minuti), it(x.capo), it(x.coda), it(x.morti), it(x.bestemmie), it(x.oboliSpesi), it(x.vere)]; }));
