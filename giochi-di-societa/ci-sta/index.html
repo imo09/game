@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheda di gioco Ci sta</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Ritagli di carta su campi piatti. Blu e rosso = squadre; petrolio con spunta = ci sta; tratteggio con croce = non ci sta. */
+  color-scheme:light;--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#F4F0F5;--ink:#201A2B;--muted:#625A70;--line:#DAD3DE;
+  --rosa:#F59BB0;--campo:#0F6B6E;--giallo:#FFC933;--blu:#2F4FC4;--rosso:#C93522;--si:#0F6B6E;--ipo:#8A5A00;
+  --titoli:"Alfa Slab One","Rockwell Extra Bold",Rockwell,Georgia,serif;--testo:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#17131F;--surface:#221C2D;--surface-2:#2E273B;--ink:#F7F0F8;--muted:#B8AEC4;--line:#443B53;--campo:#0B4A4D;--blu:#8EA3FF;--rosso:#FF8672;--si:#4FC9BE;--ipo:#FFC933}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#17131F;--surface:#221C2D;--surface-2:#2E273B;--ink:#F7F0F8;--muted:#B8AEC4;--line:#443B53;--campo:#0B4A4D;--blu:#8EA3FF;--rosso:#FF8672;--si:#4FC9BE;--ipo:#FFC933}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.5 var(--testo);overflow-x:clip}
+.dentro{max-width:1060px;margin:0 auto;padding:0 16px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+h2{font:400 clamp(27px,6vw,38px)/1.08 var(--titoli);display:flex;align-items:center;gap:12px}
+h3{font:400 19px/1.2 var(--titoli);padding-right:48px}
+h4{font:800 16px/1.3 var(--testo)}
+.lettera{font:400 19px/1 var(--titoli);background:var(--giallo);color:#201A2B;padding:9px 11px;transform:rotate(-4deg);flex:none}
+.sezione{padding:44px 0 0}
+.intro{color:var(--muted);margin:8px 0 16px;max-width:64ch}
+.griglia{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.riq{position:relative;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:4px;padding:16px;min-width:0}
+.riq p{margin:7px 0 0}
+.id{position:absolute;top:12px;right:12px;font:700 13px/1 var(--testo);color:var(--muted);background:var(--surface);border:1.5px solid var(--line);border-radius:3px;padding:4px 6px}
+.ipotesi,.proposta{font:700 13px/1 var(--testo);color:var(--ipo);border-bottom:2px dotted currentColor;margin-left:4px;white-space:nowrap}
+.proposta{color:var(--si)}
+.fig{background:var(--surface-2);border-radius:3px;margin:10px 0 0;padding:10px;display:grid;place-items:center}
+.fig svg{display:block;width:100%;max-width:330px;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.sq-b{color:var(--blu)}.sq-r{color:var(--rosso)}
+@media (min-width:720px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.largo{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Illustrazioni: definite una volta, riusate in tutta la scheda -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="retino" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2.500" cy="2.500" r=".95" fill="#201A2B" fill-opacity=".28"/></pattern>
+    <pattern id="tratto" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)"><path d="M0 1.500h3" stroke="#201A2B" stroke-width="1" stroke-opacity=".7"/></pattern>
+    <symbol id="i-ex" viewBox="0 0 120 120"><rect width="120" height="120" fill="#BFE0DE"/><circle cx="60" cy="60" r="47" fill="#FFC933"/><circle cx="60" cy="60" r="47" fill="url(#retino)"/><g stroke="#FFF6E6" stroke-width="6" stroke-linejoin="round"><path d="M60 18v78q0 9 -8 9t-8 -8" fill="none" stroke="#FFF6E6" stroke-width="10" stroke-linecap="round"/><path d="M20 58A40 40 0 0 1 100 58Q93 49 86.700 58Q80 49 73.300 58Q66.600 49 60 58Q53.300 49 46.700 58Q40 49 33.300 58Q27 49 20 58Z" fill="#FFF6E6"/><path d="M60 18Q42 32 46.700 58Q40 49 33.300 58Q36 30 60 18ZM60 18Q92 30 86.700 58Q80 49 73.300 58Q76 32 60 18Z" fill="#FFF6E6"/><path d="M30 66q5 8 0 11q-5 -3 0 -11z" fill="#FFF6E6"/><path d="M41 78q5 8 0 11q-5 -3 0 -11z" fill="#FFF6E6"/><path d="M73 68q5 8 0 11q-5 -3 0 -11z" fill="#FFF6E6"/><path d="M84 80q5 8 0 11q-5 -3 0 -11z" fill="#FFF6E6"/><path d="M33 92q5 8 0 11q-5 -3 0 -11z" fill="#FFF6E6"/><path d="M74 93q5 8 0 11q-5 -3 0 -11z" fill="#FFF6E6"/></g><path d="M60 18v78q0 9 -8 9t-8 -8" fill="none" stroke="#201A2B" stroke-width="4" stroke-linecap="round"/><path d="M20 58A40 40 0 0 1 100 58Q93 49 86.700 58Q80 49 73.300 58Q66.600 49 60 58Q53.300 49 46.700 58Q40 49 33.300 58Q27 49 20 58Z" fill="#E8503A"/><path d="M60 18Q42 32 46.700 58Q40 49 33.300 58Q36 30 60 18ZM60 18Q92 30 86.700 58Q80 49 73.300 58Q76 32 60 18Z" fill="url(#tratto)"/><path d="M30 66q5 8 0 11q-5 -3 0 -11z" fill="#0F6B6E"/><path d="M41 78q5 8 0 11q-5 -3 0 -11z" fill="#0F6B6E"/><path d="M73 68q5 8 0 11q-5 -3 0 -11z" fill="#0F6B6E"/><path d="M84 80q5 8 0 11q-5 -3 0 -11z" fill="#0F6B6E"/><path d="M33 92q5 8 0 11q-5 -3 0 -11z" fill="#0F6B6E"/><path d="M74 93q5 8 0 11q-5 -3 0 -11z" fill="#0F6B6E"/></symbol>
+    <symbol id="i-promozione" viewBox="0 0 120 120"><rect width="120" height="120" fill="#E8503A"/><circle cx="60" cy="60" r="47" fill="#F59BB0"/><circle cx="60" cy="60" r="47" fill="url(#retino)"/><g stroke="#FFF6E6" stroke-width="6" stroke-linejoin="round"><path d="M34 108L56 38M58 108L80 38" stroke="#FFF6E6" stroke-width="11" stroke-linecap="round"/><path d="M37 98h24M41 86h24M45 74h24M49 61h24M53 49h23" stroke="#FFF6E6" stroke-width="10"/><path d="M50 30h44q2 6 -8 7h-28q-10 -1 -8 -7z" fill="#FFF6E6"/><path d="M57 31q-2 -20 15 -20t15 20z" fill="#FFF6E6"/><path d="M57.500 25h29.500v6h-30z" fill="#FFF6E6"/></g><path d="M34 108L56 38M58 108L80 38" stroke="#FFF6E6" stroke-width="5" stroke-linecap="round"/><path d="M37 98h24M41 86h24M45 74h24M49 61h24M53 49h23" stroke="#FFC933" stroke-width="4"/><path d="M50 30h44q2 6 -8 7h-28q-10 -1 -8 -7z" fill="#201A2B"/><path d="M57 31q-2 -20 15 -20t15 20z" fill="#201A2B"/><path d="M57.500 25h29.500v6h-30z" fill="#FFC933"/></symbol>
+    <symbol id="i-parlare" viewBox="0 0 120 120"><rect width="120" height="120" fill="#0F6B6E"/><circle cx="60" cy="60" r="47" fill="#FFC933"/><circle cx="60" cy="60" r="47" fill="url(#retino)"/><g stroke="#FFF6E6" stroke-width="6" stroke-linejoin="round"><ellipse cx="58" cy="98" rx="42" ry="8" fill="#FFF6E6"/><path d="M88 62q18 -2 15 12q-3 13 -21 11" fill="none" stroke="#FFF6E6" stroke-width="12"/><path d="M22 54h70q0 40 -26 42h-18q-26 -2 -26 -42z" fill="#FFF6E6"/><path d="M26 66q2 28 22 30h8q-18 -8 -20 -30z" fill="#FFF6E6"/><ellipse cx="57" cy="54" rx="35" ry="9" fill="#FFF6E6"/><path d="M42 55q3 -30 32 -38q-10 18 -3 38z" fill="#FFF6E6"/><path d="M50 52q4 -18 16 -26" fill="none" stroke="#FFF6E6" stroke-width="8"/><path d="M36 55q6 4 12 1t12 2t14 -2" fill="none" stroke="#FFF6E6" stroke-width="8.2"/></g><ellipse cx="58" cy="98" rx="42" ry="8" fill="#FFF6E6"/><path d="M88 62q18 -2 15 12q-3 13 -21 11" fill="none" stroke="#FFF6E6" stroke-width="6"/><path d="M22 54h70q0 40 -26 42h-18q-26 -2 -26 -42z" fill="#FFF6E6"/><path d="M26 66q2 28 22 30h8q-18 -8 -20 -30z" fill="url(#tratto)"/><ellipse cx="57" cy="54" rx="35" ry="9" fill="#A5562E"/><path d="M42 55q3 -30 32 -38q-10 18 -3 38z" fill="#201A2B"/><path d="M50 52q4 -18 16 -26" fill="none" stroke="#BFE0DE" stroke-width="2"/><path d="M36 55q6 4 12 1t12 2t14 -2" fill="none" stroke="#FFF6E6" stroke-width="2.200"/></symbol>
+    <symbol id="i-palestra" viewBox="0 0 120 120"><rect width="120" height="120" fill="#2F4FC4"/><circle cx="60" cy="60" r="47" fill="#F59BB0"/><circle cx="60" cy="60" r="47" fill="url(#retino)"/><g stroke="#FFF6E6" stroke-width="6" stroke-linejoin="round"><rect x="8" y="58.500" width="104" height="7" rx="3.500" fill="#FFF6E6"/><rect x="46" y="58.500" width="28" height="7" fill="#FFF6E6"/><circle cx="28" cy="62" r="21" fill="#FFF6E6"/><path d="M10 60a18 18 0 0 1 36 0q-3 9 -7 4q-4 9 -9 3q-5 9 -10 1q-6 5 -10 -8z" fill="#FFF6E6"/><path d="M17 52l5 -3M32 48l5 3M38 58l3 4M15 61l4 2" stroke="#FFF6E6" stroke-width="8.4" stroke-linecap="round"/><circle cx="28" cy="62" r="6.5" fill="#FFF6E6"/><circle cx="92" cy="62" r="21" fill="#FFF6E6"/><path d="M74 60a18 18 0 0 1 36 0q-3 9 -7 4q-4 9 -9 3q-5 9 -10 1q-6 5 -10 -8z" fill="#FFF6E6"/><path d="M81 52l5 -3M96 48l5 3M102 58l3 4M79 61l4 2" stroke="#FFF6E6" stroke-width="8.4" stroke-linecap="round"/><circle cx="92" cy="62" r="6.5" fill="#FFF6E6"/></g><rect x="8" y="58.500" width="104" height="7" rx="3.500" fill="#FFF6E6"/><rect x="46" y="58.500" width="28" height="7" fill="url(#tratto)"/><circle cx="28" cy="62" r="21" fill="#D99A4E"/><path d="M10 60a18 18 0 0 1 36 0q-3 9 -7 4q-4 9 -9 3q-5 9 -10 1q-6 5 -10 -8z" fill="#F59BB0"/><path d="M17 52l5 -3M32 48l5 3M38 58l3 4M15 61l4 2" stroke="#2F4FC4" stroke-width="2.4" stroke-linecap="round"/><circle cx="28" cy="62" r="6.5" fill="#201A2B"/><circle cx="92" cy="62" r="21" fill="#D99A4E"/><path d="M74 60a18 18 0 0 1 36 0q-3 9 -7 4q-4 9 -9 3q-5 9 -10 1q-6 5 -10 -8z" fill="#F59BB0"/><path d="M81 52l5 -3M96 48l5 3M102 58l3 4M79 61l4 2" stroke="#2F4FC4" stroke-width="2.4" stroke-linecap="round"/><circle cx="92" cy="62" r="6.5" fill="#201A2B"/></symbol>
+    <symbol id="i-bicchiere" viewBox="0 0 120 120"><rect width="120" height="120" fill="#201A2B"/><circle cx="60" cy="60" r="47" fill="#0F6B6E"/><circle cx="60" cy="60" r="47" fill="url(#retino)"/><g stroke="#FFF6E6" stroke-width="6" stroke-linejoin="round"><path d="M60 78v26M42 106h36" stroke="#FFF6E6" stroke-width="11" stroke-linecap="round"/><path d="M28 24h64q4 54 -32 54t-32 -54z" fill="#FFF6E6"/><path d="M28 48q8 -10 15 -2q7 8 15 0q8 -9 16 0q8 7 18 -3q-4 35 -32 35t-32 -30z" fill="#FFF6E6"/><path d="M33 60q8 -6 14 0t14 0t14 0t12 -2" fill="none" stroke="#FFF6E6" stroke-width="8"/><path d="M52 41h22l-5 8h-12z" fill="#FFF6E6"/><path d="M62 40v-18l11 16z" fill="#FFF6E6"/><path d="M42 26l-6 10h6l-4 9" fill="none" stroke="#FFF6E6" stroke-width="9" stroke-linejoin="round"/></g><path d="M60 78v26M42 106h36" stroke="#FFF6E6" stroke-width="5" stroke-linecap="round"/><path d="M28 24h64q4 54 -32 54t-32 -54z" fill="#BFE0DE"/><path d="M28 48q8 -10 15 -2q7 8 15 0q8 -9 16 0q8 7 18 -3q-4 35 -32 35t-32 -30z" fill="#E8503A"/><path d="M33 60q8 -6 14 0t14 0t14 0t12 -2" fill="none" stroke="#FFF6E6" stroke-width="2"/><path d="M52 41h22l-5 8h-12z" fill="#201A2B"/><path d="M62 40v-18l11 16z" fill="#FFF6E6"/><path d="M42 26l-6 10h6l-4 9" fill="none" stroke="#FFC933" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-famiglia" viewBox="0 0 120 120"><rect width="120" height="120" fill="#FFC933"/><circle cx="60" cy="60" r="47" fill="#E8503A"/><circle cx="60" cy="60" r="47" fill="url(#retino)"/><g stroke="#FFF6E6" stroke-width="6" stroke-linejoin="round"><path d="M4 71q56 9 112 0" fill="none" stroke="#FFF6E6" stroke-width="9.5"/><g transform="translate(24 58)"><path d="M-9 -4q0 -22 10 -22q9 0 8 11q-1 9 -5 11l-3 20l-6 0z" fill="#FFF6E6"/><path d="M-9 -4q0 -12 5 -14q5 6 2 16z" fill="#FFF6E6"/><path d="M8 -20q7 1 4 8q-3 -3 -5 -3z" fill="#FFF6E6"/><circle cx="3" cy="-19" r="2" fill="#FFF6E6"/><circle cx="3.4" cy="-19" r="1" fill="#FFF6E6"/></g><g transform="translate(48 58)"><path d="M-9 -4q0 -22 10 -22q9 0 8 11q-1 9 -5 11l-3 20l-6 0z" fill="#FFF6E6"/><path d="M-9 -4q0 -12 5 -14q5 6 2 16z" fill="#FFF6E6"/><path d="M8 -20q7 1 4 8q-3 -3 -5 -3z" fill="#FFF6E6"/><circle cx="3" cy="-19" r="2" fill="#FFF6E6"/><circle cx="3.4" cy="-19" r="1" fill="#FFF6E6"/></g><g transform="translate(0 32)"><g transform="translate(73 58) scale(1 -1)"><path d="M-9 -4q0 -22 10 -22q9 0 8 11q-1 9 -5 11l-3 20l-6 0z" fill="#FFF6E6"/><path d="M-9 -4q0 -12 5 -14q5 6 2 16z" fill="#FFF6E6"/><path d="M8 -20q7 1 4 8q-3 -3 -5 -3z" fill="#FFF6E6"/><circle cx="3" cy="-19" r="2" fill="#FFF6E6"/><circle cx="3.4" cy="-19" r="1" fill="#FFF6E6"/></g></g><g transform="translate(97 58)"><path d="M-9 -4q0 -22 10 -22q9 0 8 11q-1 9 -5 11l-3 20l-6 0z" fill="#FFF6E6"/><path d="M-9 -4q0 -12 5 -14q5 6 2 16z" fill="#FFF6E6"/><path d="M8 -20q7 1 4 8q-3 -3 -5 -3z" fill="#FFF6E6"/><circle cx="3" cy="-19" r="2" fill="#FFF6E6"/><circle cx="3.4" cy="-19" r="1" fill="#FFF6E6"/></g></g><path d="M4 71q56 9 112 0" fill="none" stroke="#201A2B" stroke-width="3.500"/><g transform="translate(24 58)"><path d="M-9 -4q0 -22 10 -22q9 0 8 11q-1 9 -5 11l-3 20l-6 0z" fill="#0F6B6E"/><path d="M-9 -4q0 -12 5 -14q5 6 2 16z" fill="url(#tratto)"/><path d="M8 -20q7 1 4 8q-3 -3 -5 -3z" fill="#201A2B"/><circle cx="3" cy="-19" r="2" fill="#FFF6E6"/><circle cx="3.4" cy="-19" r="1" fill="#201A2B"/></g><g transform="translate(48 58)"><path d="M-9 -4q0 -22 10 -22q9 0 8 11q-1 9 -5 11l-3 20l-6 0z" fill="#2F4FC4"/><path d="M-9 -4q0 -12 5 -14q5 6 2 16z" fill="url(#tratto)"/><path d="M8 -20q7 1 4 8q-3 -3 -5 -3z" fill="#201A2B"/><circle cx="3" cy="-19" r="2" fill="#FFF6E6"/><circle cx="3.4" cy="-19" r="1" fill="#201A2B"/></g><g transform="translate(0 32)"><g transform="translate(73 58) scale(1 -1)"><path d="M-9 -4q0 -22 10 -22q9 0 8 11q-1 9 -5 11l-3 20l-6 0z" fill="#F59BB0"/><path d="M-9 -4q0 -12 5 -14q5 6 2 16z" fill="url(#tratto)"/><path d="M8 -20q7 1 4 8q-3 -3 -5 -3z" fill="#201A2B"/><circle cx="3" cy="-19" r="2" fill="#FFF6E6"/><circle cx="3.4" cy="-19" r="1" fill="#201A2B"/></g></g><g transform="translate(97 58)"><path d="M-9 -4q0 -22 10 -22q9 0 8 11q-1 9 -5 11l-3 20l-6 0z" fill="#FFF6E6"/><path d="M-9 -4q0 -12 5 -14q5 6 2 16z" fill="url(#tratto)"/><path d="M8 -20q7 1 4 8q-3 -3 -5 -3z" fill="#201A2B"/><circle cx="3" cy="-19" r="2" fill="#FFF6E6"/><circle cx="3.4" cy="-19" r="1" fill="#201A2B"/></g></symbol>
+    <symbol id="i-lunedi" viewBox="0 0 120 120"><rect width="120" height="120" fill="#F59BB0"/><circle cx="60" cy="60" r="47" fill="#0F6B6E"/><circle cx="60" cy="60" r="47" fill="url(#retino)"/><g stroke="#FFF6E6" stroke-width="6" stroke-linejoin="round"><path d="M12 98q-2 -7 8 -8l52 0q14 -1 17 -16l3 -16q4 -8 11 -3q4 5 1 13q-6 30 -30 30z" fill="#FFF6E6"/><path d="M95 56l-4 -13M102 57l5 -12" stroke="#FFF6E6" stroke-width="9.5" stroke-linecap="round"/><circle cx="91" cy="42" r="3" fill="#FFF6E6"/><circle cx="107.500" cy="44" r="3" fill="#FFF6E6"/><circle cx="50" cy="60" r="34" fill="#FFF6E6"/><circle cx="50" cy="60" r="26" fill="#FFF6E6"/><path d="M50 60L50 43M50 60L38 67" stroke="#FFF6E6" stroke-width="10.5" stroke-linecap="round"/><path d="M50 36v4M50 80v4M26 60h4M70 60h4" stroke="#FFF6E6" stroke-width="9"/><path d="M24 86a34 34 0 0 1 -5 -40q4 28 31 48q-16 2 -26 -8z" fill="#FFF6E6"/><path d="M28 27l-10 9M72 27l10 9" stroke="#FFF6E6" stroke-width="12" stroke-linecap="round"/></g><path d="M12 98q-2 -7 8 -8l52 0q14 -1 17 -16l3 -16q4 -8 11 -3q4 5 1 13q-6 30 -30 30z" fill="#D99A4E"/><path d="M95 56l-4 -13M102 57l5 -12" stroke="#D99A4E" stroke-width="3.500" stroke-linecap="round"/><circle cx="91" cy="42" r="3" fill="#201A2B"/><circle cx="107.500" cy="44" r="3" fill="#201A2B"/><circle cx="50" cy="60" r="34" fill="#E8503A"/><circle cx="50" cy="60" r="26" fill="#FFF6E6"/><path d="M50 60L50 43M50 60L38 67" stroke="#201A2B" stroke-width="4.500" stroke-linecap="round"/><path d="M50 36v4M50 80v4M26 60h4M70 60h4" stroke="#201A2B" stroke-width="3"/><path d="M24 86a34 34 0 0 1 -5 -40q4 28 31 48q-16 2 -26 -8z" fill="url(#tratto)"/><path d="M28 27l-10 9M72 27l10 9" stroke="#201A2B" stroke-width="6" stroke-linecap="round"/></symbol>
+    <symbol id="i-suocera" viewBox="0 0 120 120"><rect width="120" height="120" fill="#E8503A"/><circle cx="60" cy="60" r="47" fill="#FFC933"/><circle cx="60" cy="60" r="47" fill="url(#retino)"/><g stroke="#FFF6E6" stroke-width="6" stroke-linejoin="round"><path d="M36 12h48q8 0 8 8v82q0 8 -8 8h-48q-8 0 -8 -8v-82q0 -8 8 -8z" fill="#FFF6E6"/><path d="M28 60v42q0 8 8 8h48q-40 -6 -56 -50z" fill="#FFF6E6"/><path d="M60 26a22 22 0 0 1 12 40l8 32h-40l8 -32a22 22 0 0 1 12 -40z" fill="#FFF6E6"/><path d="M40 49q20 -20 40 0q-20 18 -40 0z" fill="#FFF6E6"/><circle cx="60" cy="48" r="9" fill="#FFF6E6"/><circle cx="60" cy="48" r="4" fill="#FFF6E6"/><path d="M42 40l-4 -5M51 35l-2 -6M69 35l2 -6M78 40l4 -5" stroke="#FFF6E6" stroke-width="8.5" stroke-linecap="round"/><circle cx="36" cy="20" r="2.500" fill="#FFF6E6"/><circle cx="84" cy="20" r="2.500" fill="#FFF6E6"/><circle cx="36" cy="102" r="2.500" fill="#FFF6E6"/><circle cx="84" cy="102" r="2.500" fill="#FFF6E6"/></g><path d="M36 12h48q8 0 8 8v82q0 8 -8 8h-48q-8 0 -8 -8v-82q0 -8 8 -8z" fill="#FFC933"/><path d="M28 60v42q0 8 8 8h48q-40 -6 -56 -50z" fill="url(#tratto)"/><path d="M60 26a22 22 0 0 1 12 40l8 32h-40l8 -32a22 22 0 0 1 12 -40z" fill="#201A2B"/><path d="M40 49q20 -20 40 0q-20 18 -40 0z" fill="#FFF6E6"/><circle cx="60" cy="48" r="9" fill="#0F6B6E"/><circle cx="60" cy="48" r="4" fill="#201A2B"/><path d="M42 40l-4 -5M51 35l-2 -6M69 35l2 -6M78 40l4 -5" stroke="#FFF6E6" stroke-width="2.500" stroke-linecap="round"/><circle cx="36" cy="20" r="2.500" fill="#201A2B"/><circle cx="84" cy="20" r="2.500" fill="#201A2B"/><circle cx="36" cy="102" r="2.500" fill="#201A2B"/><circle cx="84" cy="102" r="2.500" fill="#201A2B"/></symbol>
+    <symbol id="i-dieta" viewBox="0 0 120 120"><rect width="120" height="120" fill="#BFE0DE"/><circle cx="60" cy="60" r="47" fill="#F59BB0"/><circle cx="60" cy="60" r="47" fill="url(#retino)"/><g stroke="#FFF6E6" stroke-width="6" stroke-linejoin="round"><path d="M38 96l40 0l0 -20l-40 -10z" fill="#FFF6E6"/><path d="M38 66l40 10v-8q-18 -14 -40 -10z" fill="#FFF6E6"/><path d="M38 80l40 6" stroke="#FFF6E6" stroke-width="11"/><circle cx="56" cy="56" r="6" fill="#FFF6E6"/><path d="M28 100v-46a32 32 0 0 1 64 0v46M44 100v-72M60 100v-78M76 100v-72" fill="none" stroke="#FFF6E6" stroke-width="9.2"/><path d="M22 99h76v9h-76z" fill="#FFF6E6"/><circle cx="60" cy="15" r="6" fill="none" stroke="#FFF6E6" stroke-width="9.2"/></g><path d="M38 96l40 0l0 -20l-40 -10z" fill="#D99A4E"/><path d="M38 66l40 10v-8q-18 -14 -40 -10z" fill="#FFF6E6"/><path d="M38 80l40 6" stroke="#E8503A" stroke-width="5"/><circle cx="56" cy="56" r="6" fill="#E8503A"/><path d="M28 100v-46a32 32 0 0 1 64 0v46M44 100v-72M60 100v-78M76 100v-72" fill="none" stroke="#201A2B" stroke-width="3.200"/><path d="M22 99h76v9h-76z" fill="#201A2B"/><circle cx="60" cy="15" r="6" fill="none" stroke="#201A2B" stroke-width="3.200"/></symbol>
+    <symbol id="i-mutuo" viewBox="0 0 120 120"><rect width="120" height="120" fill="#FFC933"/><circle cx="60" cy="60" r="47" fill="#0F6B6E"/><circle cx="60" cy="60" r="47" fill="url(#retino)"/><g stroke="#FFF6E6" stroke-width="6" stroke-linejoin="round"><path d="M44 44l28 -24l30 24v36h-58z" fill="#FFF6E6"/><path d="M38 47L73 16L108 47" fill="none" stroke="#FFF6E6" stroke-width="14" stroke-linejoin="round"/><path d="M44 60v20h30q-24 -4 -30 -20z" fill="#FFF6E6"/><rect x="66" y="58" width="14" height="22" fill="#FFF6E6"/><rect x="50" y="52" width="10" height="10" fill="#FFF6E6"/><rect x="87" y="52" width="10" height="10" fill="#FFF6E6"/><g fill="none" stroke="#FFF6E6" stroke-width="9.5"><ellipse cx="48" cy="86" rx="7" ry="4.500" transform="rotate(35 48 86)"/><ellipse cx="39" cy="92" rx="7" ry="4.500"/><ellipse cx="29" cy="89" rx="7" ry="4.500" transform="rotate(-30 29 89)"/></g><path d="M8 68h15v22q14 5 20 14v5h-35z" fill="#FFF6E6"/><path d="M8 80h15" stroke="#FFF6E6" stroke-width="11"/></g><path d="M44 44l28 -24l30 24v36h-58z" fill="#FFF6E6"/><path d="M38 47L73 16L108 47" fill="none" stroke="#E8503A" stroke-width="8" stroke-linejoin="round"/><path d="M44 60v20h30q-24 -4 -30 -20z" fill="url(#tratto)"/><rect x="66" y="58" width="14" height="22" fill="#201A2B"/><rect x="50" y="52" width="10" height="10" fill="#2F4FC4"/><rect x="87" y="52" width="10" height="10" fill="#2F4FC4"/><g fill="none" stroke="#201A2B" stroke-width="3.500"><ellipse cx="48" cy="86" rx="7" ry="4.500" transform="rotate(35 48 86)"/><ellipse cx="39" cy="92" rx="7" ry="4.500"/><ellipse cx="29" cy="89" rx="7" ry="4.500" transform="rotate(-30 29 89)"/></g><path d="M8 68h15v22q14 5 20 14v5h-35z" fill="#2F4FC4"/><path d="M8 80h15" stroke="#FFC933" stroke-width="5"/></symbol>
+    <symbol id="i-appuntamento" viewBox="0 0 120 120"><rect width="120" height="120" fill="#0F6B6E"/><circle cx="60" cy="60" r="47" fill="#F59BB0"/><circle cx="60" cy="60" r="47" fill="url(#retino)"/><g stroke="#FFF6E6" stroke-width="6" stroke-linejoin="round"><path d="M44 108L50 50" stroke="#FFF6E6" stroke-width="13"/><path d="M78 108L70 52" stroke="#FFF6E6" stroke-width="13"/><path d="M50 52q-14 -14 -1 -38q3 12 9 15q10 12 -8 23z" fill="#FFF6E6"/><path d="M51 50q-7 -8 0 -20q8 10 0 20z" fill="#FFF6E6"/><ellipse cx="69.500" cy="47" rx="7" ry="10" fill="#FFF6E6" transform="rotate(-8 69.500 47)"/><path d="M38 72l9 5l-10 6zM57 73l-10 4l9 7z" fill="#FFF6E6"/><circle cx="73.500" cy="76" r="3" fill="#FFF6E6"/><path d="M73 79q9 4 6 12" fill="none" stroke="#FFF6E6" stroke-width="8"/></g><path d="M44 108L50 50" stroke="#E9C48D" stroke-width="7"/><path d="M78 108L70 52" stroke="#E9C48D" stroke-width="7"/><path d="M50 52q-14 -14 -1 -38q3 12 9 15q10 12 -8 23z" fill="#FFC933"/><path d="M51 50q-7 -8 0 -20q8 10 0 20z" fill="#E8503A"/><ellipse cx="69.500" cy="47" rx="7" ry="10" fill="#E8503A" transform="rotate(-8 69.500 47)"/><path d="M38 72l9 5l-10 6zM57 73l-10 4l9 7z" fill="#201A2B"/><circle cx="73.500" cy="76" r="3" fill="#FFF6E6"/><path d="M73 79q9 4 6 12" fill="none" stroke="#FFF6E6" stroke-width="2"/></symbol>
+    <symbol id="i-karaoke" viewBox="0 0 120 120"><rect width="120" height="120" fill="#2F4FC4"/><circle cx="60" cy="60" r="47" fill="#FFC933"/><circle cx="60" cy="60" r="47" fill="url(#retino)"/><g stroke="#FFF6E6" stroke-width="6" stroke-linejoin="round"><path d="M52 58h16l-4 48h-8z" fill="#FFF6E6"/><path d="M52 58h7l0 48h-3z" fill="#FFF6E6"/><rect x="47" y="52" width="26" height="8" rx="3" fill="#FFF6E6"/><ellipse cx="60" cy="34" rx="20" ry="22" fill="#FFF6E6"/><path d="M60 13v41M48 18q-6 16 0 33M72 18q6 16 0 33" fill="none" stroke="#FFF6E6" stroke-width="8"/><path d="M40 26l-7 -3M39 38l-8 1M46 16l-5 -6M80 26l7 -3M81 38l8 1M74 16l5 -6M55 24l-3 -4M66 24l3 -4M54 40l-4 -3M66 40l4 -3" stroke="#FFF6E6" stroke-width="8.5" stroke-linecap="round"/><path d="M53 13q0 -7 7 -7t7 7q-7 5 -14 0z" fill="#FFF6E6"/></g><path d="M52 58h16l-4 48h-8z" fill="#201A2B"/><path d="M52 58h7l0 48h-3z" fill="url(#tratto)"/><rect x="47" y="52" width="26" height="8" rx="3" fill="#FFF6E6"/><ellipse cx="60" cy="34" rx="20" ry="22" fill="#2E9B63"/><path d="M60 13v41M48 18q-6 16 0 33M72 18q6 16 0 33" fill="none" stroke="#201A2B" stroke-width="2"/><path d="M40 26l-7 -3M39 38l-8 1M46 16l-5 -6M80 26l7 -3M81 38l8 1M74 16l5 -6M55 24l-3 -4M66 24l3 -4M54 40l-4 -3M66 40l4 -3" stroke="#201A2B" stroke-width="2.500" stroke-linecap="round"/><path d="M53 13q0 -7 7 -7t7 7q-7 5 -14 0z" fill="#F59BB0"/></symbol>
+    <symbol id="s-si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--si)"/><path d="M6.500 12.500l3.500 3.500 7.500-8" fill="none" stroke="var(--surface)" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.500 2.500"/><path d="M8 8l8 8M16 8l-8 8" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+    <symbol id="p-aperti" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="currentColor"/><circle cx="16.500" cy="21" r="5" fill="#fff"/><circle cx="31.500" cy="21" r="5" fill="#fff"/><circle cx="17.500" cy="22" r="2.200" fill="#201A2B"/><circle cx="30.500" cy="22" r="2.200" fill="#201A2B"/><path d="M17 33h14" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/></symbol>
+    <symbol id="p-chiusi" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="currentColor"/><path d="M11 20q5 5 10 0M27 20q5 5 10 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M19 33h10" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/></symbol>
+    <symbol id="p-parla" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="currentColor"/><circle cx="16.500" cy="19" r="4.500" fill="#fff"/><circle cx="31.500" cy="19" r="4.500" fill="#fff"/><circle cx="16.500" cy="19.500" r="2" fill="#201A2B"/><circle cx="31.500" cy="19.500" r="2" fill="#201A2B"/><ellipse cx="24" cy="33" rx="6" ry="5" fill="#fff"/></symbol>
+    <symbol id="m-dito" viewBox="0 0 40 60"><path d="M15 58V26q0-5 5-5t5 5v-20" fill="none"/><path d="M14 6q0-5 5-5t5 5v24l9 3q5 2 4 8l-3 17H13L4 44q-3-5 1-7t9 4z" fill="currentColor" stroke="var(--surface-2)" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<!-- TESTATA -->
+<style>
+.testata{background:var(--rosa);color:#201A2B;overflow:hidden}
+.testata .dentro{display:grid;gap:18px;padding-top:26px;padding-bottom:30px}
+.ritagli{display:flex;align-items:center;flex-wrap:nowrap;font-size:clamp(58px,min(19vw,9.5vh + 50px),104px);line-height:1}
+.ritagli span{display:inline-grid;place-items:center;height:1.16em;padding:0 .13em;margin-right:-.03em;font-weight:400}
+.ritagli .a{background:#201A2B;color:#FFC933;font-family:var(--titoli);transform:rotate(-5deg)}
+.ritagli .b{background:#FFF6E6;color:#C93522;font-family:Georgia,serif;font-weight:700;font-style:italic;transform:rotate(4deg) translateY(.06em);padding:0 .22em}
+.ritagli .c{background:#0F6B6E;color:#FFF6E6;font-family:"Courier New",monospace;font-weight:700;transform:rotate(3deg);margin-left:.2em}
+.ritagli .d{background:#FFC933;color:#201A2B;font-family:var(--titoli);transform:rotate(-4deg) translateY(-.05em)}
+.ritagli .e{background:#2F4FC4;color:#FFF6E6;font-family:Georgia,serif;font-weight:700;transform:rotate(5deg)}
+.motto{margin:0;font-size:20px;line-height:1.35;max-width:30ch;font-weight:500}
+.rapidi{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px}
+.mazzetto{display:flex;justify-content:center;padding:6px 0 2px}
+.carta{position:relative;display:flex;flex-direction:column;width:var(--w,132px);aspect-ratio:5/7;background:#FFF6E6;color:#201A2B;border-radius:calc(var(--w,132px)*.06);padding:calc(var(--w,132px)*.055);box-shadow:0 1px 0 #201A2B33,0 6px 14px #201A2B2e;flex:none}
+.carta svg{width:100%;aspect-ratio:1;display:block;border-radius:2px}
+.carta b{flex:1;display:grid;place-items:center;text-align:center;font:400 calc(var(--w,132px)*.108)/1.08 var(--titoli);text-wrap:balance}
+.mazzetto .carta{--w:clamp(112px,34vw,168px);margin:0 -7px}
+.mazzetto .carta:nth-child(1){transform:rotate(-9deg) translateY(8px)}
+.mazzetto .carta:nth-child(2){z-index:1}
+.mazzetto .carta:nth-child(3){transform:rotate(8deg) translateY(10px)}
+.indice{background:var(--ink);color:var(--bg)}
+.indice ul{list-style:none;margin:0;padding:12px 16px;display:flex;gap:6px 18px;flex-wrap:wrap;max-width:1060px;margin:0 auto}
+.indice a{font-weight:700;font-size:15px;text-decoration:none;display:block;padding:4px 0}
+.indice a:hover{text-decoration:underline}
+@media (min-width:800px){.testata .dentro{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-top:40px;padding-bottom:44px}.testata .mazzetto{grid-column:2;grid-row:1/4}}
+</style>
+<header class="testata"><div class="dentro">
+  <h1 class="ritagli" aria-label="Ci sta"><span class="a" aria-hidden="true">C</span><span class="b" aria-hidden="true">i</span><span class="c" aria-hidden="true">s</span><span class="d" aria-hidden="true">t</span><span class="e" aria-hidden="true">a</span></h1>
+  <p class="motto">Quante carte leghi con una parola sola? Spara un numero, poi convinci i tuoi.</p>
+  <ul class="rapidi"><li><b>2</b> squadre</li><li><b>4-10</b> giocatori</li><li><b>18+</b> anni</li><li><b>circa 15</b> minuti</li><li>solo carte</li><li>bozza v0.1</li></ul>
+  <div class="mazzetto" aria-hidden="true">
+    <span class="carta"><svg><use href="#i-ex"/></svg><b>Il mio ex</b></span>
+    <span class="carta"><svg><use href="#i-suocera"/></svg><b>Suocera</b></span>
+    <span class="carta"><svg><use href="#i-dieta"/></svg><b>Dieta</b></span>
+  </div>
+</div></header>
+<nav class="indice" aria-label="Sezioni della scheda"><ul>
+  <li><a href="#obiettivo">A Obiettivo</a></li><li><a href="#componenti">C Componenti</a></li><li><a href="#ruoli">R Premi e ruoli</a></li><li><a href="#preparazione">P Preparazione</a></li><li><a href="#funzionamento">F Round</a></li><li><a href="#esempi">E Esempi</a></li><li><a href="#prove">T Da testare</a></li><li><a href="#montecarlo">M Monte Carlo</a></li>
+</ul></nav>
+
+<!-- A -->
+<style>
+.dati{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 18px;margin:10px 0 0}
+.dati dt{color:var(--muted)}.dati dd{margin:0;font-weight:700}
+.mosse{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:9px}
+.mosse li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.mosse b:first-child{font:400 24px/1.1 var(--titoli)}
+</style>
+<section class="sezione" id="obiettivo"><div class="dentro">
+  <h2><span class="lettera">A</span>Obiettivo e dati</h2>
+  <p class="intro">Prima si litiga su chi osa di più. Poi solo chi ha vinto l'asta gioca, e deve dimostrarlo.</p>
+  <div class="griglia g3">
+    <article class="riq"><span class="id">A1</span><h3>Obiettivo</h3>
+      <p>Avere più carte nel proprio mucchio a fine partita. Ogni carta vale 1 punto.</p>
+      <p>Le due squadre hanno lo stesso obiettivo e le stesse regole.</p></article>
+    <article class="riq"><span class="id">A2</span><h3>Dati principali</h3>
+      <dl class="dati"><dt>Giocatori</dt><dd>4-10, in 2 squadre</dd><dt>Età</dt><dd>18+</dd><dt>Durata</dt><dd>13-15 minuti <span class="ipotesi">ipotesi</span></dd><dt>Round</dt><dd>da 3 a 8</dd><dt>Genere</dt><dd>asta, associazioni</dd><dt>Eliminazione</dt><dd>nessuna</dd></dl></article>
+    <article class="riq"><span class="id">A3</span><h3>Il gioco in tre mosse</h3>
+      <ol class="mosse"><li><b>1</b><span>I Capitani rilanciano: "ne lego 3", "io 4".</span></li><li><b>2</b><span>Chi vince l'asta dice una sola parola ai compagni.</span></li><li><b>3</b><span>I compagni toccano le carte. Gli avversari rispondono: ci sta, o non ci sta.</span></li></ol></article>
+  </div>
+</div></section>
+
+<!-- C -->
+<style>
+.campo{background:var(--campo);color:#FFF6E6;margin-top:44px;padding-bottom:40px}
+.campo .intro{color:#D5E8E6}
+.gira{border:0;padding:0;background:none;cursor:pointer;display:block;margin:12px auto 0;perspective:900px;font:inherit;color:inherit}
+.gira>span{display:grid;transition:transform .5s;transform-style:preserve-3d}
+.gira .carta{--w:min(220px,56vw);grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gira .retro{transform:rotateY(180deg)}
+.gira[aria-pressed="true"]>span{transform:rotateY(180deg)}
+.nota{color:var(--muted);font-size:15px;text-align:center}
+.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:14px;justify-items:center}
+.album .carta{--w:min(100%,150px);width:100%;max-width:150px;padding:5px;border-radius:7px}
+.album .carta b{font-size:clamp(11px,2.95vw,15px);padding-top:3px}
+.luoghi{width:100%;display:grid;gap:8px}
+.luoghi div{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center}
+.luoghi i{font:400 25px/1 var(--titoli);background:var(--giallo);color:#201A2B;text-align:center;padding:9px 0}
+@media (min-width:720px){.album{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+<section class="sezione campo" id="componenti"><div class="dentro">
+  <h2><span class="lettera">C</span>Componenti</h2>
+  <p class="intro">Nella scatola ci sono solo carte. Niente fogli, lavagnette, dadi o segnapunti: anche i punti sono carte.</p>
+  <div class="griglia g2">
+    <article class="riq"><span class="id">C1</span><h3>Carta a doppio lato</h3>
+      <button class="gira" type="button" aria-pressed="false" aria-label="Gira la carta d'esempio: davanti Il mio ex, dietro Promozione"><span>
+        <span class="carta"><svg aria-hidden="true"><use href="#i-ex"/></svg><b>Il mio ex</b></span>
+        <span class="carta retro"><svg aria-hidden="true"><use href="#i-promozione"/></svg><b>Promozione</b></span></span></button>
+      <p class="nota">Tocca la carta per girarla</p>
+      <p>Ogni lato ha un concetto (massimo 5 parole) e un'immagine. I due lati non c'entrano nulla tra loro.</p></article>
+    <article class="riq"><span class="id">C3</span><h3>30 carte, tre posti</h3>
+      <div class="fig"><div class="luoghi"><div><i>20</i><span><b>A terra</b>, in 4 file da 5. Sono quelle da legare.</span></div><div><i>10</i><span><b>Riserva</b>, da parte. Paga i premi extra.</span></div><div><i>0</i><span><b>Mucchi</b> delle due squadre. All'inizio sono vuoti, alla fine si contano.</span></div></div></div>
+      <p>Il totale resta sempre 30: ogni carta passa da un posto all'altro.</p></article>
+    <article class="riq largo"><span class="id">C2</span><h3>Le prime 12 facce illustrate</h3>
+      <p>Stile: collage surreale con ritagli, retino e tratteggio da stampa d'epoca. L'immagine non illustra la parola, apre una seconda strada.</p>
+      <div class="album" id="album"></div></article>
+  </div>
+</div></section>
+
+<!-- R -->
+<style>
+.scala{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;margin-top:14px;height:216px}
+.scala div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;height:100%}
+.scala i{display:grid;place-items:center;width:100%;background:var(--giallo);color:#201A2B;font:400 26px/1 var(--titoli);height:calc(var(--p)*14.500px)}
+.scala b{font-size:15px;padding-top:6px}
+.ruolo{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:start}
+.ruolo svg{width:60px;height:60px}.ruolo h3{padding-right:36px}
+.appigli{display:grid;grid-template-columns:112px 1fr;gap:14px;margin-top:12px;align-items:center}
+.appigli .carta{--w:112px}
+.appigli ul{margin:0;padding-left:18px}
+.mazzo{margin-top:12px}
+summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
+.elenco{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.elenco li{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:10px 0;border-top:1.5px solid var(--line)}
+.elenco li>i{font:400 16px/1.4 var(--titoli);color:var(--muted)}
+.elenco small{display:block;color:var(--muted);font-size:15px;line-height:1.35}
+@media (min-width:720px){.elenco{grid-template-columns:1fr 1fr;column-gap:28px}.elenco li div{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media (max-width:719px){.elenco li div p+p{margin-top:8px}}
+.elenco p{margin:0}
+</style>
+<section class="sezione" id="ruoli"><div class="dentro">
+  <h2><span class="lettera">R</span>Premi e ruoli</h2>
+  <p class="intro">Il premio cresce più in fretta della puntata, ma ogni carta mancata finisce agli avversari.</p>
+  <div class="griglia g2">
+    <article class="riq"><span class="id">R1</span><h3>Quanto vale una puntata</h3>
+      <div class="scala"><div><i style="--p:2">2</i><b>2 carte</b></div><div><i style="--p:4">4</i><b>3 carte</b></div><div><i style="--p:7">7</i><b>4 carte</b></div><div><i style="--p:11">11</i><b>5 carte</b></div></div>
+      <p>Si vince solo riconoscendole tutte: prendi le carte legate, più quelle extra dalla riserva (0, 1, 3 o 6).</p></article>
+    <article class="riq"><span class="id">R2</span><h3>Penalità per chi spara alto</h3>
+      <p>Se anche una sola carta non viene riconosciuta, niente premio. Ogni carta mancata va nel mucchio avversario: 1 punto di distacco ciascuna.</p>
+      <div class="fig"><svg viewBox="0 0 330 118" role="img" aria-label="Puntata da 4: 3 carte riconosciute vanno in riserva, 1 mancata va agli avversari">
+        <g font-family="Karla,sans-serif" font-size="14" font-weight="700" fill="var(--ink)">
+        <g fill="#FFF6E6" stroke="var(--ink)" stroke-width="2"><rect x="14" y="12" width="36" height="50" rx="4"/><rect x="58" y="12" width="36" height="50" rx="4"/><rect x="102" y="12" width="36" height="50" rx="4"/><rect x="236" y="12" width="36" height="50" rx="4" stroke-dasharray="4 3"/></g>
+        <use href="#s-si" x="20" y="25" width="24" height="24"/><use href="#s-si" x="64" y="25" width="24" height="24"/><use href="#s-si" x="108" y="25" width="24" height="24"/><use href="#s-no" x="242" y="25" width="24" height="24" style="color:#201A2B"/>
+        <text x="76" y="86" text-anchor="middle">3 riconosciute</text><text x="76" y="105" text-anchor="middle" font-weight="500">in riserva, 0 punti</text><text x="254" y="86" text-anchor="middle">1 mancata</text><text x="254" y="105" text-anchor="middle" font-weight="500">+1 agli avversari</text></g></svg></div></article>
+    <article class="riq ruolo sq-n"><span class="id">R3a</span><svg class="sq-b" aria-hidden="true"><use href="#p-parla"/></svg><div><h3>Capitano</h3><p>Uno per squadra. Fa l'asta e dà la parola. Il ruolo passa a sinistra a ogni round.</p></div></article>
+    <article class="riq ruolo"><span class="id">R3b</span><svg class="sq-b" aria-hidden="true"><use href="#p-chiusi"/></svg><div><h3>Compagni</h3><p>Chiudono gli occhi, ascoltano la parola, poi scelgono insieme le carte da toccare.</p></div></article>
+    <article class="riq ruolo largo"><span class="id">R3c</span><svg class="sq-r" aria-hidden="true"><use href="#p-aperti"/></svg><div><h3>Avversari testimoni <span class="proposta">proposta</span></h3><p>Vedono prima quali sono le carte del Capitano e sono loro a dire "ci sta" o "non ci sta". Così nessuno può barare e non serve scrivere nulla.</p></div></article>
+    <article class="riq"><span class="id">R4</span><h3>Come nasce una buona faccia</h3>
+      <div class="appigli"><span class="carta"><svg aria-hidden="true"><use href="#i-lunedi"/></svg><b>Lunedì mattina</b></span><ul><li><b>Dalla parola:</b> lavoro, sonno, inizio, traffico.</li><li><b>Dall'immagine:</b> lentezza, casa, tempo, guscio.</li></ul></div>
+      <p>Se parola e immagine portano agli stessi legami, l'immagine va rifatta.</p></article>
+    <article class="riq"><span class="id">R5</span><h3>Tono</h3>
+      <p>Parole di tutti i giorni che fanno sorridere solo quando le leghi. La battuta la fa il tavolo, mai la carta: scritta, farebbe ridere una volta sola.</p>
+      <p>Pungente e per adulti, senza prendere di mira persone reali o gruppi.</p></article>
+    <article class="riq largo"><span class="id">R6</span><h3>Mazzo di prova: 30 carte, 60 concetti</h3>
+      <p>Per ogni lato, il concetto e l'idea dell'immagine. Le facce già disegnate sono le 12 del riquadro C2. <span class="proposta">proposta</span></p>
+      <details class="mazzo"><summary>Apri l'elenco completo</summary><ul class="elenco" id="mazzo"></ul></details></article>
+  </div>
+</div></section>
+
+<!-- P -->
+<style>.passo{display:grid;grid-template-columns:44px 1fr;gap:12px}.passo>b{font:400 38px/1 var(--titoli);color:var(--rosa)}.passo p{margin:0;padding-right:40px}</style>
+<section class="sezione" id="preparazione"><div class="dentro">
+  <h2><span class="lettera">P</span>Preparazione</h2>
+  <p class="intro">Meno di due minuti.</p>
+  <div class="griglia g2">
+    <article class="riq passo"><span class="id">P1</span><b>1</b><p>Dividetevi in due squadre, sedute su lati opposti del tavolo. Con un numero dispari, una squadra ha una persona in più.</p></article>
+    <article class="riq passo"><span class="id">P2</span><b>2</b><p>Mescolate le 30 carte girandone alcune a caso. Mettetene 20 a terra, in 4 file da 5, con il lato che capita.</p></article>
+    <article class="riq passo"><span class="id">P3</span><b>3</b><p>Le altre 10 sono la riserva. Lasciate spazio per i due mucchi.</p></article>
+    <article class="riq passo"><span class="id">P4</span><b>4</b><p>Ogni squadra sceglie il primo Capitano. Apre l'asta la squadra di chi ha mandato l'ultimo messaggio imbarazzante.</p></article>
+  </div>
+</div></section>
+
+<!-- F, V -->
+<style>
+.fasi{counter-reset:f}
+.fig .t{font:700 14px Karla,sans-serif;fill:var(--ink)}
+.asta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;padding:0;list-style:none}
+.asta li{font:700 15px/1 var(--testo);border:2px solid currentColor;border-radius:3px;padding:8px 10px;color:var(--c)}
+.asta .b{--c:var(--blu)}.asta .r{--c:var(--rosso)}
+.asta .vince{background:var(--c);border-color:var(--c);color:var(--surface)}
+.asta .vai{border-style:dashed}
+.tocchi{display:grid;gap:7px;margin:10px 0 0;padding:0;list-style:none}
+.tocchi li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface-2);border-radius:3px;padding:8px 10px;font-weight:700}
+.tocchi svg{width:24px;height:24px}
+.tocchi small{font-size:14px;font-weight:500;color:var(--muted)}
+.tocchi .perse{border:2px dashed var(--muted);background:none}
+.parola{font:400 27px/1.1 var(--titoli);margin:12px 0 0!important}
+</style>
+<section class="sezione" id="funzionamento"><div class="dentro">
+  <h2><span class="lettera">F</span>Un round in sei fasi</h2>
+  <p class="intro">Circa 3 minuti. Se qualcuno la tira lunga, gli avversari contano ad alta voce da dieci a zero.</p>
+  <div class="griglia g2">
+    <article class="riq"><span class="id">F1</span><h3>1. Asta</h3>
+      <ul class="asta" aria-label="Esempio di asta"><li class="b">Ne lego 2</li><li class="r">Io 3</li><li class="b vince">Io 4</li><li class="r vai">Vai</li></ul>
+      <p>Apre una squadra, a turno: minimo 2, massimo 5. L'altra rilancia oppure dice "Vai". Decide solo il Capitano, senza consultarsi.</p>
+      <p>Chi ha puntato di più gioca il round. L'altra squadra aspetta e controlla.</p></article>
+    <article class="riq"><span class="id">F2</span><h3>2. Girata, facoltativa</h3>
+      <div class="fig"><svg viewBox="0 0 330 112" role="img" aria-label="Una carta viene girata e mostra un altro concetto"><g transform="translate(40 4)"><rect width="74" height="104" rx="5" fill="#FFF6E6"/><use href="#i-dieta" x="5" y="5" width="64" height="64"/><text x="37" y="92" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="13" fill="#201A2B">Dieta</text></g><path d="M136 44q28 -26 54 0m0 0l-3 -13m3 13l-13 -1" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><g transform="translate(212 4)"><rect width="74" height="104" rx="5" fill="#FFF6E6"/><use href="#i-mutuo" x="5" y="5" width="64" height="64"/><text x="37" y="92" text-anchor="middle" font-family="Alfa Slab One,Georgia,serif" font-size="13" fill="#201A2B">Mutuo</text></g></svg></div>
+      <p>Il Capitano vincente può girare una sola carta a terra. Serve soprattutto a togliere una trappola. La puntata non cambia.</p></article>
+    <article class="riq"><span class="id">F3</span><h3>3. Occhi chiusi <span class="proposta">proposta</span></h3>
+      <div class="fig"><svg viewBox="0 0 330 150" role="img" aria-label="Il Capitano blu tocca le sue carte mentre i compagni tengono gli occhi chiusi e i rossi guardano">
+        <use class="sq-b" href="#p-parla" x="8" y="51" width="48" height="48"/><use class="sq-b" href="#p-chiusi" x="100" y="100" width="44" height="44"/><use class="sq-b" href="#p-chiusi" x="186" y="100" width="44" height="44"/><use class="sq-r" href="#p-aperti" x="80" y="2" width="42" height="42"/><use class="sq-r" href="#p-aperti" x="144" y="2" width="42" height="42"/><use class="sq-r" href="#p-aperti" x="208" y="2" width="42" height="42"/>
+        <g fill="#FFF6E6" stroke="var(--ink)" stroke-width="1.500"><rect x="92" y="54" width="22" height="31" rx="3"/><rect x="122" y="54" width="22" height="31" rx="3" fill="#FFC933"/><rect x="152" y="54" width="22" height="31" rx="3" fill="#FFC933"/><rect x="182" y="54" width="22" height="31" rx="3"/><rect x="212" y="54" width="22" height="31" rx="3" fill="#FFC933"/></g></svg></div>
+      <p>I compagni chiudono gli occhi. Il Capitano tocca in silenzio le sue carte davanti agli avversari, che le tengono a mente.</p></article>
+    <article class="riq"><span class="id">F4</span><h3>4. La parola</h3>
+      <p class="parola">"Rottura."</p>
+      <p>I compagni riaprono gli occhi e il Capitano dice una parola sola. Vietate le parole visibili a terra, le loro radici e le traduzioni.</p>
+      <p>Da qui faccia di marmo: niente gesti, smorfie o sospiri.</p></article>
+    <article class="riq"><span class="id">F5</span><h3>5. Il tocco</h3>
+      <div class="fig"><svg viewBox="0 0 330 118" role="img" aria-label="Una carta con tutte le dita dei compagni sopra è scelta, una con un solo dito no"><g fill="#FFF6E6" stroke="var(--ink)" stroke-width="2"><rect x="54" y="8" width="58" height="72" rx="5"/><rect x="216" y="8" width="58" height="72" rx="5" stroke-dasharray="4 3"/></g><g class="sq-b"><use href="#m-dito" x="52" y="42" width="30" height="45"/><use href="#m-dito" x="84" y="42" width="30" height="45"/><use href="#m-dito" x="232" y="42" width="30" height="45"/></g><text class="t" x="83" y="108" text-anchor="middle">Scelta</text><text class="t" x="245" y="108" text-anchor="middle">Non ancora</text></svg></div>
+      <p>Una carta è scelta solo quando tutti i compagni ci hanno messo un dito sopra. Prima si può discutere e cambiare idea.</p>
+      <p>Si toccano tante carte quante ne dice la puntata, una alla volta. A ogni carta gli avversari rispondono: "Ci sta!" o "Non ci sta!".</p></article>
+    <article class="riq"><span class="id">F6</span><h3>6. Conto</h3>
+      <ul class="tocchi"><li><svg aria-hidden="true"><use href="#s-si"/></svg><span>Tutte riconosciute</span><small>premio intero</small></li><li class="perse"><svg aria-hidden="true"><use href="#s-no"/></svg><span>Almeno una mancata</span><small>penalità</small></li></ul>
+      <p>In ogni caso le carte legate lasciano il tavolo, mentre quelle toccate per sbaglio restano. Così ogni round avvicina la fine.</p>
+      <p>I Capitani cambiano e l'altra squadra apre l'asta.</p></article>
+    <article class="riq"><span class="id">V1</span><h3>Fine della partita</h3>
+      <p>Quando a terra restano 5 carte o meno. Vince il mucchio più alto. Servono almeno 3 round e al massimo 8.</p></article>
+    <article class="riq"><span class="id">V2</span><h3>Pareggio</h3>
+      <p>Si riportano a 6 le carte a terra con la riserva e si gioca un round in più. Si ripete finché una squadra è avanti.</p></article>
+  </div>
+</div></section>
+
+<!-- E, L -->
+<style>
+.esempio{padding-bottom:14px}
+.sotto{color:var(--muted);font-weight:700}
+.round{border-top:1.5px solid var(--line);padding:16px 0 4px;margin-top:12px}
+.terra{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.terra li{border:1.5px solid var(--line);border-radius:3px;padding:4px 8px;font-size:14.500px}
+.conto{display:flex;height:34px;margin-top:12px;border-radius:3px;overflow:hidden;font:700 15px/34px var(--testo);text-align:center}
+.conto span{min-width:0;overflow:hidden}
+.conto .k-b{background:var(--blu);color:var(--surface)}.conto .k-r{background:var(--rosso);color:var(--surface)}.conto .k-t{background:var(--giallo);color:#201A2B}.conto .k-s{background:var(--surface-2)}
+.didas{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14.500px;margin-top:6px!important}
+.didas b{font-variant-numeric:tabular-nums}
+.verdetto{font:400 19px/1.25 var(--titoli);margin-top:12px!important}
+</style>
+<section class="sezione" id="esempi"><div class="dentro">
+  <h2><span class="lettera">E</span>Esempi di partita</h2>
+  <p class="intro">Tre partite dall'inizio alla fine. Punti e carte sono calcolati dalle regole, non scritti a mano.</p>
+  <div class="griglia" id="lista-esempi"></div>
+  <h3 style="margin:26px 0 12px">Casi limite</h3>
+  <div class="griglia g2">
+    <article class="riq"><span class="id">L1</span><h4>Il Capitano fa una smorfia</h4><p>Se gli avversari se ne accorgono, la carta che i compagni stanno per toccare vale come "non ci sta".</p></article>
+    <article class="riq"><span class="id">L2</span><h4>I testimoni non ricordano</h4><p>Se si contraddicono su una carta, vale "ci sta". Meglio stare attenti.</p></article>
+    <article class="riq"><span class="id">L3</span><h4>Parola vietata</h4><p>Il round è perso: tutte le carte legate vanno agli avversari.</p></article>
+    <article class="riq"><span class="id">L4</span><h4>Due carte con lo stesso legame</h4><p>I compagni toccano una carta che va benissimo, ma non era tra le scelte: "non ci sta". Contano solo le carte del Capitano.</p></article>
+    <article class="riq"><span class="id">L5</span><h4>Riserva finita</h4><p>I punti extra che mancano si tengono a mente. Succede nel <b data-r="base.medio.vuota"></b>% delle partite simulate.</p></article>
+    <article class="riq"><span class="id">L6</span><h4>Squadre da 2</h4><p>C'è un solo compagno, che decide da solo. L'asta e il controllo non cambiano.</p></article>
+  </div>
+</div></section>
+
+<!-- T, LOG -->
+<section class="sezione" id="prove"><div class="dentro">
+  <h2><span class="lettera">T</span>Da testare</h2>
+  <p class="intro">Domande a cui solo una partita vera può rispondere.</p>
+  <div class="griglia g2">
+    <article class="riq"><span class="id">T1</span><h4>Quanto spesso riescono 4 e 5 carte?</h4><p>È il dato che cambia di più il gioco (M1). Segnate ogni asta con numero e risultato.</p></article>
+    <article class="riq"><span class="id">T2</span><h4>Gli occhi chiusi funzionano?</h4><p>Da verificare che la fase sia rapida e che i testimoni ricordino fino a 5 carte.</p></article>
+    <article class="riq"><span class="id">T3</span><h4>Quanto pensa un Capitano?</h4><p>Se l'asta supera un minuto, il ritmo cade. Il conto alla rovescia basta?</p></article>
+    <article class="riq"><span class="id">T4</span><h4>L'immagine aiuta o distrae?</h4><p>Provare lo stesso tavolo con le sole parole e contare quanti legami nascono dall'immagine.</p></article>
+    <article class="riq"><span class="id">T5</span><h4>Idee accantonate</h4><p><b>Arringa:</b> chi fallisce ha 10 secondi per difendere il legame. <b>Tutti contro tutti:</b> senza squadre, da riprendere quando la base è solida.</p></article>
+    <article class="riq"><span class="id">LOG</span><h4>Registro delle modifiche</h4><p><b>v0.1</b> Prima scheda: gioco a squadre, asta e poi gioco, carte a doppio lato, penalità, simulazione.</p></article>
+  </div>
+</div></section>
+
+<!-- M -->
+<style>
+.barre{display:grid;gap:9px;margin-top:12px}
+.barre>div{display:grid;grid-template-columns:minmax(0,118px) minmax(0,1fr) 58px;gap:10px;align-items:center}
+.barre i{display:block;height:20px;background:var(--campo2,var(--si));border-radius:2px;min-width:2px}
+.barre b{text-align:right;font-variant-numeric:tabular-nums}
+.barre .ora i{background:var(--rosa)}
+.gruppi{display:grid;gap:16px}
+.pila{display:flex;height:34px;border-radius:3px;overflow:hidden;font:700 14px/34px var(--testo);text-align:center;color:#201A2B}
+.pila span{min-width:0;overflow:hidden}
+.k2{background:#BFE0DE}.k3{background:#FFC933}.k4{background:#F59BB0}.k5{background:#E8503A}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:10px 0 0;font-size:15px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:5px}
+.comandi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+label{font-weight:700;font-size:15px;display:block}
+select{display:block;width:100%;margin-top:4px;font:500 16px/1.2 var(--testo);color:var(--ink);background:var(--surface-2);border:1.5px solid var(--muted);border-radius:3px;padding:0 8px;height:44px}
+.spunte{display:grid;gap:2px;margin:10px 0}
+.spunte label{display:flex;align-items:center;gap:10px;min-height:44px}
+.spunte input{width:22px;height:22px;accent-color:var(--blu);flex:none}
+.avvia{font:400 19px/1 var(--titoli);background:var(--ink);color:var(--bg);border:0;border-radius:3px;min-height:50px;width:100%;cursor:pointer}
+.avvia:disabled{opacity:.6}
+.grande{font:400 46px/1 var(--titoli)}
+.tris{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.tris b{display:block;font:400 clamp(22px,6vw,34px)/1.1 var(--titoli)}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin-top:12px;font-variant-numeric:tabular-nums}
+th{font-size:14.500px;text-align:left;font-weight:700}
+.mappa td{text-align:center;padding:14px 4px;border-radius:3px;font-weight:700;color:#201A2B}
+.mappa thead th{text-align:center}
+.mappa .ora{outline:3px solid var(--ink)}
+.fatte{border-spacing:0}.fatte td,.fatte th{padding:8px 4px;border-bottom:1.5px solid var(--line);text-align:right;font-size:15px}.fatte td:first-child,.fatte th:first-child{text-align:left}
+.cosa{border-top:1.5px solid var(--line);padding-top:8px}
+.piede{color:var(--muted);padding:34px 0 40px}
+@media (min-width:720px){.comandi{grid-template-columns:repeat(4,minmax(0,1fr))}.spunte{grid-template-columns:repeat(2,1fr)}.avvia{width:auto;padding:0 34px}}
+</style>
+<section class="sezione" id="montecarlo"><div class="dentro">
+  <h2><span class="lettera">M</span>Simulazione Monte Carlo</h2>
+  <p class="intro">Che cosa succede in migliaia di partite, e che cosa conviene cambiare.</p>
+  <div class="griglia g2">
+    <article class="riq"><span class="id">M1</span><h3>Quanto fidarsi</h3>
+      <p><b data-r="partite" data-f="intero"></b> partite simulate. Le regole sono certe, il modo di giocare è un'ipotesi: il caso pesa al massimo ±<b data-r="base.medio.margine"></b> punti, le ipotesi molto di più.</p>
+      <p>L'incognita principale è quanto peggiora un legame a ogni carta in più. Per questo contano i confronti tra varianti, non i valori assoluti.</p></article>
+    <article class="riq"><span class="id">M2</span><h3>Equilibrio e durata</h3>
+      <div class="tris"><div><b data-r="base.medio.vittorie"></b>% vince chi apre</div><div><b data-r="base.medio.round"></b>round</div><div><b data-r="base.medio.minuti"></b>minuti</div></div>
+      <p>Aprire per primi non dà vantaggi. Chi è dietro a metà rimonta nel <b data-r="base.medio.rimonte"></b>% dei casi. Una squadra esperta batte una di principianti nell'<b data-r="sfide.esperto_principiante.vittorie"></b>% delle partite.</p></article>
+    <article class="riq"><span class="id">M3</span><h3>Si punta quasi sempre alto</h3>
+      <p>Quanto spesso l'asta si chiude a ogni numero, in %.</p>
+      <div class="gruppi" id="m-aste" style="margin-top:12px"></div>
+      <ul class="leg"><li><i class="k2"></i>2 carte</li><li><i class="k3"></i>3</li><li><i class="k4"></i>4</li><li><i class="k5"></i>5</li></ul></article>
+    <article class="riq"><span class="id">M4</span><h3>Ma si fallisce troppo</h3>
+      <p>Aste riuscite tra giocatori medi, in %.</p>
+      <div class="barre" id="m-riuscite"></div>
+      <p>In totale riesce solo il <b data-r="base.medio.riuscita"></b>% delle aste. Con 1 punto per carta mancata, sbagliare costa troppo poco.</p></article>
+    <article class="riq"><span class="id">M5</span><h3>Esiste una strategia dominante?</h3>
+      <p>Vittorie contro una squadra media che valuta ogni asta, in %.</p>
+      <div class="barre" id="m-stili"></div>
+      <p>No, e le scorciatoie perdono tutte. Chi non rilancia mai va peggio di chi spara sempre alto: il gioco premia il coraggio.</p></article>
+    <article class="riq"><span class="id">M6</span><h3>Combinazioni</h3>
+      <div class="comandi" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <label>Esperienza<select id="g-profilo"><option value="principiante">principianti</option><option value="medio" selected>medi</option><option value="esperto">esperti</option></select></label>
+        <label>Penalità<select id="g-pen"><option value="1">1 per carta</option><option value="2">2 per carta</option></select></label>
+        <label>Premi<select id="g-premi"><option value="crescenti">2, 4, 7, 11</option><option value="regolari">2, 4, 6, 8</option></select></label>
+        <label>Mostra<select id="g-cosa"><option value="riuscita">aste riuscite %</option><option value="alte">puntate da 4-5 %</option><option value="round">round</option><option value="minuti">minuti</option></select></label>
+      </div>
+      <div id="m-mappa"></div><p class="nota" style="text-align:left">La casella con il bordo indica le regole attuali.</p></article>
+    <article class="riq largo"><span class="id">M7</span><h3>Modifiche proposte</h3>
+      <p>Nessuna è già nelle regole. Effetti misurati su giocatori medi.</p>
+      <div class="griglia g3" style="margin-top:12px">
+        <div class="riq"><span class="id">M7a</span><h4>Penalità doppia</h4><p>Le aste riuscite salgono da <b data-r="base.medio.riuscita"></b>% a <b data-r="varianti.penalita2.medio.riuscita"></b>% e le puntate da 4-5 scendono da <b data-r="base.medio.alte"></b>% a <b data-r="varianti.penalita2.medio.alte"></b>%.</p><p class="cosa">Agli avversari va la carta mancata più una dalla riserva. Da provare per prima.</p></div>
+        <div class="riq"><span class="id">M7b</span><h4>Premi più regolari</h4><p>Con 2, 4, 6, 8 la riserva non finisce quasi mai (<b data-r="varianti.premi2468.medio.vuota"></b>%), ma le aste riuscite cambiano poco: <b data-r="varianti.premi2468.medio.riuscita"></b>%.</p><p class="cosa">Più facile da ricordare, da solo non basta.</p></div>
+        <div class="riq"><span class="id">M7c</span><h4>Più carte a terra</h4><p>Con 24 carte si passa da <b data-r="base.medio.minuti"></b> a <b data-r="varianti.carte24.medio.minuti"></b> minuti e da <b data-r="base.medio.round"></b> a <b data-r="varianti.carte24.medio.round"></b> round.</p><p class="cosa">Avvicina i 20 minuti cercati senza aggiungere regole.</p></div>
+        <div class="riq"><span class="id">M7d</span><h4>Tutte e tre insieme</h4><p><b data-r="varianti.proposta.medio.riuscita"></b>% di aste riuscite, <b data-r="varianti.proposta.medio.round"></b> round, <b data-r="varianti.proposta.medio.minuti"></b> minuti. La riserva però finisce nel <b data-r="varianti.proposta.medio.vuota"></b>% delle partite.</p><p class="cosa">Servirebbero alcune carte in più nel mazzo.</p></div>
+        <div class="riq"><span class="id">M7e</span><h4>Da non fare</h4><p>Dare 1 punto per ogni carta riconosciuta anche a chi fallisce porta le puntate da 4-5 al <b data-r="varianti.parziale.medio.alte"></b>%.</p><p class="cosa">Il premio di consolazione toglierebbe senso all'asta.</p></div>
+        <div class="riq"><span class="id">M7f</span><h4>La girata</h4><p>Con la girata riesce il <b data-r="base.medio.riuscita"></b>% delle aste, senza il <b data-r="varianti.senzaGirata.medio.riuscita"></b>%. <span class="ipotesi">ipotesi</span></p><p class="cosa">Aiuta poco: va tenuta per il divertimento, non per l'equilibrio.</p></div>
+      </div></article>
+    <article class="riq largo"><span class="id">M8</span><h3>Prova una variante</h3>
+      <p>Cambia le regole e simula. Le prove restano in elenco per confrontarle.</p>
+      <form id="simulatore">
+        <div class="comandi">
+          <label>Esperienza<select id="s-profilo"><option value="principiante">principianti</option><option value="medio" selected>medi</option><option value="esperto">esperti</option></select></label>
+          <label>Carte a terra<select id="s-carte"><option>12</option><option>16</option><option selected>20</option><option>24</option></select></label>
+          <label>Fine a<select id="s-fine"><option>3</option><option selected>5</option><option>7</option></select></label>
+          <label>Puntata massima<select id="s-massimo"><option>3</option><option>4</option><option selected>5</option></select></label>
+          <label>Penalità per carta<select id="s-penalita"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+          <label>Premi<select id="s-premi"><option value="2,4,7,11" selected>2, 4, 7, 11</option><option value="2,4,6,8">2, 4, 6, 8</option><option value="2,3,4,5">2, 3, 4, 5</option></select></label>
+          <label>Legami lunghi<select id="s-calo"><option value="0.35">facili</option><option value="" selected>normali</option><option value="0.8">difficili</option></select></label>
+          <label>Partite<select id="s-partite"><option value="2000">2.000</option><option value="20000" selected>20.000</option><option value="50000">50.000</option></select></label>
+        </div>
+        <div class="spunte">
+          <label><input type="checkbox" id="s-girata" checked>Girata</label>
+          <label><input type="checkbox" id="s-stopErrore">Ci si ferma al primo errore</label>
+        </div>
+        <button class="avvia" type="submit">Simula</button>
+      </form>
+      <div id="s-esito" aria-live="polite"></div></article>
+  </div>
+  <p class="piede">Bozza di lavoro. Ogni riquadro ha un codice in alto a destra, da citare per chiedere una modifica.</p>
+</div></section>
+
+<script>
+(function () {
+  // Mazzo di prova: [lato 1, idea, disegno, lato 2, idea, disegno]
+  var MAZZO = [
+    ['Il mio ex', 'Ombrello aperto con la pioggia solo sotto', 'ex', 'Promozione', 'Scala che finisce in una bombetta sospesa', 'promozione'],
+    ['Ti devo parlare', 'Pinna che spunta da una tazza', 'parlare', 'Palestra', 'Bilanciere con due ciambelle al posto dei pesi', 'palestra'],
+    ['Solo un bicchiere', 'Tempesta e barchetta dentro un calice', 'bicchiere', 'Gruppo di famiglia', 'Pappagalli su un filo, uno a testa in giù', 'famiglia'],
+    ['Lunedì mattina', 'Lumaca con una sveglia per guscio', 'lunedi', 'Suocera', 'Occhio che guarda da una serratura', 'suocera'],
+    ['Dieta', 'Fetta di torta chiusa in una gabbia', 'dieta', 'Mutuo', 'Scarpone incatenato a una casa', 'mutuo'],
+    ['Primo appuntamento', 'Due fiammiferi vestiti a festa, uno acceso', 'appuntamento', 'Karaoke', 'Microfono con la testa di cactus', 'karaoke'],
+    ['Amante', 'Guanto che esce da un armadio', '', 'Commercialista', 'Mago che estrae scontrini dal cilindro', ''],
+    ['Letto matrimoniale', 'Campo da tennis con due cuscini', '', 'Riunione', 'Sedie in cerchio attorno a un pozzo', ''],
+    ['Funerale', 'Orologio a cucù con le tende chiuse', '', 'Buffet', 'Tavola imbandita con trappole per topi', ''],
+    ['Crisi di mezza età', 'Clessidra con il casco da motociclista', '', 'Monopattino', 'Cavallo a dondolo su due rotelle', ''],
+    ['Terapia di coppia', 'Due pesci in due bocce unite da un tubo', '', 'Montaggio mobili', 'Labirinto fatto di viti', ''],
+    ['Messaggio alle tre di notte', 'Falena attorno a un telefono', '', 'Frigorifero vuoto', 'Pinguino con la valigia in mano', ''],
+    ['Addio al celibato', 'Farfalla che entra da sola nel retino', '', 'Dogana', 'Matrioska passata ai raggi X', ''],
+    ['Vicino di casa', 'Orecchio appeso al muro come un quadro', '', 'Trapano', 'Picchio con l\'elmetto', ''],
+    ['Testamento', 'Torta tagliata in fette molto diverse', '', 'Lotteria', 'Gallina seduta su una sfera di cristallo', ''],
+    ['Chirurgia estetica', 'Statua antica con le cuciture', '', 'Auto usata', 'Vecchia dentiera con le ruote', ''],
+    ['Segreto', 'Bocca chiusa da una cerniera', '', 'Citofono', 'Alveare con i nomi sulle celle', ''],
+    ['Colpo di fulmine', 'Parafulmine con il rossetto', '', 'Bolletta', 'Lampadina che mangia monete', ''],
+    ['Capo', 'Corona sopra un appendiabiti', '', 'Burattini', 'Mano appesa ai suoi stessi fili', ''],
+    ['Figlio unico', 'Un solo pulcino in un nido enorme', '', 'Trono', 'Poltrona in cima a uno scoglio', ''],
+    ['Bugia', 'Ponte dipinto che finisce nel vuoto', '', 'Dentista', 'Pianoforte con un tasto mancante', ''],
+    ['Vacanza con amici', 'Tenda con sette paia di piedi', '', 'Naufragio', 'Vasca da bagno in mezzo al mare', ''],
+    ['Nudista', 'Lumaca che ha perso il guscio', '', 'Cipolla', 'Matassa di veli con una lacrima', ''],
+    ['Una botta e via', 'Boccia da bowling con i tacchi', '', 'Tamponamento', 'Due montoni con la targa', ''],
+    ['Yoga', 'Candelabro piegato su se stesso', '', 'Nodo', 'Due cravatte che si stringono la mano', ''],
+    ['Matrimonio', 'Due anelli usati come manette', '', 'Contratto', 'Penna con l\'ombra a forma di amo', ''],
+    ['Influencer', 'Pavone in piedi su una scatola vuota', '', 'Specchio', 'Porta che dà su un\'altra porta', ''],
+    ['Nonna', 'Gomitolo grande come un pianeta', '', 'Interrogatorio', 'Lampada puntata su una sedia', ''],
+    ['Silenzio', 'Tromba piena di neve', '', 'Ascensore', 'Barattolo con quattro sardine in giacca', ''],
+    ['Ultimo treno', 'Binario che diventa cerniera lampo', '', 'Patente', 'Volante trasformato in salvagente', '']
+  ];
+  var facce = [];
+  MAZZO.forEach(function (c) { if (c[2]) facce.push([c[0], c[2]], [c[3], c[5]]); });
+  document.getElementById('album').innerHTML = facce.map(function (f) { return '<span class="carta"><svg aria-hidden="true"><use href="#i-' + f[1] + '"/></svg><b>' + f[0] + '</b></span>'; }).join('');
+  document.getElementById('mazzo').innerHTML = MAZZO.map(function (c, i) { return '<li><i>' + (i + 1) + '</i><div><p><b>' + c[0] + '</b><small>' + c[1] + '</small></p><p><b>' + c[3] + '</b><small>' + c[4] + '</small></p></div></li>'; }).join('');
+  document.querySelectorAll('.gira').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }); });
+
+  // Partite di esempio. Le carte sono "numero + lato": 1a = Il mio ex, 1b = Promozione.
+  // a = asta (B blu, R rossi), l = carte legate dal Capitano, t = carte toccate dai compagni
+  var PREMI = { 2: 2, 3: 4, 4: 7, 5: 11 }, SQ = { B: 'Blu', R: 'Rossi' };
+  var ESEMPI = [
+    { id: 'E1', titolo: 'Partita media: il colpo all\'ultimo round', cap: 'Blu: Ada, Bruno, Clara. Rossi: Dario, Elsa, Fabio.',
+      terra: '1a 2a 3a 4a 5a 6b 7b 8a 9a 10a 11b 12a 13b 14b 15b 18b 21b 22a 25b 29b',
+      round: [
+        { a: 'B2 R3', c: 'Dario', p: 'Sbronza', l: '3a 6b 12a', t: '3a 6b 12a', n: 'Legame pulito. I Blu si mordono le mani per aver lasciato.' },
+        { a: 'R2 B3', c: 'Bruno', p: 'Buco', l: '14b 21b 18b', t: '14b 21b 11b', n: 'Bruno pensava al buco nel conto. I compagni pensano ai buchi nel muro.' },
+        { a: 'B2', c: 'Clara', p: 'Riposo', l: '9a 8a', t: '8a 9a', n: 'Dal letto al riposo eterno. Piccola puntata, punti sicuri.' },
+        { a: 'R2 B3 R4', c: 'Fabio', p: 'Ansia', l: '4a 2a 13b 7b', t: '2a 4a 29b 7b', n: 'L\'ascensore mette ansia, ma non era tra le sue carte: resta a terra.' },
+        { a: 'B2 R3 B4', c: 'Ada', p: 'Rottura', g: ['5a', '5b'], l: '1a 11b 22a 29b', t: '1a 29b 22a 11b', n: 'Anche la dieta si rompe: Ada la gira prima di parlare e toglie la trappola.' }
+      ], lezione: 'La girata serve a togliere una carta che confonde. E con 4 carte si può ribaltare tutto alla fine.' },
+    { id: 'E2', titolo: 'Caso estremo: tre round, tutti da 5', cap: 'Blu: Ada, Bruno. Rossi: Dario, Elsa.',
+      terra: '1b 2a 3a 4b 5b 6a 7a 8b 9a 11a 13a 15a 17a 19a 21a 22b 24b 26a 27b 28b',
+      round: [
+        { a: 'B5', c: 'Ada', p: 'Errore', l: '7a 24b 22b 3a 13a', t: '24b 7a 21a 6a 26a', n: 'Mezzo tavolo può essere un errore. Una parola troppo larga non lega nulla.' },
+        { a: 'R3 B4 R5', c: 'Dario', p: 'Cravatta', l: '8b 9a 26a 19a 1b', t: '19a 8b 26a 9a 1b', n: 'Un oggetto preciso, cinque occasioni per indossarlo. Colpo perfetto.' },
+        { a: 'B5', c: 'Bruno', p: 'Sudore', l: '28b 6a 2a 5b 21a', t: '28b 21a 2a 17a 4b', n: 'I Blu devono rischiare, ma tre su cinque non bastano.' }
+      ], lezione: 'È la partita più breve possibile. Sparare sempre 5 regala carte: una parola concreta vale più di una vaga.' },
+    { id: 'E3', titolo: 'Caso estremo: tutti prudenti, poi il ribaltone', cap: 'Blu: Ada, Bruno, Clara, Gina. Rossi: Dario, Elsa, Fabio, Ivo.',
+      terra: '2b 4a 5a 8a 10b 11b 12b 13b 14a 16a 18a 19b 20b 21b 23b 25a 26b 28a 29a 30a',
+      round: [
+        { a: 'B2', c: 'Ada', p: 'Fame', l: '12b 5a', t: '12b 5a', n: 'Nessuno rilancia.' },
+        { a: 'R2', c: 'Dario', p: 'Anestesia', l: '21b 16a', t: '21b 16a', n: 'Facile e veloce.' },
+        { a: 'B2', c: 'Bruno', p: 'Bagaglio', l: '13b 30a', t: '30a 13b', n: 'Ancora una coppia sicura.' },
+        { a: 'R2', c: 'Elsa', p: 'Lacrime', l: '23b 28a', t: '23b 18a', n: 'La nonna commuove, il colpo di fulmine di più.' },
+        { a: 'B2', c: 'Clara', p: 'Istruzioni', l: '11b 26b', t: '11b 26b', n: 'Quelle che nessuno legge.' },
+        { a: 'R2', c: 'Fabio', p: 'Stiramento', l: '2b 25a', t: '2b 25a', n: 'I Rossi restano indietro.' },
+        { a: 'B2', c: 'Gina', p: 'Sonno', l: '4a 8a', t: '8a 4a', n: 'I Blu si sentono al sicuro.' },
+        { a: 'R4', c: 'Ivo', p: 'Caduta', l: '10b 20b 19b 18a', t: '10b 20b 18a 19b', n: 'Ai Rossi serviva un 4. I Blu potevano rilanciare a 5 per bloccarli, ma hanno detto "Vai".' }
+      ], lezione: 'È la partita più lunga possibile. Giocare sempre sul sicuro non mette al riparo: lasciare un\'asta è una scelta, non una pausa.' }
+  ];
+  function nome(k) { var c = MAZZO[parseInt(k, 10) - 1]; return k.slice(-1) === 'a' ? c[0] : c[3]; }
+  function pz(n, uno, tanti) { return n + ' ' + (n === 1 ? uno : tanti); }
+  function verifica(ok, cosa) { if (!ok) throw new Error('Esempio non valido: ' + cosa); }
+  function conto(m, terra, ris) {
+    var v = [['b', m.B, 'Blu'], ['r', m.R, 'Rossi'], ['t', terra, 'a terra'], ['s', ris, 'riserva']];
+    return '<div class="conto" aria-hidden="true">' + v.map(function (x) { return x[1] ? '<span class="k-' + x[0] + '" style="flex:' + x[1] + ' 1 0">' + x[1] + '</span>' : ''; }).join('') + '</div>'
+      + '<p class="didas">' + v.map(function (x) { return '<span>' + x[2] + ' <b>' + x[1] + '</b></span>'; }).join('') + '</p>';
+  }
+  document.getElementById('lista-esempi').innerHTML = ESEMPI.map(function (e) {
+    var terra = e.terra.split(' '), ris = 10, m = { B: 0, R: 0 }, apre = 'B', h = '';
+    verifica(new Set(terra.map(function (k) { return parseInt(k, 10); })).size === 20, e.id + ' carte a terra');
+    h += '<p><b>A terra:</b></p><ul class="terra">' + terra.map(function (k) { return '<li>' + nome(k) + '</li>'; }).join('') + '</ul>';
+    e.round.forEach(function (r, i) {
+      var dove = e.id + ' round ' + (i + 1), aste = r.a.split(' '), ult = aste[aste.length - 1], s = ult[0], n = +ult[1], altra = s === 'B' ? 'R' : 'B';
+      verifica(terra.length > 5 && aste[0][0] === apre, dove + ' apertura');
+      aste.forEach(function (a, j) { verifica(!j || (a[0] !== aste[j - 1][0] && +a[1] > +aste[j - 1][1]), dove + ' asta'); });
+      if (r.g) { verifica(terra.indexOf(r.g[0]) >= 0, dove + ' girata'); terra[terra.indexOf(r.g[0])] = r.g[1]; }
+      var l = r.l.split(' '), t = r.t.split(' ');
+      verifica(l.length === n && t.length === n && l.concat(t).every(function (k) { return terra.indexOf(k) >= 0; }), dove + ' carte');
+      var mancate = l.filter(function (k) { return t.indexOf(k) < 0; }), ok = !mancate.length;
+      if (ok) { m[s] += PREMI[n]; ris -= PREMI[n] - n; } else { m[altra] += mancate.length; ris += n - mancate.length; }
+      terra = terra.filter(function (k) { return l.indexOf(k) < 0; });
+      verifica(m.B + m.R + terra.length + ris === 30 && ris >= 0, dove + ' totale');
+      h += '<section class="round"><h4>Round ' + (i + 1) + ', gioca ' + r.c + '</h4><ul class="asta">' + aste.map(function (a, j) { return '<li class="' + a[0].toLowerCase() + (j === aste.length - 1 ? ' vince' : '') + '">' + SQ[a[0]] + ' ' + a[1] + '</li>'; }).join('')
+        + (n < 5 ? '<li class="' + altra.toLowerCase() + ' vai">Vai</li>' : '') + '</ul>'
+        + (r.g ? '<p><b>Girata:</b> ' + nome(r.g[0]) + ' diventa ' + nome(r.g[1]) + '.</p>' : '')
+        + '<p class="parola">"' + r.p + '."</p><ul class="tocchi">' + t.map(function (k) { var si = l.indexOf(k) >= 0; return '<li><svg aria-hidden="true"><use href="#s-' + (si ? 'si' : 'no') + '"/></svg><span>' + nome(k) + '</span><small>' + (si ? 'ci sta' : 'non ci sta') + '</small></li>'; }).join('')
+        + mancate.map(function (k) { return '<li class="perse"><span></span><span>' + nome(k) + '</span><small>mancata, va ai ' + SQ[altra] + '</small></li>'; }).join('') + '</ul>'
+        + '<p>' + r.n + '</p><p><b>' + (ok ? SQ[s] + ' +' + PREMI[n] : SQ[altra] + ' +' + mancate.length) + '</b></p>' + conto(m, terra.length, ris) + '</section>';
+      apre = apre === 'B' ? 'R' : 'B';
+    });
+    verifica(terra.length <= 5 && m.B !== m.R, e.id + ' fine');
+    var v = m.B > m.R ? 'B' : 'R';
+    return '<article class="riq esempio"><span class="id">' + e.id + '</span><h3>' + e.titolo + '</h3><p class="sotto">' + e.cap + '</p><p class="verdetto ' + (v === 'B' ? 'sq-b' : 'sq-r') + '">Vincono i ' + SQ[v] + ', ' + Math.max(m.B, m.R) + ' a ' + Math.min(m.B, m.R) + '</p><p><b>Cosa insegna:</b> ' + e.lezione + '</p><details><summary>Partita round per round (' + e.round.length + ')</summary>' + h + '</details></article>';
+  }).join('');
+})();
+</script>
+<script src="montecarlo/motore.js"></script>
+<script src="montecarlo/risultati.js"></script>
+<script>
+(function () {
+  var R = window.RISULTATI, M = window.CiSta, el = function (id) { return document.getElementById(id); };
+  if (!R || !M) { el('m-aste').textContent = 'Dati non caricati: apri la scheda insieme alla cartella montecarlo.'; return; }
+  var due = function (x) { return x.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var LIV = { principiante: 'principianti', medio: 'medi', esperto: 'esperti' };
+  document.querySelectorAll('[data-r]').forEach(function (e) {
+    var v = e.dataset.r.split('.').reduce(function (o, k) { return o[k]; }, R);
+    e.textContent = e.dataset.f === 'intero' ? v.toLocaleString('it-IT') : due(v);
+  });
+  function pila(a) { return '<div class="pila">' + a.map(function (x, i) { return x < 0.05 ? '' : '<span class="k' + (i + 2) + '" style="flex:' + x + ' 1 0" title="' + (i + 2) + ' carte: ' + due(x) + '%">' + (x >= 15 ? due(x) : '') + '</span>'; }).join('') + '</div>'; }
+  function barre(r) { return r.map(function (x) { return '<div' + (x[2] ? ' class="ora"' : '') + '><span>' + x[0] + '</span><span><i style="width:' + x[1] + '%"></i></span><b>' + due(x[1]) + '</b></div>'; }).join(''); }
+  el('m-aste').innerHTML = Object.keys(LIV).map(function (p) { return '<div><h4>' + LIV[p][0].toUpperCase() + LIV[p].slice(1) + '</h4>' + pila(R.base[p].aste) + '</div>'; }).join('');
+  el('m-riuscite').innerHTML = barre(R.base.medio.riuscite.map(function (x, i) { return [(i + 2) + ' carte', x]; }));
+  el('m-stili').innerHTML = barre([['Valuta ogni asta', 50, 1], ['Punta sempre almeno 4', R.stili.spaccone.medio.vittorie], ['Non rilancia mai', R.stili.attesa.medio.vittorie], ['Come sopra, apre a 2', R.stili.prudente.medio.vittorie]]);
+
+  function mappa() {
+    var G = R.griglia, cosa = el('g-cosa').value, pen = el('g-pen').value, pr = el('g-premi').value, t = G.valori[[el('g-profilo').value, pr, pen].join('_')];
+    var tutti = [].concat.apply([], Object.keys(G.valori).map(function (k) { return [].concat.apply([], G.valori[k]).map(function (x) { return x[cosa]; }); }));
+    var a = Math.min.apply(null, tutti), b = Math.max.apply(null, tutti);
+    el('m-mappa').innerHTML = '<table class="mappa"><thead><tr><th></th>' + G.carte.map(function (c) { return '<th scope="col">' + c + ' a terra</th>'; }).join('') + '</tr></thead><tbody>' + t.map(function (r, i) {
+      return '<tr><th scope="row">Fine a ' + G.fine[i] + '</th>' + r.map(function (x, j) { return '<td class="' + (G.carte[j] === 20 && G.fine[i] === 5 && pen === '1' && pr === 'crescenti' ? 'ora' : '') + '" style="background:color-mix(in srgb,#FFC933 ' + Math.round((x[cosa] - a) / (b - a) * 100) + '%,#FFF6E6)">' + due(x[cosa]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  ['g-profilo', 'g-pen', 'g-premi', 'g-cosa'].forEach(function (i) { el(i).addEventListener('change', mappa); }); mappa();
+
+  var CAMPI = ['profilo', 'carte', 'fine', 'massimo', 'penalita', 'premi', 'calo', 'partite'], SPUNTE = ['girata', 'stopErrore'], CHIAVE = 'cista-simulatore', prove = [], seme = 1;
+  try { var s = JSON.parse(localStorage.getItem(CHIAVE) || 'null'); if (s) {
+    CAMPI.forEach(function (k) { if (k in s) { var c = el('s-' + k), prima = c.value; c.value = s[k]; if (c.selectedIndex < 0) c.value = prima; } });
+    SPUNTE.forEach(function (k) { if (k in s) el('s-' + k).checked = !!s[k]; });
+  } } catch (e) { /* memoria del browser non disponibile */ }
+  el('simulatore').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var bottone = this.querySelector('.avvia'), d = {};
+    CAMPI.forEach(function (k) { d[k] = el('s-' + k).value; }); SPUNTE.forEach(function (k) { d[k] = el('s-' + k).checked; });
+    try { localStorage.setItem(CHIAVE, JSON.stringify(d)); } catch (e) { /* idem */ }
+    bottone.disabled = true; bottone.textContent = 'Simulo...';
+    setTimeout(function () {
+      var p = d.premi.split(',').map(Number);
+      var x = M.simula({ profilo: d.profilo, partite: +d.partite, seme: 1000 + seme++, comportamento: d.calo ? { calo: +d.calo } : {},
+        regole: { carte: +d.carte, riserva: 30 - d.carte, fine: +d.fine, massimo: +d.massimo, penalita: +d.penalita, premi: { 2: p[0], 3: p[1], 4: p[2], 5: p[3] }, girata: d.girata, stopErrore: d.stopErrore } });
+      prove.unshift({ t: LIV[d.profilo] + ', ' + d.carte + ' carte, fine a ' + d.fine + ', max ' + d.massimo + ', penalità ' + d.penalita + ', premi ' + p.join('/') + (d.calo ? ', legami ' + (d.calo === '0.35' ? 'facili' : 'difficili') : '') + (d.girata ? '' : ', senza girata') + (d.stopErrore ? ', stop al primo errore' : ''), r: x.riuscita, m: x.minuti });
+      prove = prove.slice(0, 8);
+      el('s-esito').innerHTML = '<div class="tris"><div><b>' + due(x.riuscita) + '</b>% aste riuscite</div><div><b>' + due(x.round) + '</b>round</div><div><b>' + due(x.minuti) + '</b>minuti</div></div>' + pila(x.aste.slice(2))
+        + '<ul class="leg"><li><i class="k2"></i>2 carte</li><li><i class="k3"></i>3</li><li><i class="k4"></i>4</li><li><i class="k5"></i>5</li></ul>'
+        + '<p>Rimonte ' + due(x.rimonte) + '%. Pareggi ' + due(x.pari) + '%. Riserva finita ' + due(x.vuota) + '%. Vince chi apre ' + due(x.vittorie) + '%, margine ±' + due(x.margine) + '.</p>'
+        + '<table class="fatte"><thead><tr><th>Prove fatte</th><th>Riuscite %</th><th>Minuti</th></tr></thead><tbody>' + prove.map(function (q) { return '<tr><td>' + q.t + '</td><td>' + due(q.r) + '</td><td>' + due(q.m) + '</td></tr>'; }).join('') + '</tbody></table>';
+      bottone.disabled = false; bottone.textContent = 'Simula';
+    }, 30);
+  });
+})();
+</script>
+</body>
+</html>

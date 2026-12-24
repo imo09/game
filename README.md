@@ -7,6 +7,7 @@ Raccolta di giochi in fase di ideazione, organizzati per tipologia.
 | Tipologia | Gioco | Versione | In breve |
 |---|---|---|---|
 | [Giochi di società](giochi-di-societa/) | [Malocchio](giochi-di-societa/malocchio/) | bozza v0.3 | Ruoli nascosti e sguardi, 4-8 giocatori |
+| [Giochi di società](giochi-di-societa/) | [Ci sta](giochi-di-societa/ci-sta/) | bozza v0.1 | Asta e associazioni a squadre, 4-10 giocatori, 18+ |
 
 ## Struttura
 
@@ -15,6 +16,7 @@ istruzioni/              regole comuni a tutti i giochi
   scheda-gioco.md        come si costruisce la scheda di un gioco
   monte-carlo.md         come si simula e si tara un gioco
 giochi-di-societa/       una cartella per tipologia
+  ci-sta/                una cartella per gioco
   malocchio/             una cartella per gioco
     index.html           scheda di gioco
     montecarlo/          motore, analisi e risultati

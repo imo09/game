@@ -1,6 +1,12 @@
 # Istruzioni per la scheda di gioco
 
-Versione 0.3. Ricavate dalla creazione della scheda di Malocchio; si aggiornano a ogni iterazione.
+Versione 0.4. Ricavate dalla creazione delle schede di Malocchio e Ci sta; si aggiornano a ogni iterazione.
+
+## Requisiti di ogni gioco
+
+1. **Fine certa**: tempo limitato e pochi round, mai partite infinite. La fine deve dipendere dai componenti che si esauriscono o da un numero fisso di round.
+2. **Niente ripetizione**: la situazione sul tavolo cambia a ogni round.
+3. **Coinvolgente per tutti**: chi non è di turno ha comunque qualcosa da fare.
 
 ## Principi
 
