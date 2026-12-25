@@ -16,6 +16,16 @@ Nome di lavoro. Bozza v0.1.
 | Lavinio centro | 12 | +7 | Asia |
 | Verso Anzio | 4 | +2 | Oceania |
 
+## Tabellone a parte (v0.2)
+
+Il tabellone si sta ridisegnando in un file separato, [tabellone/tabellone.html](tabellone/tabellone.html) (anche in `tabellone.svg`), e rientrerà nella scheda solo quando sarà approvato. La scheda mostra ancora la prima mappa.
+
+- Non più sagome di continenti: una piantina del posto, con il mare in basso, la costa continua, gli isolati come luoghi e le stradine come confini.
+- Stessa rete di prima: 42 luoghi e 82 confini, controllati uno per uno dallo script.
+- Ogni luogo ha il suo disegno (cabine, stabilimenti, chiesa, fish and chips, terrazza, piazzetta, torre, porto, forte).
+- I passaggi speciali portano un cartellino con i due numeri collegati: la ferrovia che fa il giro dietro il paese (1 e 30), le quattro strisce sull'Ardeatina, il sentiero nella pineta, le due tratte a nuoto fino al ciambellone, la strada per Anzio.
+- Per rifarlo: `python3 tabellone/costruisci.py` (griglia, nomi e passaggi in `costruisci.py`, disegni in `icone.py`).
+
 ## Cambiare i nomi dei luoghi
 
 I nomi stanno nella scheda, nell'elenco `LUOGHI` di `index.html`: si cambia il testo e, se il luogo è confermato, lo stato da `'p'` (proposta) a `'i'` (indicato). Non vanno toccati la lettera iniziale e l'ordine delle righe, che legano il nome alla sua forma sulla mappa. Non serve rifare la geometria.

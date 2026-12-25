@@ -1,6 +1,6 @@
 # Istruzioni per la scheda di gioco
 
-Versione 0.8. Ricavate dalla creazione delle schede di Malocchio, Ci sta, Viaggi pazzi e Operazione Ferragosto; si aggiornano a ogni iterazione.
+Versione 0.9. Ricavate dalla creazione delle schede di Malocchio, Ci sta, Viaggi pazzi e Operazione Ferragosto; si aggiornano a ogni iterazione.
 
 ## Requisiti di ogni gioco
 
@@ -63,6 +63,10 @@ Versione 0.8. Ricavate dalla creazione delle schede di Malocchio, Ci sta, Viaggi
 1. **Rete prima del disegno**: i confini attesi sono un elenco di coppie. La mappa nasce da una griglia e uno script la confronta con l'elenco, confine per confine, prima di disegnare.
 2. **Nomi separati dalle forme**: i nomi dei luoghi stanno in un elenco a parte nella scheda, così si cambiano senza rifare la geometria. I nomi non confermati portano l'etichetta "proposta".
 3. **Telefono**: la mappa intera fa da colpo d'occhio, con un pulsante per ingrandirla; ogni zona ha il suo riquadro con il ritaglio ingrandito e i nomi leggibili.
+4. **Il posto, non l'originale**: la mappa non deve ricordare la sagoma del gioco di partenza. Si disegna il luogo vero (costa, strade, ferrovia, isolati) e dentro ogni luogo quello che ci si trova davvero.
+5. **Passaggi dichiarati**: ogni collegamento che non è un confine di terra porta un cartellino con i due numeri collegati, ripetuto ai due capi se sono lontani.
+6. **Barriere vere**: ciò che separa due luoghi senza collegarli è un elemento del posto (strada grande, pineta, fosso, scarpata), mai uno spazio vuoto.
+7. **Prima a parte**: quando si lavora solo sul tabellone lo si tiene in un file separato e lo si riporta nella scheda dopo l'approvazione.
 
 ## Iterazione
 
