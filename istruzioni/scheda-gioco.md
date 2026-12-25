@@ -1,6 +1,6 @@
 # Istruzioni per la scheda di gioco
 
-Versione 0.6. Ricavate dalla creazione delle schede di Malocchio, Ci sta e Viaggi pazzi; si aggiornano a ogni iterazione.
+Versione 0.7. Ricavate dalla creazione delle schede di Malocchio, Ci sta e Viaggi pazzi; si aggiornano a ogni iterazione.
 
 ## Requisiti di ogni gioco
 
@@ -50,6 +50,7 @@ Versione 0.6. Ricavate dalla creazione delle schede di Malocchio, Ci sta e Viagg
 3. **Notazione italiana**: virgola decimale e due cifre dopo la virgola per le misure.
 4. **Regole lette dal motore**: i numeri delle regole nei riquadri (caselle, carte, costi) arrivano dal motore, non sono scritti a mano.
 5. **Esempi giocati dal motore**: nei giochi fatti di dadi e mosse meccaniche le partite di esempio sono giocate dal motore con un seme fisso, scelto dall'analisi con criteri dichiarati. La scheda avvisa se l'esito non corrisponde più.
+6. **Ambientazioni**: se un gioco ha più ambientazioni con le stesse regole, la scheda resta una sola. Il testo usa segnaposto, ogni ambientazione ha il suo vocabolario, i suoi simboli e i suoi colori, e un selettore in alto li scambia. Regole, numeri e simulazione non si duplicano.
 
 ## Iterazione
 
