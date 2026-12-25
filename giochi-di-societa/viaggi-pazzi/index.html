@@ -146,7 +146,7 @@ html{scroll-padding-top:60px}
   <div><h1 class="insegna" aria-label="Viaggi pazzi"><span aria-hidden="true">Viaggi</span><span aria-hidden="true" style="color:var(--argilla2)">pazzi</span></h1>
     <svg class="taglio" viewBox="0 0 420 30" aria-hidden="true"><path d="M6 20q26-22 52 0t52 0 52 0 52 0 52 0 52 0 52 0 30-8" fill="none" stroke="#B98A4A" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/><path d="M398 4l14 14M412 4l-14 14" style="stroke:var(--argilla2)" stroke-width="5" stroke-linecap="round"/></svg></div>
   <p class="motto">[[motto]]</p>
-  <ul class="rapidi"><li><b>3-6</b> giocatori</li><li><b>18+</b> anni</li><li><b data-r="tavoli.3.minuti" data-f="intero"></b>-<b data-r="tavoli.6.minuti" data-f="intero"></b> minuti</li><li>set <b>[[set]]</b></li><li>bozza v0.3</li></ul>
+  <ul class="rapidi"><li><b>3-6</b> giocatori</li><li><b>18+</b> anni</li><li><b data-r="tavoli.3.minuti" data-f="intero"></b>-<b data-r="tavoli.6.minuti" data-f="intero"></b> minuti</li><li>set <b>[[set]]</b></li><li>bozza v0.4</li></ul>
   <svg class="fregio" viewBox="0 0 440 190" aria-hidden="true"><rect width="440" height="190" style="fill:var(--argilla)"/><use href="#fulmine" x="196" y="12" width="46" height="46" style="color:var(--nero)"/><use href="#[[id]]-nave" x="34" y="66" width="150" height="104" style="color:var(--nero)"/><use href="#[[id]]-minaccia" x="262" y="26" width="158" height="158"/><path d="M0 172q11-9 22 0t22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0 22 0v18H0z" style="fill:var(--nero)"/><path d="M0 0h440v10H0z" style="fill:var(--nero)"/><path d="M4 5h432" style="stroke:var(--argilla)" stroke-width="2" stroke-dasharray="10 6"/></svg>
 </div></header>
 <div class="greca"></div>
@@ -201,14 +201,19 @@ html{scroll-padding-top:60px}
 .cartona>*{background:#F3E6CC}
 .cartona h4{font:400 21px/1.05 var(--insegna);padding:10px 8px 4px;border-radius:9px 9px 0 0}
 .cartona .disegno{display:grid;place-items:center;min-height:0;padding:2px 0}
-.cartona .disegno svg{height:100%;width:auto;aspect-ratio:1;max-width:none}
+.cartona .disegno{min-height:112px}
+.cartona .disegno svg{height:104px;width:104px;max-width:none}
 .cartona .effetto{font:700 14.500px/1.25 var(--testo);padding:6px 12px 4px;margin:0}
 .cartona .battuta{font:400 italic 13px/1.2 var(--testo);padding:0 12px 8px;margin:0;color:#66564A}
 .cartona .destino{background:var(--nero);color:#F3E6CC;padding:8px 10px 9px;font:400 12.500px/1.25 var(--testo);border-top:3px solid var(--argilla)}
 .cartona .destino b{display:block;font:800 13px/1.1 var(--testo);letter-spacing:.06em;color:var(--argilla2);margin-bottom:2px}
 .cartona.ferma .destino b{color:#74C592}
-.duecarte{display:grid;gap:14px;margin-top:10px}
-@media (min-width:520px){.duecarte{grid-template-columns:1fr 1fr}}
+.fig:has(.sfoglia){display:block}
+.sfoglia{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 12px;min-width:0;width:100%;max-width:100%}
+.sfoglia .cartona{flex:0 0 224px;width:224px;scroll-snap-align:center;margin:0;aspect-ratio:auto;min-height:316px}
+.frecce{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14.500px;margin-bottom:4px}
+.frecce button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--linea-nera);background:none;color:inherit;font:800 24px/1 var(--testo);cursor:pointer}
+@media (min-width:980px){.sfoglia{flex-wrap:wrap;overflow:visible;justify-content:center}.frecce{display:none}}
 </style>
 <section class="sezione vaso" id="componenti"><div class="dentro">
   <h2><span class="lettera">C</span>Componenti</h2>
@@ -221,13 +226,10 @@ html{scroll-padding-top:60px}
     <article class="riq"><span class="id">C2</span><h3>Carte viaggio</h3>
       <p><b data-g="mazzo.totale"></b> carte per set, in <b>10</b> tipi (R1). <b data-g="carteSulPercorso"></b> stanno coperte sul percorso, <b data-g="riserva"></b> in riserva.</p>
       <div class="fig"><div class="mazzetto" aria-hidden="true"><span class="carta dorso"><svg viewBox="0 0 64 48"><use href="#[[id]]-nave"/></svg></span><span class="carta"><svg><use href="#[[id]]-c-ciclope"/></svg><b>[[c.ciclope]]</b></span><span class="carta"><svg><use href="#[[id]]-c-vento"/></svg><b>[[c.vento]]</b></span></div></div></article>
-    <article class="riq largo"><span class="id">C2a</span><h3>La carta completa</h3>
-      <p>Ogni carta dice che cosa succede e che fine fa. La fascia nera in basso è l'istruzione: se la carta si consuma, spiega che cosa mettere al suo posto.</p>
-      <div class="fig"><div class="duecarte">
-        <div class="cartona"><h4>[[c.tempesta]]</h4><div class="disegno"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#[[id]]-c-tempesta"/></svg></div><p class="effetto">Tutte le [[navi]] fuori dai [[porti]] arretrano di <span data-g="tempesta"></span> caselle. Anche la tua.</p><p class="battuta">[[b.tempesta]]</p><div class="destino"><b>SI CONSUMA</b>Scartala. Al suo posto metti, coperta, la prima carta della riserva. Riserva finita? La casella resta vuota.</div></div>
-        <div class="cartona ferma"><h4>[[c.ciclope]]</h4><div class="disegno"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#[[id]]-c-ciclope"/></svg></div><p class="effetto">Muori. Torna al [[porto]] alle tue spalle e prendi <span data-g="oboloMorte"></span> [[moneta]].</p><p class="battuta">[[b.ciclope]]</p><div class="destino"><b>RESTA</b>Lasciala scoperta sulla casella. Chi ci finisce dopo di te fa la stessa fine.</div></div>
-      </div></div>
-      <p>Le battute in corsivo sono esempi <span class="ipotesi">ipotesi</span>: il testo delle 10 carte è da scrivere (T7).</p></article>
+    <article class="riq largo"><span class="id">C2a</span><h3>Le 10 carte complete</h3>
+      <p>Come andrebbero stampate: nome, disegno, effetto e battuta. La fascia in basso dice che fine fa la carta: se si consuma, spiega che cosa mettere al suo posto.</p>
+      <div class="fig"><div class="frecce"><button type="button" id="carte-prima" aria-label="Carta precedente">&lsaquo;</button><span>scorri le carte</span><button type="button" id="carte-dopo" aria-label="Carta successiva">&rsaquo;</button></div><div class="sfoglia scorri" id="carte-complete" tabindex="0"></div></div>
+      <p>Testi e battute sono una prima stesura <span class="ipotesi">ipotesi</span>. L'effetto è identico nei tre set, la battuta cambia.</p></article>
     <article class="riq"><span class="id">C3</span><h3>[[Navi]]</h3>
       <p><b>6</b> [[navi]], una per colore. Partono tutte da [[partenza]].</p>
       <div class="fig"><div class="pezzi" aria-hidden="true"><svg class="n c0"><use href="#[[id]]-nave"/></svg><svg class="n c1"><use href="#[[id]]-nave"/></svg><svg class="n c2"><use href="#[[id]]-nave"/></svg><svg class="n c3"><use href="#[[id]]-nave"/></svg><svg class="n c4"><use href="#[[id]]-nave"/></svg><svg class="n c5"><use href="#[[id]]-nave"/></svg></div></div></article>
@@ -256,6 +258,7 @@ html{scroll-padding-top:60px}
 .tipo .carta{--w:82px}
 .tipo p{margin:4px 0 0}
 .quante{color:var(--muted);font-weight:700;font-size:15px}
+.detto{font-style:italic;color:var(--muted)}
 .resta,.via{display:inline-block;font:800 12.500px/1 var(--testo);border-radius:3px;padding:4px 6px;margin-top:6px}
 .resta{background:var(--ink);color:var(--bg)}.via{border:1.5px solid var(--ink)}
 .duo{display:grid;gap:10px;margin-top:10px}
@@ -420,8 +423,8 @@ summary::-webkit-details-marker{display:none}
     <article class="riq"><span class="id">T4</span><h4>In 6 chi resta ultimo si annoia?</h4><p>L'ultimo a metà percorso vince solo il <b data-r="tavoli.6.coda"></b>% delle volte (M7). Le proposte M10c-M10e servono a questo.</p></article>
     <article class="riq"><span class="id">T5</span><h4>La bestemmia va detta?</h4><p>Idea: chi bestemmia deve inventare un insulto per [[insulto_a]], ad alta voce. Chi si ripete, paga un [[moneta]].</p></article>
     <article class="riq"><span class="id">T6</span><h4>Buchi nelle regole</h4><p>I casi L1-L10 li ha decisi il motore per poter simulare. Vanno confermati o cambiati uno per uno.</p></article>
-    <article class="riq"><span class="id">T7</span><h4>Nome e tono</h4><p>"Viaggi pazzi" è il nome di lavoro, non ancora verificato tra i giochi in commercio. I testi delle carte sono da scrivere: C2a mostra l'impostazione.</p></article>
-    <article class="riq"><span class="id">LOG</span><h4>Registro delle modifiche</h4><p><b>v0.3</b> Tre ambientazioni con selettore in alto: Odissea, Viaggio all'italiana, Terra ignota. Cambiano nomi, testi e disegni; regole e pezzi restano uguali. Tabellone su carta, senza il blu del mare.</p><p><b>v0.2</b> Nome di lavoro "Viaggi pazzi" (prima "Taglia la corda"). Tabellone illustrato (C1), carta completa di testo e istruzioni (C2a), [[navi]] senza remi. Regole invariate.</p><p><b>v0.1</b> Prima scheda. Motore a due dadi, percorso di carte coperte, [[il_min]], [[monete]], bestemmia, vendetta, [[cima]], [[speronamento]], volata. Tre scelte già corrette con la simulazione: giro completato, vendetta solo per chi muore, un gettone a testa (M10a, M10b).</p></article>
+    <article class="riq"><span class="id">T7</span><h4>Nome e tono</h4><p>"Viaggi pazzi" è il nome di lavoro, non ancora verificato tra i giochi in commercio. Testi e battute delle carte sono alla prima stesura (C2a): vanno letti ad alta voce al tavolo, per capire quali fanno ridere davvero.</p></article>
+    <article class="riq"><span class="id">LOG</span><h4>Registro delle modifiche</h4><p><b>v0.4</b> Testo completo e battuta per le 10 carte di ognuno dei tre set (C2a, R1). L'effetto è scritto una volta sola e vale per tutti i set.</p><p><b>v0.3</b> Tre ambientazioni con selettore in alto: Odissea, Viaggio all'italiana, Terra ignota. Cambiano nomi, testi e disegni; regole e pezzi restano uguali. Tabellone su carta, senza il blu del mare.</p><p><b>v0.2</b> Nome di lavoro "Viaggi pazzi" (prima "Taglia la corda"). Tabellone illustrato (C1), carta completa di testo e istruzioni (C2a), [[navi]] senza remi. Regole invariate.</p><p><b>v0.1</b> Prima scheda. Motore a due dadi, percorso di carte coperte, [[il_min]], [[monete]], bestemmia, vendetta, [[cima]], [[speronamento]], volata. Tre scelte già corrette con la simulazione: giro completato, vendetta solo per chi muore, un gettone a testa (M10a, M10b).</p></article>
   </div>
 </div></section>
 
@@ -594,7 +597,7 @@ table{font-variant-numeric:tabular-nums}
   function dietro(x) { for (var p = 0, i = 0; i < PORTI.length; i++) if (PORTI[i] <= x) p = PORTI[i]; return p; }
 
   // Ambientazioni: stesse regole, stessi pezzi, cambiano nomi, testi e disegni.
-  // t = vocabolario; carte = [nome, effetto, resta scoperta]; b = battute di esempio; tab = colori del tabellone
+  // t = vocabolario; carte = [nome, battuta]; tab = colori del tabellone. Il testo delle carte e' lo stesso per tutti (TESTI)
   var TEMI = {
     od: { nome: 'Odissea', t: {
       set: 'Odissea', motto: 'Tornare a Itaca è facile. Basta che affoghi qualcun altro.',
@@ -608,17 +611,16 @@ table{font-variant-numeric:tabular-nums}
       tre_porti: 'Ismaro, Ogigia e Scheria', sirene_trucco: 'tappi di cera nelle orecchie e si passa', bestemmiare_chi: 'bestemmiare gli dèi', pari_battuta: 'Penelope non sa scegliere.', insulto_a: 'un dio dell\'Olimpo',
       ciclope_uccide: 'Il Ciclope affonda la nave di ', vento_va: 'vola', cera: 'Tappi di cera: 1 obolo e le Sirene cantano da sole.' },
       carte: {
-        calmo: ['Mare calmo', 'Non succede nulla. Una casella sicura per chi segue.', 1],
-        vento: ['Vento di Eolo', 'Avanzi di {vento} caselle. Chi ci arriva dopo vola anche lui.', 1],
-        sirene: ['Sirene', 'Da scoperte fermano ogni nave che prova a superarle: ci si arresta lì. Con 1 obolo, tappi di cera e si passa.', 1],
-        cariddi: ['Cariddi', 'Il gorgo ti risucchia: arretri di {cariddi} caselle.', 1],
-        ciclope: ['Ciclope', 'Muori (R3). Chi ci ricasca muore di nuovo.', 1],
-        dono: ['Dono degli dèi', 'Prendi 1 obolo.', 0],
-        circe: ['Circe', 'Scambi di posto con la nave subito davanti a te, fuori dai porti. Lei non gradisce.', 0],
-        tiresia: ['Tiresia', 'Scopri 3 carte coperte a tua scelta, ovunque sul percorso.', 0],
-        tempesta: ['Tempesta', 'Tutte le navi fuori dai porti arretrano di {tempesta}, la tua compresa.', 0],
-        lotofagi: ['Lotofagi', 'Al prossimo turno tiri un dado solo: muove la nave, Scilla resta ferma.', 1] },
-      b: { tempesta: 'Poseidone non fa preferenze.', ciclope: 'Nessuno ti ha visto. Lui sì.' },
+        calmo: ['Mare calmo', 'Gli dèi sono distratti. Approfittane.'],
+        vento: ['Vento di Eolo', 'Eolo soffia. Non chiedere da dove.'],
+        sirene: ['Sirene', 'Cantano male, ma hanno altri argomenti.'],
+        cariddi: ['Cariddi', 'Il mare ti ha assaggiato e ti ha risputato.'],
+        ciclope: ['Ciclope', 'Nessuno ti ha visto. Lui sì.'],
+        dono: ['Dono degli dèi', 'Per una volta che non ti odiano.'],
+        circe: ['Circe', 'Porco tu, porco lui: tanto vale scambiarvi.'],
+        tiresia: ['Tiresia', 'È cieco, ma ci vede meglio di te.'],
+        tempesta: ['Tempesta', 'Poseidone non fa preferenze.'],
+        lotofagi: ['Lotofagi', 'Roba buona. Dov\'è che stavi andando?'] },
       luoghi: ['Ismaro', 'Ogigia', 'Scheria'],
       tab: { carta: '#E8D7B2', inchiostro: '#1A1410', accento: '#C4582A', chiaro: '#F3E6CC', oro: '#D9A21B', scritta: '#1A1410', meta: '#8A5A00', acqua: '#5E8FA3', pannello: '#1A1410', dorso: ['#1A1410', '#C4582A'], tavola: 'proci' } },
     it: { nome: 'All\'italiana', t: {
@@ -633,17 +635,16 @@ table{font-variant-numeric:tabular-nums}
       tre_porti: 'il Bar Sport, il Bar Roma e il Bar Lido', sirene_trucco: 'finestrini chiusi e si tira dritto', bestemmiare_chi: 'bestemmiare i santi', pari_battuta: 'L\'ombrellone si divide.', insulto_a: 'un santo del calendario',
       ciclope_uccide: 'Il Cinghiale sfascia la macchina di ', vento_va: 'scende', cera: 'Finestrini chiusi: 1 caffè e la Sagra resta nello specchietto.' },
       carte: {
-        calmo: ['Strada libera', 'Non succede nulla. Un tratto sicuro per chi segue.', 1],
-        vento: ['Discesa in folle', 'Avanzi di {vento} caselle. Chi ci arriva dopo scende anche lui.', 1],
-        sirene: ['Sagra', 'Da scoperta ferma ogni macchina che prova a superarla: ci si arresta lì. Con 1 caffè, finestrini chiusi e si tira dritto.', 1],
-        cariddi: ['Deviazione', 'Lavori in corso: torni indietro di {cariddi} caselle.', 1],
-        ciclope: ['Cinghiale', 'Muori (R3). Chi ci ricasca muore di nuovo.', 1],
-        dono: ['Caffè sospeso', 'Prendi 1 caffè.', 0],
-        circe: ['Sorpasso', 'Scambi di posto con la macchina subito davanti a te, fuori dai bar. Chi guida non gradisce.', 0],
-        tiresia: ['Navigatore', 'Scopri 3 carte coperte a tua scelta, ovunque sul percorso.', 0],
-        tempesta: ['Bollino nero', 'Tutte le macchine fuori dai bar arretrano di {tempesta}, la tua compresa.', 0],
-        lotofagi: ['Abbiocco', 'Al prossimo turno tiri un dado solo: muove la macchina, la Corriera resta ferma.', 1] },
-      b: { tempesta: 'L\'esodo non guarda in faccia nessuno.', ciclope: 'Attraversava sulle strisce. Più o meno.' },
+        calmo: ['Strada libera', 'Nessun cantiere. Sarà un errore.'],
+        vento: ['Discesa in folle', 'Il motore è spento, la fede no.'],
+        sirene: ['Sagra', 'Porchetta, vino e liscio: non passa nessuno.'],
+        cariddi: ['Deviazione', 'Lavori in corso dal 1987.'],
+        ciclope: ['Cinghiale', 'Attraversava sulle strisce. Più o meno.'],
+        dono: ['Caffè sospeso', 'Qualcuno ha pagato per te. Non abituarti.'],
+        circe: ['Sorpasso', 'In curva, a destra, con la doppia linea.'],
+        tiresia: ['Navigatore', 'Tra trecento metri, girate la carta.'],
+        tempesta: ['Bollino nero', 'L\'esodo non guarda in faccia nessuno.'],
+        lotofagi: ['Abbiocco', 'Era solo un piatto di pasta. Il terzo.'] },
       luoghi: ['Bar Sport', 'Bar Roma', 'Bar Lido'],
       tab: { carta: '#EDE9DA', inchiostro: '#22262B', accento: '#D2312B', chiaro: '#F4F1E8', oro: '#FFC72C', scritta: '#22262B', meta: '#B3261E', acqua: '#B9C39A', pannello: '#22262B', dorso: ['#22262B', '#D2312B'], tavola: '' } },
     sp: { nome: 'Terra ignota', t: {
@@ -658,26 +659,40 @@ table{font-variant-numeric:tabular-nums}
       tre_porti: 'i campi Zanzara, Fango e Febbre', sirene_trucco: 'un colpo di machete e si passa', bestemmiare_chi: 'bestemmiare gli spiriti', pari_battuta: 'L\'oro si divide. Per ora.', insulto_a: 'uno spirito della foresta',
       ciclope_uccide: 'Il Coccodrillo rovescia la canoa di ', vento_va: 'scivola', cera: 'Un colpo di machete: 1 amuleto e le Liane restano indietro.' },
       carte: {
-        calmo: ['Acque chete', 'Non succede nulla. Un tratto sicuro per chi segue.', 1],
-        vento: ['Corrente a favore', 'Avanzi di {vento} caselle. Chi ci arriva dopo scivola anche lui.', 1],
-        sirene: ['Liane', 'Da scoperte fermano ogni canoa che prova a superarle: ci si arresta lì. Con 1 amuleto, un colpo di machete e si passa.', 1],
-        cariddi: ['Mulinello', 'Il gorgo ti risucchia: arretri di {cariddi} caselle.', 1],
-        ciclope: ['Coccodrillo', 'Muori (R3). Chi ci ricasca muore di nuovo.', 1],
-        dono: ['Scrigno', 'Prendi 1 amuleto.', 0],
-        circe: ['Scimmie', 'Scambi di posto con la canoa subito davanti a te, fuori dai campi. Le scimmie ridono.', 0],
-        tiresia: ['Mappa', 'Scopri 3 carte coperte a tua scelta, ovunque sul percorso.', 0],
-        tempesta: ['Monsone', 'Tutte le canoe fuori dai campi arretrano di {tempesta}, la tua compresa.', 0],
-        lotofagi: ['Febbre', 'Al prossimo turno tiri un dado solo: muove la canoa, l\'Anaconda resta ferma.', 1] },
-      b: { tempesta: 'Piove su tutti. Soprattutto su di te.', ciclope: 'Sembrava un tronco.' },
+        calmo: ['Acque chete', 'Troppo tranquillo. Non fidarti.'],
+        vento: ['Corrente a favore', 'Il fiume ha fretta di liberarsi di te.'],
+        sirene: ['Liane', 'La foresta abbraccia tutti. Forte.'],
+        cariddi: ['Mulinello', 'Hai visto tre volte lo stesso albero.'],
+        ciclope: ['Coccodrillo', 'Sembrava un tronco.'],
+        dono: ['Scrigno', 'Era di qualcuno. Quel qualcuno non c\'è più.'],
+        circe: ['Scimmie', 'Hanno votato. Hai perso.'],
+        tiresia: ['Mappa', 'Disegnata da uno che non è tornato.'],
+        tempesta: ['Monsone', 'Piove su tutti. Soprattutto su di te.'],
+        lotofagi: ['Febbre', 'Vedi doppio, remi la metà.'] },
       luoghi: ['Zanzara', 'Fango', 'Febbre'],
       tab: { carta: '#E4DBBB', inchiostro: '#12251B', accento: '#C9781C', chiaro: '#EFE6CC', oro: '#E6B422', scritta: '#12251B', meta: '#8A5A00', acqua: '#3F8C86', pannello: '#12251B', dorso: ['#12251B', '#C9781C'], tavola: 'mensola' } }
   };
+  // Testo stampato su ogni carta: uguale in tutte le ambientazioni, con i nomi del set. RESTA: la carta rimane scoperta. DESTINO: fascia in basso
+  var TESTI = {
+    calmo: 'Non succede nulla.',
+    vento: 'Avanza di {vento} caselle. Non scopri la carta dove arrivi.',
+    sirene: 'Ti fermi qui. Da ora ogni [[nave]] che prova a superare questa casella si ferma qui, a meno di pagare 1 [[moneta]].',
+    cariddi: 'Arretra di {cariddi} caselle. Non scopri la carta dove arrivi.',
+    ciclope: 'Muori. Torna al [[porto]] alle tue spalle, o a [[partenza]], e prendi {oboloMorte} [[moneta]].',
+    dono: 'Prendi 1 [[moneta]].',
+    circe: 'Scambia di posto la tua [[nave]] con quella subito davanti, fuori dai [[porti]]. Se non c\'è, niente.',
+    tiresia: 'Scopri 3 carte coperte a tua scelta, ovunque sul percorso.',
+    tempesta: 'Tutte le [[navi]] fuori dai [[porti]] arretrano di {tempesta} caselle. Anche la tua.',
+    lotofagi: 'Al prossimo turno tiri un dado solo: muove la [[nave]], [[il_min]] resta ferma.'
+  };
+  var RESTA = { calmo: 1, vento: 1, sirene: 1, cariddi: 1, ciclope: 1, lotofagi: 1 };
+  var DESTINO = { calmo: 'Lasciala scoperta sulla casella. Chi ci finisce è al sicuro.', sirene: 'Lasciala scoperta. Da ora ferma chiunque provi a superarla.', ciclope: 'Lasciala scoperta. Chi ci finisce dopo di te fa la stessa fine.',
+    resta: 'Lasciala scoperta sulla casella. Vale per chiunque ci finisca.', via: 'Scartala. Al suo posto metti, coperta, la prima carta della riserva. Riserva finita? La casella resta vuota.' };
   var ORDINE = ['od', 'it', 'sp'], set = 'od', tema, t, CARTE, prove = [];
   function maiuscola(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function voce(q) {
     if (q === 'id') return set;
     if (q.slice(0, 2) === 'c.') return tema.carte[q.slice(2)][0];
-    if (q.slice(0, 2) === 'b.') return tema.b[q.slice(2)];
     if (t[q] !== undefined) return t[q];
     var m = q.charAt(0).toLowerCase() + q.slice(1);
     return t[m] !== undefined ? maiuscola(t[m]) : '?' + q + '?';
@@ -886,8 +901,15 @@ table{font-variant-numeric:tabular-nums}
     // R1: le carte del set
     metti('carte-set', M.TIPI.map(function (x, i) {
       var c = CARTE[x];
-      return '<div class="riq tipo"><span class="id">R1' + 'abcdefghij'.charAt(i) + '</span><span class="carta"><svg aria-hidden="true"><use href="#' + set + '-c-' + x + '"/></svg><b>' + c[0] + '</b></span><div><h4>' + c[0] + ' <span class="quante">x' + REG.mazzo[x] + '</span></h4><p>' + c[1] + '</p><span class="' + (c[2] ? 'resta">resta' : 'via">si consuma') + '</span></div></div>';
+      return '<div class="riq tipo"><span class="id">R1' + 'abcdefghij'.charAt(i) + '</span><span class="carta"><svg aria-hidden="true"><use href="#' + set + '-c-' + x + '"/></svg><b>' + c[0] + '</b></span><div><h4>' + c[0] + ' <span class="quante">x' + REG.mazzo[x] + '</span></h4><p>' + c[1] + '</p><p class="detto">' + c[3] + '</p><span class="' + (c[2] ? 'resta">resta' : 'via">si consuma') + '</span></div></div>';
     }).join(''));
+    // C2a: le 10 carte come andrebbero stampate
+    metti('carte-complete', M.TIPI.map(function (x) {
+      var c = CARTE[x];
+      return '<div class="cartona' + (c[2] ? ' ferma' : '') + '"><h4>' + c[0] + '</h4><div class="disegno"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#' + set + '-c-' + x + '"/></svg></div><p class="effetto">' + c[1] + '</p><p class="battuta">' + c[3] + '</p><div class="destino"><b>' + (c[2] ? 'RESTA' : 'SI CONSUMA') + '</b>' + (c[2] ? DESTINO[x] || DESTINO.resta : DESTINO.via) + '</div></div>';
+    }).join(''));
+    el('carte-prima').onclick = function () { el('carte-complete').scrollBy({ left: -236, behavior: 'smooth' }); };
+    el('carte-dopo').onclick = function () { el('carte-complete').scrollBy({ left: 236, behavior: 'smooth' }); };
     // R10: che cosa cambia da un set all'altro
     metti('tabella-set', ORDINE.map(function (s) { var v = TEMI[s].t; return '<tr' + (s === set ? ' class="ora"' : '') + '><td><b>' + v.set + '</b></td><td>' + maiuscola(v.il_min) + '</td><td>' + v.orologio_nome + '</td><td>' + maiuscola(v.punitore) + '</td><td>' + v.moneta + '</td><td>' + v.partenza + ' - ' + v.arrivo + '</td></tr>'; }).join(''));
 
@@ -972,7 +994,7 @@ table{font-variant-numeric:tabular-nums}
   function mostra(id, tieni) {
     var y = window.scrollY;
     set = TEMI[id] ? id : 'od'; tema = TEMI[set]; t = tema.t;
-    CARTE = {}; M.TIPI.forEach(function (x) { var c = tema.carte[x]; CARTE[x] = [c[0], c[1].replace('{vento}', REG.vento).replace('{cariddi}', REG.cariddi).replace('{tempesta}', REG.tempesta), c[2]]; });
+    CARTE = {}; M.TIPI.forEach(function (x) { var c = tema.carte[x]; CARTE[x] = [c[0], sost(TESTI[x].replace('{vento}', REG.vento).replace('{cariddi}', REG.cariddi).replace('{tempesta}', REG.tempesta).replace('{oboloMorte}', REG.oboloMorte)), RESTA[x] ? 1 : 0, c[1]]; });
     document.documentElement.setAttribute('data-set', set);
     pagina.innerHTML = sost(modello);
     avvia(); traduci(pagina);
